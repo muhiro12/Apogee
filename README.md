@@ -74,9 +74,8 @@ apogee --help
 SwiftPM builds the current checkout with the committed dependency versions.
 Record the tag and commit when installing. Add the PATH setting to your shell
 configuration for future sessions, or use `$HOME/.swiftpm/bin/apogee` directly.
-To install by tag without a manual checkout, see the optional
-[Mint workflow](docs/adoption.md#install-a-tag-with-mint). The command plugin
-below also works without `experimental-install`.
+If your toolchain lacks `experimental-install`, use the
+[SwiftPM command plugin](#swiftpm-command-plugin).
 
 To change versions, prepare a clean checkout of the desired tag and check its
 revision first. SwiftPM refuses to overwrite an installed executable. From the
@@ -88,6 +87,7 @@ swift package experimental-uninstall apogee
 swift package experimental-install -c release --disable-automatic-resolution --product apogee
 ```
 
+Run `command -v apogee` to check which executable your shell selects.
 From an app repository with a root configuration, try an offline check:
 
 ```sh
