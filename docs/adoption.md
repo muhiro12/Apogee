@@ -1,9 +1,27 @@
 # Adopting Apogee for release operations
 
 Apogee runs on macOS alongside the tools that prepare and distribute an app.
-Keep it in a dedicated release-tools package; the iOS app, extensions, widgets,
-and watch app do not need to link `ApogeeCore`. Adopting this tool does not change
-an app's deployment target, architecture, branching strategy, or release dates.
+The iOS app, extensions, widgets and watch app do not need to link
+`ApogeeCore`. Choose a [shared CLI](../README.md#shared-cli) for a single
+installation across apps, or a dedicated macOS SwiftPM package for independent
+project pins and CI.
+
+## Try the shared CLI alongside the plugin
+
+Keep your existing package and run both commands from the app repository.
+Run the CLI from the same directory as the plugin to preserve relative CLI
+overrides. Use the same absolute input directory for version-specific files.
+
+```sh
+swift package --package-path Tools/Release plugin \
+  --allow-network-connections all apogee validate-metadata
+(cd Tools/Release && apogee validate-metadata)
+```
+
+Compare the locales, then check the app identity, platform and version with
+`release-status` before planning a write. Keep the existing invocation available
+until you have verified the new path. The shared CLI runs with your shell's
+permissions. The SwiftPM command plugin runs in its plugin sandbox.
 
 ## Stage adoption around a release
 
@@ -13,7 +31,7 @@ app while waiting for an editable version on which to verify writes.
 
 | Current release stage | Adoption work to complete now | Work to complete later |
 | --- | --- | --- |
-| In review or awaiting publication | Install and pin the package, configure authentication, validate local metadata, and compare read-only status with App Store Connect. | Verify writes against the actual next version when it exists and is editable. |
+| In review or awaiting publication | Select a release, configure authentication, validate local metadata, and compare read-only status with App Store Connect. | Verify writes against the actual next version when it exists and is editable. |
 | The next version can be created and the target version is editable | Dry-run approved metadata, apply the changes, and verify read-back. | Finalize metadata, attach the build, and submit for review when the app release is ready. |
 
 Apple requires the current version to be **Ready for Distribution** before
@@ -26,10 +44,11 @@ require withdrawing a review or creating a dummy version.
 1. Keep the existing release process available while introducing Apogee. A
    version already in review or awaiting publication need not be resubmitted for
    adoption. Use `release-status` to observe it.
-2. Pin a published Apogee tag in a macOS SwiftPM package and commit the consumer's
-   `Package.resolved`. Test dependency updates separately from the final app
-   candidate. The [consumer example](../Examples/ReleaseTools) uses a local
-   checkout to verify integration before a tag is published.
+2. Confirm the shared CLI tag and revision with `apogee version`, or pin a
+   published tag in a macOS SwiftPM package and commit the consumer's
+   `Package.resolved`. Test tool updates separately from the final app candidate.
+   The [consumer example](../Examples/ReleaseTools) uses a local checkout to
+   verify integration before a tag is published.
 3. Start with `validate-metadata`, then a remote dry run of `update-release-notes`
    against an existing editable version. Review every locale and the full text.
    Only present files for selected fields are updated; omitted fields and locales
@@ -54,14 +73,14 @@ Keep the private key outside the repository. Team keys have account-wide app
 access; a configured app ID selects Apogee's target but does not restrict the
 key's permissions. Individual API keys are not supported by the current signer.
 
-From the adopting release-tools package directory:
+Run these examples beside `apogee.json`. For the plugin, replace the leading
+`apogee` with `swift package plugin --allow-network-connections all apogee`
+from the adopting release-tools package directory:
 
 ```sh
 CURRENT_VERSION=1.2.3
-swift package plugin --allow-network-connections all apogee validate-metadata \
-  --release-notes-only
-swift package plugin --allow-network-connections all apogee release-status \
-  --version "$CURRENT_VERSION"
+apogee validate-metadata --release-notes-only
+apogee release-status --version "$CURRENT_VERSION"
 ```
 
 When the actual next version does not exist, use the explicit
@@ -72,16 +91,16 @@ Once the actual next version exists and its metadata is editable:
 
 ```sh
 NEXT_VERSION=1.3.0
-swift package plugin --allow-network-connections all apogee update-release-notes \
+apogee update-release-notes \
   --version "$NEXT_VERSION" --dry-run
 ```
 
 After metadata verification, when the app build is ready:
 
 ```sh
-swift package plugin --allow-network-connections all apogee attach-build \
+apogee attach-build \
   --version "$NEXT_VERSION" --build-version 124 --dry-run
-swift package plugin --allow-network-connections all apogee submit-for-review \
+apogee submit-for-review \
   --version "$NEXT_VERSION" --dry-run
 ```
 

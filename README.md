@@ -1,11 +1,13 @@
 # Apogee
 
-Apogee is a Swift Package for automating App Store release operations through
-the official App Store Connect API. It provides:
+Apogee automates App Store releases on macOS through the official App Store
+Connect API. Preview changes to localized metadata, screenshots and builds,
+apply selected updates, and verify the result against App Store Connect.
+Review submission is a separate operation.
 
-- `ApogeeCore`: reusable release automation library
-- `ApogeeCommandPlugin`: SwiftPM command plugin for repository-pinned tool use
-- `apogee`: command line tool
+- Use the `apogee` command line tool across multiple app repositories.
+- Pin `ApogeeCommandPlugin` through SwiftPM when a project needs a specific release.
+- Use `ApogeeCore` to build custom release workflows in Swift.
 
 The package uses Swift Package Manager and committed Swift client sources
 generated from Apple's official App Store Connect API OpenAPI specification.
@@ -25,7 +27,7 @@ product. Use `ApogeeCore` to access supported operations.
 The initial capability review is recorded in
 [`docs/app-store-connect-capabilities.md`](docs/app-store-connect-capabilities.md).
 
-Supported in the first implementation:
+Supported operations include:
 
 - Read-only release status, including publication timing and review state
 - Read-only localized metadata inspection and JSON snapshot export
@@ -49,12 +51,51 @@ Partial or unsupported:
 
 ## Installation and Invocation
 
+### Shared CLI
+
+For multiple apps on one Mac, install one executable and keep each app's
+`apogee.json` and Store files in its own repository. Switching apps requires
+no SwiftPM build. A shared update affects every workflow using that executable.
+
+From a trusted Apogee Git checkout, choose a published three-component tag
+that includes `Tools/install.sh`. Confirm the local tag's commit against the
+[release](https://github.com/muhiro12/Apogee/releases) before building.
+
+```sh
+tag='<release-tag>'
+git rev-parse "refs/tags/$tag^{commit}"
+bash Tools/install.sh "$tag"
+"$HOME/.local/bin/apogee" version
+```
+
+The installer builds the tagged sources and locked dependencies in a temporary
+directory. It installs only the Release executable, without changing your shell
+configuration. Add `$HOME/.local/bin` to your `PATH` or use the full path.
+Pass a different bin directory after the tag to keep versions side by side.
+To update or roll back in place, check the existing file and run
+`bash Tools/install.sh --replace "$tag"` with the desired tag. The installer
+refuses to replace symlinks. Use the same executable throughout a release.
+
+From an app repository with a root configuration, try an offline check:
+
+```sh
+apogee validate-metadata --output json
+```
+
+For an existing release-tools package, keep its configuration in place:
+
+```sh
+apogee validate-metadata --apogee-config Tools/Release/apogee.json
+```
+
+If inputs are grouped by version, also pass `--metadata-path` with the
+directory containing the locale folders. See [adoption](docs/adoption.md)
+for path resolution and a gradual switch from the plugin.
+
 ### SwiftPM Command Plugin
 
-Prefer adding Apogee to a dedicated macOS release-tools package as a
-SwiftPM dependency after publishing a release tag. This lets the repository pin
-the Apogee version in `Package.resolved` and avoids relying on a globally
-installed local tool.
+For independent project pins or CI, add Apogee to a dedicated macOS
+release-tools package and commit its `Package.resolved`.
 
 ```swift
 dependencies: [
@@ -84,21 +125,12 @@ For Apogee's top-level help, pass SwiftPM's argument separator before `--help`:
 swift package plugin --allow-network-connections all apogee -- --help
 ```
 
-### Direct Executable
+### Local development
 
-For local exploration or a globally installed tool, run the executable directly
-from an Apogee checkout:
-
-```sh
-swift run apogee --help
-```
-
-Or build and install the release binary somewhere on your `PATH`:
-
-```sh
-swift build -c release
-install -m 755 .build/release/apogee /usr/local/bin/apogee
-```
+Run `swift run apogee --help` from an Apogee checkout to try the current
+sources. Ordinary SwiftPM builds and plugin invocations report
+`apogee (unversioned)` for `apogee version`. Check the consumer's
+`Package.resolved` for the plugin version and revision.
 
 ## Authentication
 
@@ -374,6 +406,14 @@ swift test
 swift test --package-path Tools/OpenAPIGeneration
 swift build -c release --product apogee
 bash Tests/Integration/cli-smoke.sh .build/release/apogee
+```
+
+For installer or version reporting changes, also check a clean tagged install.
+This builds a second Release executable in a disposable repository, so it
+runs separately from the standard CI smoke checks.
+
+```sh
+bash Tests/Integration/install.sh
 ```
 
 For public library, CLI, or plugin changes, also run the two commands in the

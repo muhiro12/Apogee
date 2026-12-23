@@ -8,6 +8,7 @@ struct ApogeeCommand: AsyncParsableCommand {
         commandName: "apogee",
         abstract: "Automate App Store Connect release operations with dry-run plans by default.",
         subcommands: [
+            ToolVersion.self,
             ReleaseStatusCommand.self,
             BuildFeedbackCommand.self,
             ReadMetadata.self,
@@ -22,6 +23,22 @@ struct ApogeeCommand: AsyncParsableCommand {
             SyncWebhooks.self,
         ]
     )
+}
+
+struct ToolVersion: ParsableCommand {
+    static let configuration = CommandConfiguration(
+        commandName: "version",
+        abstract: "Show the installed Apogee tag and revision when available."
+    )
+
+    func run() {
+        guard let version = Bundle.main.infoDictionary?["ApogeeTag"] as? String,
+              let revision = Bundle.main.infoDictionary?["ApogeeRevision"] as? String else {
+            print("apogee (unversioned)")
+            return
+        }
+        print("apogee \(version) (\(revision))")
+    }
 }
 
 struct ReleaseStatusCommand: AsyncParsableCommand {
