@@ -6,6 +6,34 @@ The iOS app, extensions, widgets and watch app do not need to link
 installation across apps, or a dedicated macOS SwiftPM package for independent
 project pins and CI.
 
+## Install a tag with Mint
+
+If you want to select a GitHub release tag without managing a checkout,
+[Mint](https://github.com/yonaskolb/Mint) can build and cache the Swift
+package. This is an optional alternative to SwiftPM's experimental install
+command. Replace `<release-tag>` with the tag you want to use.
+
+```sh
+brew install mint
+tag='<release-tag>'
+mint install "muhiro12/Apogee@$tag"
+export PATH="$HOME/.mint/bin:$PATH"
+mint list
+command -v apogee
+```
+
+The first install of a tag builds from source. Run `mint install` with
+another tag to switch the shared executable. To use a specific version
+without changing the shared link, run it through Mint from the app repository:
+
+```sh
+mint run "muhiro12/Apogee@$tag" apogee validate-metadata
+```
+
+Check which executable your shell selects if both Mint and SwiftPM have
+installed Apogee. A project that requires its own committed dependency
+resolution can keep using the SwiftPM plugin.
+
 ## Try the shared CLI alongside the plugin
 
 Keep your existing package and run both commands from the app repository.
@@ -44,8 +72,9 @@ require withdrawing a review or creating a dummy version.
 1. Keep the existing release process available while introducing Apogee. A
    version already in review or awaiting publication need not be resubmitted for
    adoption. Use `release-status` to observe it.
-2. Confirm the shared CLI tag and revision with `apogee version`, or pin a
-   published tag in a macOS SwiftPM package and commit the consumer's
+2. For a shared CLI, record the selected tag and check `command -v apogee`
+   before use. For the plugin, pin a published tag in a macOS SwiftPM
+   package and commit the consumer's
    `Package.resolved`. Test tool updates separately from the final app candidate.
    The [consumer example](../Examples/ReleaseTools) uses a local checkout to
    verify integration before a tag is published.

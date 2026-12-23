@@ -57,24 +57,36 @@ For multiple apps on one Mac, install one executable and keep each app's
 `apogee.json` and Store files in its own repository. Switching apps requires
 no SwiftPM build. A shared update affects every workflow using that executable.
 
-From a trusted Apogee Git checkout, choose a published three-component tag
-that includes `Tools/install.sh`. Confirm the local tag's commit against the
-[release](https://github.com/muhiro12/Apogee/releases) before building.
+Use SwiftPM's experimental install command from a clean checkout of a
+[published release](https://github.com/muhiro12/Apogee/releases). Replace
+`<release-tag>` with the exact tag you intend to use.
 
 ```sh
 tag='<release-tag>'
-git rev-parse "refs/tags/$tag^{commit}"
-bash Tools/install.sh "$tag"
-"$HOME/.local/bin/apogee" version
+git clone --branch "$tag" --depth 1 https://github.com/muhiro12/Apogee.git
+cd Apogee
+git rev-parse HEAD
+swift package experimental-install -c release --disable-automatic-resolution --product apogee
+export PATH="$HOME/.swiftpm/bin:$PATH"
+apogee --help
 ```
 
-The installer builds the tagged sources and locked dependencies in a temporary
-directory. It installs only the Release executable, without changing your shell
-configuration. Add `$HOME/.local/bin` to your `PATH` or use the full path.
-Pass a different bin directory after the tag to keep versions side by side.
-To update or roll back in place, check the existing file and run
-`bash Tools/install.sh --replace "$tag"` with the desired tag. The installer
-refuses to replace symlinks. Use the same executable throughout a release.
+SwiftPM builds the current checkout with the committed dependency versions.
+Record the tag and commit when installing. Add the PATH setting to your shell
+configuration for future sessions, or use `$HOME/.swiftpm/bin/apogee` directly.
+To install by tag without a manual checkout, see the optional
+[Mint workflow](docs/adoption.md#install-a-tag-with-mint). The command plugin
+below also works without `experimental-install`.
+
+To change versions, prepare a clean checkout of the desired tag and check its
+revision first. SwiftPM refuses to overwrite an installed executable. From the
+new checkout, build before removing the old copy, then reinstall.
+
+```sh
+swift build -c release --disable-automatic-resolution --product apogee
+swift package experimental-uninstall apogee
+swift package experimental-install -c release --disable-automatic-resolution --product apogee
+```
 
 From an app repository with a root configuration, try an offline check:
 
@@ -128,9 +140,7 @@ swift package plugin --allow-network-connections all apogee -- --help
 ### Local development
 
 Run `swift run apogee --help` from an Apogee checkout to try the current
-sources. Ordinary SwiftPM builds and plugin invocations report
-`apogee (unversioned)` for `apogee version`. Check the consumer's
-`Package.resolved` for the plugin version and revision.
+sources without installing the CLI.
 
 ## Authentication
 
@@ -406,14 +416,6 @@ swift test
 swift test --package-path Tools/OpenAPIGeneration
 swift build -c release --product apogee
 bash Tests/Integration/cli-smoke.sh .build/release/apogee
-```
-
-For installer or version reporting changes, also check a clean tagged install.
-This builds a second Release executable in a disposable repository, so it
-runs separately from the standard CI smoke checks.
-
-```sh
-bash Tests/Integration/install.sh
 ```
 
 For public library, CLI, or plugin changes, also run the two commands in the

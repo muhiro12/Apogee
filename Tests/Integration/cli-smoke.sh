@@ -8,13 +8,6 @@ temporary_directory="$(mktemp -d)"
 trap 'rm -rf "$temporary_directory"' EXIT
 
 "$binary" --help > "$temporary_directory/help.txt"
-grep -Eq '^[[:space:]]+version[[:space:]]' "$temporary_directory/help.txt"
-"$binary" version > "$temporary_directory/version.txt"
-test "$(cat "$temporary_directory/version.txt")" = 'apogee (unversioned)'
-if "$binary" release-status --version > "$temporary_directory/missing-version.txt" 2>&1; then
-    echo 'A missing App Store version unexpectedly succeeded.' >&2
-    exit 1
-fi
 "$binary" release-status --help > "$temporary_directory/status-help.txt"
 "$binary" read-metadata --help > "$temporary_directory/metadata-help.txt"
 "$binary" update-screenshots --help > "$temporary_directory/screenshots-help.txt"

@@ -198,9 +198,7 @@ identity and editability, then reads back the complete effective settings. See
 
 ## CLI and configuration
 
-All commands support `--help`/`-h`. The local `version` command reads only
-the executable's embedded build information. Other commands support
-`--apogee-config`. An absent implicit
+All commands support `--apogee-config` and `--help`/`-h`. An absent implicit
 `apogee.json` uses defaults; an explicitly selected missing file fails. The
 SwiftPM plugin forwards the same command/option surface and runs relative to the
 consumer package, including invocation through `--package-path`.
@@ -213,7 +211,6 @@ hashing, human rendering, or confirmation tokens.
 
 | Command | Additional options | Behavior |
 | --- | --- | --- |
-| `version` | None | Show the installed tag and commit, or report an unversioned build. Subcommand `--version` options still select the App Store version. |
 | `validate-metadata` | `--metadata-path`, `--release-notes-only` | Local-only validation |
 | `build-feedback` | Lookup, `--version`, `--build-version`, `--platform`, `--output`, `--export-path` | Remote feedback reads; artifacts download only into an explicit private destination |
 | `release-status` | Lookup, `--version`, `--platform` | Remote read only |
