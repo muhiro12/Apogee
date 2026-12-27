@@ -146,7 +146,7 @@ private func settingsJSONObject(_ text: String) throws -> [String: Any] {
     try #require(JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any])
 }
 
-private actor VersionSettingsTransport: ClientTransport {
+actor VersionSettingsTransport: ClientTransport {
     var state: String?
     var releaseType: String
     var copyright = "2099 Example"

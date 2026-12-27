@@ -6,6 +6,7 @@ apply selected updates, and verify the result against App Store Connect.
 Review submission is a separate operation.
 
 - Use the `apogee` command line tool across multiple app repositories.
+- Connect an [MCP client](docs/mcp.md) to the same executable over standard I/O.
 - Pin `ApogeeCommandPlugin` through SwiftPM when a project needs a specific release.
 - Use `ApogeeCore` to build custom release workflows in Swift.
 
@@ -103,6 +104,20 @@ apogee validate-metadata --apogee-config Tools/Release/apogee.json
 If inputs are grouped by version, also pass `--metadata-path` with the
 directory containing the locale folders. See [adoption](docs/adoption.md)
 for path resolution and a gradual switch from the plugin.
+
+### MCP server
+
+After installing the shared CLI, configure a trusted MCP client to launch
+`apogee mcp`. For example, register the executable with Codex using its full path.
+
+```sh
+codex mcp add apogee -- "$(command -v apogee)" mcp
+```
+
+Start with `validate-metadata` and an absolute metadata directory. No app
+repository needs to be open. App Store Connect writes are disabled by default.
+The client can still access local release files and request exports. See
+[MCP setup and permissions](docs/mcp.md) before configuring credentials or writes.
 
 ### SwiftPM Command Plugin
 

@@ -198,6 +198,11 @@ identity and editability, then reads back the complete effective settings. See
 
 ## CLI and configuration
 
+The [local MCP server](mcp.md) exposes the release operations below through
+`apogee mcp`. Its launch options, tool schemas and server implementation
+version are provisional. It shares the same operation and confirmation
+semantics. The CLI defaults below apply to direct release commands.
+
 All commands support `--apogee-config` and `--help`/`-h`. An absent implicit
 `apogee.json` uses defaults; an explicitly selected missing file fails. The
 SwiftPM plugin forwards the same command/option surface and runs relative to the
@@ -217,7 +222,7 @@ hashing, human rendering, or confirmation tokens.
 | `read-metadata` | Lookup, `--version`, `--platform`, `--save-to` | Remote read only; JSON snapshot with optional new-file export |
 | `create-version` | Lookup, `--version`, `--platform`, `--release-type`, `--earliest-release-date`, mode | Create an absent version; default to manual release and verify identity, requested policy/date, and preparation state |
 | `update-release-notes` | Lookup, `--version`, `--platform`, mode, `--metadata-path` | What's New only |
-| `update-metadata` | Lookup, `--version`, `--platform`, mode, `--metadata-path` | Four supported fields |
+| `update-metadata` | Lookup, `--version`, `--platform`, mode, `--metadata-path` | Description, keywords, promotional text, What's New, support URL and marketing URL |
 | `update-version-settings` | Lookup, `--version`, `--platform`, mode, `--copyright`, `--release-type`, `--earliest-release-date` | Explicit version settings; no options reads the current effective values |
 | `attach-build` | Lookup, `--version`, `--platform`, mode, `--build-version` | Existing valid build |
 | `submit-for-review` | Lookup, `--version`, `--platform`, mode | Submit an existing version |

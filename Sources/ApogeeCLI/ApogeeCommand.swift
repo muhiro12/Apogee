@@ -20,6 +20,7 @@ struct ApogeeCommand: AsyncParsableCommand {
             UpdateScreenshots.self,
             SubmitForReview.self,
             SyncWebhooks.self,
+            MCPCommand.self,
         ]
     )
 }
@@ -70,11 +71,10 @@ struct ValidateMetadata: ParsableCommand {
     var releaseNotesOnly = false
 
     func run() throws {
-        print(try renderedOutput())
+        print(try renderedOutput(configuration: configurationOptions.configuration()))
     }
 
-    func renderedOutput() throws -> String {
-        let configuration = try configurationOptions.configuration()
+    func renderedOutput(configuration: ApogeeConfiguration) throws -> String {
         let metadata = try MetadataLoader().load(
             from: metadataPath ?? configuration.resolvedMetadataPath,
             fields: releaseNotesOnly ? [.releaseNotes] : Set(MetadataField.allCases)
@@ -118,7 +118,7 @@ struct UpdateReleaseNotes: AsyncParsableCommand {
 struct UpdateMetadata: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "update-metadata",
-        abstract: "Update localized description, keywords, promotional text, and What's New text."
+        abstract: "Update localized description, keywords, promotional text, What's New text, support URL, and marketing URL."
     )
 
     @OptionGroup var release: ReleaseOptions
@@ -351,15 +351,25 @@ struct AppLookupOptions: ParsableArguments {
             return .bundleID(bundleID)
         }
 
-        if let appID = configuration.appID.nonEmpty {
-            return .appID(appID)
-        }
-
-        if let bundleID = configuration.bundleID.nonEmpty {
-            return .bundleID(bundleID)
+        if let lookup = configuration.defaultLookup {
+            return lookup
         }
 
         throw ValidationError("Provide --app-id, --bundle-id, or appID/bundleID in Apogee configuration.")
+    }
+}
+
+extension ApogeeConfiguration {
+    var defaultLookup: AppLookup? {
+        if let appID = appID.nonEmpty {
+            return .appID(appID)
+        }
+
+        if let bundleID = bundleID.nonEmpty {
+            return .bundleID(bundleID)
+        }
+
+        return nil
     }
 }
 

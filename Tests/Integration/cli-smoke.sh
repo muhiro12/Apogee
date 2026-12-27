@@ -115,4 +115,5 @@ assert_json_failure build-feedback --version 2.0 --build-version 42 --output jso
 assert_json_failure build-feedback --version 2.0 --build-version 42 --apply
 assert_json_failure update-screenshots --version 2.0 --progress --output json \
   --apogee-config "$temporary_directory/missing.json"
+python3 "$repository_root/Tests/Integration/mcp-smoke.py" "$binary"
 echo 'CLI smoke checks passed without App Store Connect requests.'

@@ -121,7 +121,7 @@ func feedbackInventoryValidatesPaginationEvidence(kind: String, scenario: String
     }
 }
 
-private func feedbackTransport(scenario: String = "success") -> StubTransport {
+func feedbackTransport(scenario: String = "success") -> StubTransport {
     StubTransport { request, _, _ in
         try feedbackResponse(request: request, scenario: scenario)
     }
