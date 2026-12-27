@@ -19,6 +19,8 @@ public struct ApogeeConfiguration: Codable, Sendable, Hashable {
     public var credentials: AppStoreConnectCredentialEnvironment
     private var configurationDirectory: URL?
 
+    package var loadedFromFile: Bool { configurationDirectory != nil }
+
     public var resolvedMetadataPath: String {
         resolvePath(metadataPath.nonEmpty ?? Self.defaultMetadataPath)
     }
@@ -102,6 +104,24 @@ public struct ApogeeConfiguration: Codable, Sendable, Hashable {
         var configuration = try JSONDecoder().decode(Self.self, from: data)
         configuration.configurationDirectory = URL(fileURLWithPath: path).deletingLastPathComponent()
         return configuration
+    }
+
+    package func metadataDirectory(version: String?) throws -> String {
+        try inputDirectory(metadataPath.nonEmpty ?? Self.defaultMetadataPath, version: version)
+    }
+
+    package func screenshotsDirectory(version: String) throws -> String {
+        try inputDirectory(screenshotsPath.nonEmpty ?? Self.defaultScreenshotsPath, version: version)
+    }
+
+    private func inputDirectory(_ path: String, version: String?) throws -> String {
+        guard path.contains("{version}") else {
+            return resolvePath(path)
+        }
+        guard let version, version.wholeMatch(of: #/[0-9]+(?:\.[0-9]+)*/#) != nil else {
+            throw ApogeeError.invalidPath("The {version} path requires an explicit version such as 1.2.3")
+        }
+        return resolvePath(path.replacingOccurrences(of: "{version}", with: version))
     }
 
     private func resolvePath(_ path: String) -> String {

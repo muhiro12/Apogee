@@ -55,3 +55,25 @@ func verificationAndUnsupportedActionsAreNotMutations() {
     ])
     #expect(!plan.hasChanges)
 }
+
+@Test
+func versionDirectoriesUseExplicitInputsAndKeepUnversionedLayouts() throws {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+    defer {
+        try? FileManager.default.removeItem(at: root)
+    }
+    let path = root.appendingPathComponent("apogee.json")
+    let settings = ApogeeConfiguration(metadataPath: "Store/{version}", screenshotsPath: "Images/{version}")
+    try JSONEncoder().encode(settings).write(to: path)
+    let loaded = try ApogeeConfiguration.load(from: path.path)
+    #expect(try loaded.metadataDirectory(version: "1.2.3") == root.appendingPathComponent("Store/1.2.3").path)
+    #expect(try loaded.screenshotsDirectory(version: "2.0") == root.appendingPathComponent("Images/2.0").path)
+    #expect(try ApogeeConfiguration().metadataDirectory(version: nil) == "AppStore/Metadata")
+    #expect(try ApogeeConfiguration().screenshotsDirectory(version: "2.0") == "AppStore/Screenshots")
+    for invalid: String? in [nil, "", "1..2", "../other", "1/2", ".", "..", "/tmp", "1%2F2", " 1.0"] {
+        #expect(throws: ApogeeError.self) {
+            try loaded.metadataDirectory(version: invalid)
+        }
+    }
+}

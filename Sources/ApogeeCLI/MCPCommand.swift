@@ -12,6 +12,8 @@ struct MCPCommand: AsyncParsableCommand {
     @Option(help: "Load a trusted apogee.json at startup. An app ID or bundle ID in this file fixes the target.")
     var apogeeConfig: String?
 
+    @OptionGroup var authentication: AuthenticationOptions
+
     @Flag(help: "Permit App Store Connect changes when a tool call also explicitly requests apply.")
     var allowApply = false
 
@@ -20,15 +22,22 @@ struct MCPCommand: AsyncParsableCommand {
 
     func run() async throws {
         let configuration = try apogeeConfig.map { try ApogeeConfiguration.load(from: $0) }
-        let secrets = webhookSecrets(in: ProcessInfo.processInfo.environment)
-        let tools = MCPReleaseTools(configuration: configuration, allowApply: allowApply) { configuration in
-            let credentials = try AppStoreConnectCredentials.load(credentialEnvironment: configuration.credentials)
-            return ReleaseAutomation(api: GeneratedAppStoreConnectAPI(credentials: credentials), secretEnvironment: secrets)
-        }
-        let server = await tools.makeServer()
+        let server = await makeTools(configuration: configuration).makeServer()
         try await server.start(transport: MCPStdioTransport())
         await server.waitUntilCompleted()
         await server.stop()
+    }
+
+    func makeTools(configuration: ApogeeConfiguration?) -> MCPReleaseTools {
+        let secrets = webhookSecrets(in: ProcessInfo.processInfo.environment)
+        // Pin the selected account across planning and apply. Retaining a load
+        // failure keeps offline diagnosis available without falling back.
+        let session = Result {
+            try authentication.automation(configuration ?? .init(), secrets: secrets)
+        }
+        return MCPReleaseTools(configuration: configuration, allowApply: allowApply) { _ in
+            try session.get()
+        }
     }
 
     func webhookSecrets(in environment: [String: String]) -> SecretEnvironment {
@@ -66,7 +75,7 @@ actor MCPReleaseTools {
             }
         }
         let server = Server(
-            name: "apogee", version: "1",
+            name: "apogee", version: BuildInfo.version,
             instructions: instructions,
             capabilities: .init(tools: .init()), configuration: .strict
         )

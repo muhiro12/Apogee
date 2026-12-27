@@ -7,6 +7,7 @@ struct ApogeeCommand: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "apogee",
         abstract: "Automate App Store Connect release operations with dry-run plans by default.",
+        discussion: "Run apogee --version to identify the installed build.",
         subcommands: [
             ReleaseStatusCommand.self,
             BuildFeedbackCommand.self,
@@ -20,9 +21,19 @@ struct ApogeeCommand: AsyncParsableCommand {
             UpdateScreenshots.self,
             SubmitForReview.self,
             SyncWebhooks.self,
+            Doctor.self,
             MCPCommand.self,
         ]
     )
+
+    // A root @Flag consumes the subcommands' existing --version <store-version>.
+    static func main() async {
+        if CommandLine.arguments.dropFirst().elementsEqual(["--version"]) {
+            print(BuildInfo.version)
+        } else {
+            await main(nil)
+        }
+    }
 }
 
 struct ReleaseStatusCommand: AsyncParsableCommand {
@@ -34,26 +45,36 @@ struct ReleaseStatusCommand: AsyncParsableCommand {
     @OptionGroup var outputOptions: OutputOptions
     @OptionGroup var lookup: AppLookupOptions
     @OptionGroup var configurationOptions: ConfigurationOptions
+    @OptionGroup var authentication: AuthenticationOptions
     @Option(help: "Target App Store version string.")
     var version: String
     @Option(help: "App Store platform.")
     var platform: PlatformArgument?
+    @Flag(help: "Read this version on all supported platforms, ignoring the configured default.")
+    var allPlatforms = false
+
+    func validate() throws {
+        if allPlatforms && platform != nil {
+            throw ValidationError("Use either --platform or --all-platforms.")
+        }
+    }
 
     func run() async throws {
         let configuration = try configurationOptions.configuration()
-        let text = try await renderedOutput(automation: makeAutomation(configuration: configuration), configuration: configuration)
+        let automation = try authentication.automation(configuration)
+        let text = try await renderedOutput(automation: automation, configuration: configuration)
         print(text)
     }
 
     func renderedOutput(automation: ReleaseAutomation, configuration: ApogeeConfiguration) async throws -> String {
-        let status = try await automation.releaseStatus(
-            appLookup: try lookup.appLookup(configuration: configuration), version: version,
-            platform: platform?.platform ?? configuration.defaultPlatform ?? .iOS
-        )
-        return try outputOptions.render(status, requestedTarget: .init(
-            lookup: lookup.appLookup(configuration: configuration), version: version,
-            platform: platform?.platform ?? configuration.defaultPlatform ?? .iOS
-        ))
+        let app = try lookup.appLookup(configuration: configuration)
+        if allPlatforms {
+            let statuses = try await automation.releaseStatuses(appLookup: app, version: version)
+            return try outputOptions.render(statuses, lookup: app, version: version)
+        }
+        let selected = platform?.platform ?? configuration.defaultPlatform ?? .iOS
+        let status = try await automation.releaseStatus(appLookup: app, version: version, platform: selected)
+        return try outputOptions.render(status, requestedTarget: .init(lookup: app, version: version, platform: selected))
     }
 }
 
@@ -67,6 +88,8 @@ struct ValidateMetadata: ParsableCommand {
     @OptionGroup var configurationOptions: ConfigurationOptions
     @Option(name: .customLong("metadata-path"), help: "Path to AppStore/Metadata.")
     var metadataPath: String?
+    @Option(help: "Explicit version for a configured {version} directory.")
+    var version: String?
     @Flag(help: "Validate only release_notes.txt files.")
     var releaseNotesOnly = false
 
@@ -76,7 +99,7 @@ struct ValidateMetadata: ParsableCommand {
 
     func renderedOutput(configuration: ApogeeConfiguration) throws -> String {
         let metadata = try MetadataLoader().load(
-            from: metadataPath ?? configuration.resolvedMetadataPath,
+            from: metadataPath ?? configuration.metadataDirectory(version: version),
             fields: releaseNotesOnly ? [.releaseNotes] : Set(MetadataField.allCases)
         )
         let plan = ReleasePlan(title: "Local metadata validation", actions: metadata.map { metadata in
@@ -99,7 +122,8 @@ struct UpdateReleaseNotes: AsyncParsableCommand {
 
     func run() async throws {
         let configuration = try release.configuration()
-        let text = try await renderedOutput(automation: makeAutomation(configuration: configuration), configuration: configuration)
+        let automation = try release.authentication.automation(configuration)
+        let text = try await renderedOutput(automation: automation, configuration: configuration)
         print(text)
     }
 
@@ -107,7 +131,7 @@ struct UpdateReleaseNotes: AsyncParsableCommand {
         let plan = try await automation.updateReleaseNotes(
             appLookup: try release.appLookup(configuration: configuration),
             version: release.version,
-            metadataPath: release.metadataPath(metadataPath, configuration: configuration),
+            metadataPath: try metadataPath.nonEmpty ?? configuration.metadataDirectory(version: release.version),
             platform: release.platform(configuration: configuration),
             options: try release.executionOptions()
         )
@@ -128,7 +152,8 @@ struct UpdateMetadata: AsyncParsableCommand {
 
     func run() async throws {
         let configuration = try release.configuration()
-        let text = try await renderedOutput(automation: makeAutomation(configuration: configuration), configuration: configuration)
+        let automation = try release.authentication.automation(configuration)
+        let text = try await renderedOutput(automation: automation, configuration: configuration)
         print(text)
     }
 
@@ -136,7 +161,7 @@ struct UpdateMetadata: AsyncParsableCommand {
         let plan = try await automation.updateMetadata(
             appLookup: try release.appLookup(configuration: configuration),
             version: release.version,
-            metadataPath: release.metadataPath(metadataPath, configuration: configuration),
+            metadataPath: try metadataPath.nonEmpty ?? configuration.metadataDirectory(version: release.version),
             platform: release.platform(configuration: configuration),
             options: try release.executionOptions()
         )
@@ -157,7 +182,8 @@ struct AttachBuild: AsyncParsableCommand {
 
     func run() async throws {
         let configuration = try release.configuration()
-        let text = try await renderedOutput(automation: makeAutomation(configuration: configuration), configuration: configuration)
+        let automation = try release.authentication.automation(configuration)
+        let text = try await renderedOutput(automation: automation, configuration: configuration)
         print(text)
     }
 
@@ -198,7 +224,8 @@ struct UpdateScreenshots: AsyncParsableCommand {
 
     func run() async throws {
         let configuration = try release.configuration()
-        let text = try await renderedOutput(automation: makeAutomation(configuration: configuration), configuration: configuration)
+        let automation = try release.authentication.automation(configuration)
+        let text = try await renderedOutput(automation: automation, configuration: configuration)
         print(text)
     }
 
@@ -210,7 +237,7 @@ struct UpdateScreenshots: AsyncParsableCommand {
         let plan = try await automation.updateScreenshots(
             appLookup: try release.appLookup(configuration: configuration),
             version: release.version,
-            screenshotsPath: release.screenshotsPath(screenshotsPath, configuration: configuration),
+            screenshotsPath: try screenshotsPath.nonEmpty ?? configuration.screenshotsDirectory(version: release.version),
             platform: release.platform(configuration: configuration),
             options: try release.mode.executionOptions(allowDestructive: allowDestructive, planToken: planToken,
                                                        allowUnrecoverableReplacement: allowUnrecoverableReplacement),
@@ -231,7 +258,8 @@ struct SubmitForReview: AsyncParsableCommand {
 
     func run() async throws {
         let configuration = try release.configuration()
-        let text = try await renderedOutput(automation: makeAutomation(configuration: configuration), configuration: configuration)
+        let automation = try release.authentication.automation(configuration)
+        let text = try await renderedOutput(automation: automation, configuration: configuration)
         print(text)
     }
 
@@ -256,6 +284,7 @@ struct SyncWebhooks: AsyncParsableCommand {
     @OptionGroup var lookup: AppLookupOptions
     @OptionGroup var mode: ExecutionModeOptions
     @OptionGroup var configurationOptions: ConfigurationOptions
+    @OptionGroup var authentication: AuthenticationOptions
 
     @Option(help: "Path to a webhooks JSON configuration file.")
     var config: String?
@@ -268,7 +297,8 @@ struct SyncWebhooks: AsyncParsableCommand {
 
     func run() async throws {
         let configuration = try configurationOptions.configuration()
-        let text = try await renderedOutput(automation: makeAutomation(configuration: configuration), configuration: configuration)
+        let automation = try authentication.automation(configuration)
+        let text = try await renderedOutput(automation: automation, configuration: configuration)
         print(text)
     }
 
@@ -293,6 +323,7 @@ struct ReleaseOptions: ParsableArguments {
     @OptionGroup var lookup: AppLookupOptions
     @OptionGroup var mode: ExecutionModeOptions
     @OptionGroup var configurationOptions: ConfigurationOptions
+    @OptionGroup var authentication: AuthenticationOptions
 
     @Option(help: "Target App Store version string.")
     var version: String
@@ -324,14 +355,6 @@ struct ReleaseOptions: ParsableArguments {
                 platform: platform(configuration: configuration)
             )
         )
-    }
-
-    func metadataPath(_ path: String?, configuration: ApogeeConfiguration) -> String {
-        path.nonEmpty ?? configuration.resolvedMetadataPath
-    }
-
-    func screenshotsPath(_ path: String?, configuration: ApogeeConfiguration) -> String {
-        path.nonEmpty ?? configuration.resolvedScreenshotsPath
     }
 }
 
@@ -428,12 +451,6 @@ enum PlatformArgument: String, ExpressibleByArgument {
             .visionOS
         }
     }
-}
-
-private func makeAutomation(configuration: ApogeeConfiguration) throws -> ReleaseAutomation {
-    let credentials = try AppStoreConnectCredentials.load(credentialEnvironment: configuration.credentials)
-    let api = GeneratedAppStoreConnectAPI(credentials: credentials)
-    return ReleaseAutomation(api: api)
 }
 
 private extension Optional where Wrapped == String {

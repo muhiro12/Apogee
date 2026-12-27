@@ -47,7 +47,13 @@ with tempfile.TemporaryDirectory() as directory:
             assert "tools" in hello["capabilities"]
             exchange("notifications/initialized", {})
             tools = exchange("tools/list", {}, 2)["result"]["tools"]
-            assert len(tools) == 12
+            version = subprocess.check_output([binary, "--version"], text=True, env={}).strip()
+            assert version and hello["serverInfo"]["version"] == version
+            assert len(tools) == 13
+            report = exchange("tools/call", {"name": "doctor"}, 7)["result"]["structuredContent"]
+            assert report["apogeeVersion"] == version
+            assert report["configuration"] == "shared" and report["credentials"] == "missing"
+            assert report["mcpAllowsApply"] is False and report["metadata"] == "not-checked"
             assert all("apply" not in tool["inputSchema"]["properties"] for tool in tools)
             unknown = exchange("tools/call", {"name": "unknown"}, 3)
             assert unknown["error"]["code"] == -32602

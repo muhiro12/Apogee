@@ -107,6 +107,40 @@ assert_json_failure() {
 }
 assert_json_failure validate-metadata --metadata-path "$temporary_directory/empty-metadata" --output json
 assert_json_failure validate-metadata --output invalid
+assert_json_failure release-status --version 1.0 --all-platforms --platform IOS --output json
+assert_json_failure doctor --apply
+if env -i ASC_KEY_ID=example ASC_ISSUER_ID=example ASC_PRIVATE_KEY_PATH="$temporary_directory/private-sentinel.p8" \
+    "$binary" doctor --check-remote --app-id example --output json \
+    > "$temporary_directory/doctor-out.txt" 2> "$temporary_directory/doctor-error.txt"; then
+    echo 'A missing credential unexpectedly passed the remote check.' >&2
+    exit 1
+fi
+test ! -s "$temporary_directory/doctor-out.txt"
+grep -q 'Cannot load team credentials' "$temporary_directory/doctor-error.txt"
+if grep -q 'private-sentinel' "$temporary_directory/doctor-error.txt"; then
+    echo 'A diagnostic exposed the key path.' >&2
+    exit 1
+fi
+assert_json_failure doctor --check-remote --app-id example --credentials-file "$temporary_directory/missing.json"
+mkdir -p "$temporary_directory/Metadata/2.0/ja"
+echo 'Example' > "$temporary_directory/Metadata/2.0/ja/description.txt"
+echo '{"metadataPath":"Metadata/{version}"}' > "$temporary_directory/apogee.json"
+assert_json_failure validate-metadata --apogee-config "$temporary_directory/apogee.json"
+assert_json_failure validate-metadata --apogee-config "$temporary_directory/apogee.json" --version ../other
+"$binary" validate-metadata --apogee-config "$temporary_directory/apogee.json" --version 2.0 >/dev/null
+"$binary" validate-metadata --apogee-config "$temporary_directory/apogee.json" \
+  --metadata-path "$temporary_directory/Metadata/2.0" >/dev/null
+env -i "$binary" doctor --apogee-config "$temporary_directory/apogee.json" --version 2.0 --output json \
+  > "$temporary_directory/diagnostics.json"
+python3 - "$temporary_directory/diagnostics.json" <<'PYTHON'
+import json
+import sys
+with open(sys.argv[1]) as stream:
+    result = json.load(stream)
+assert result["mode"] == "local" and result["credentials"] == "missing"
+assert result["metadata"] == "valid" and result["locales"] == ["ja"]
+assert result["configuration"] == "file" and result["target"] is None
+PYTHON
 assert_json_failure create-version --version 2.0 --apply --dry-run --output json
 assert_json_failure release-status --version 2.0 --app-id EXAMPLE_APP_ID \
   --apogee-config "$temporary_directory/missing.json" --output json

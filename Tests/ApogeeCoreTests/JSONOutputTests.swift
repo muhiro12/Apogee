@@ -239,3 +239,49 @@ private func dictionary(_ object: [String: Any], _ key: String) throws -> [Strin
 private func jsonFixture(_ name: String) -> String {
     URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures/AppStore/\(name)").path
 }
+
+@Test(arguments: ["mixed", "absent", "failure", "mismatch"])
+func allPlatformsDistinguishAbsenceFromErrors(scenario: String) async throws {
+    let transport = StubTransport { request, _, _ in
+        #expect(request.method == .get)
+        let path = request.path ?? ""
+        if path.contains("reviewSubmissions") {
+            return try jsonResponse(["data": [], "links": ["self": "unused"]])
+        }
+        if path.contains("/apps/app-1/appStoreVersions") {
+            if path.contains("MAC_OS"), scenario == "failure" {
+                return try jsonResponse(["errors": [["status": "403", "code": "FORBIDDEN", "title": "Denied"]]], status: 403)
+            }
+            if scenario == "absent" || !path.contains("IOS") {
+                return try jsonResponse(["data": [], "links": ["self": "unused"]])
+            }
+            let attributes = ["versionString": "2.0", "platform": scenario == "mismatch" ? "MAC_OS" : "IOS"]
+            return try jsonResponse([
+                "data": [["type": "appStoreVersions", "id": "v1", "attributes": attributes]],
+                "links": ["self": "unused"],
+            ])
+        }
+        if path.contains("/appStoreVersions/v1") {
+            return try jsonResponse([
+                "data": ["type": "appStoreVersions", "id": "v1", "relationships": ["build": ["data": NSNull()]]],
+                "links": ["self": "unused"],
+            ])
+        }
+        return try jsonResponse(["data": ["type": "apps", "id": "app-1"], "links": ["self": "unused"]])
+    }
+    let command = try ReleaseStatusCommand.parse(["--app-id", "app-1", "--version", "2.0", "--all-platforms", "--output", "json"])
+    let automation = ReleaseAutomation(api: testAPI(transport: transport))
+    if scenario != "mixed" {
+        await #expect(throws: ApogeeError.self) {
+            try await command.renderedOutput(automation: automation, configuration: .init())
+        }
+        return
+    }
+    let report = try jsonObject(await command.renderedOutput(automation: automation, configuration: .init(defaultPlatform: .macOS)))
+    #expect(report["kind"] as? String == "release-statuses")
+    #expect(report["missingPlatforms"] as? [String] == ["MAC_OS", "TV_OS", "VISION_OS"])
+    let statuses = try #require(report["statuses"] as? [[String: Any]])
+    #expect(statuses.count == 1)
+    #expect(try dictionary(statuses[0], "requestedTarget")["platform"] as? String == "IOS")
+    #expect(try dictionary(statuses[0], "status")["build"] is NSNull)
+}

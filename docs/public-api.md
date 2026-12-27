@@ -203,6 +203,11 @@ The [local MCP server](mcp.md) exposes the release operations below through
 version are provisional. It shares the same operation and confirmation
 semantics. The CLI defaults below apply to direct release commands.
 
+Standalone `apogee --version` prints the build identifier. Subcommand
+`--version` options select the Store version. Commands using team credentials
+and `mcp` accept an explicit [private credentials file](../README.md#private-credential-file)
+via `--credentials-file`. It replaces environment authentication for the call.
+
 All commands support `--apogee-config` and `--help`/`-h`. An absent implicit
 `apogee.json` uses defaults; an explicitly selected missing file fails. The
 SwiftPM plugin forwards the same command/option surface and runs relative to the
@@ -216,9 +221,10 @@ hashing, human rendering, or confirmation tokens.
 
 | Command | Additional options | Behavior |
 | --- | --- | --- |
-| `validate-metadata` | `--metadata-path`, `--release-notes-only` | Local-only validation |
+| `doctor` | Lookup, `--version`, `--metadata-path`, `--check-remote`, `--output` | Local diagnostics with an optional remote app read |
+| `validate-metadata` | `--version`, `--metadata-path`, `--release-notes-only` | Local-only validation |
 | `build-feedback` | Lookup, `--version`, `--build-version`, `--platform`, `--output`, `--export-path` | Remote feedback reads; artifacts download only into an explicit private destination |
-| `release-status` | Lookup, `--version`, `--platform` | Remote read only |
+| `release-status` | Lookup, `--version`, `--platform` or `--all-platforms` | Remote read only |
 | `read-metadata` | Lookup, `--version`, `--platform`, `--save-to` | Remote read only; JSON snapshot with optional new-file export |
 | `create-version` | Lookup, `--version`, `--platform`, `--release-type`, `--earliest-release-date`, mode | Create an absent version; default to manual release and verify identity, requested policy/date, and preparation state |
 | `update-release-notes` | Lookup, `--version`, `--platform`, mode, `--metadata-path` | What's New only |
@@ -250,9 +256,11 @@ Mode is `--dry-run` or `--apply`, never both; omission means dry-run.
 Relative configured content paths, including defaults, resolve against the loaded
 configuration file's directory. Explicit CLI content paths resolve against the
 working directory. Directly constructed/decoded configurations have no file base.
-The private key path is an environment value, not a configuration-relative path.
-A nonempty base64 key takes precedence over a file path. Credentials never belong
-in configuration JSON.
+CLI and configured MCP commands expand `{version}` in `metadataPath` and
+`screenshotsPath` only from an explicit dotted numeric version. Direct
+library path properties and explicit overrides remain literal. With environment
+authentication, a nonempty base64 key takes precedence over a file path.
+Credentials never belong in the repository's `apogee.json`.
 
 Metadata lives in `<metadataPath>/<locale>/`: `release_notes.txt`,
 `description.txt`, `keywords.txt`, `promotional_text.txt`, `support_url.txt`, and

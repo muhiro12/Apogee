@@ -116,3 +116,45 @@ private func temporaryDirectory() -> URL {
     try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
     return url
 }
+
+@Test
+func privateCredentialsUseAnExplicitOwnerOnlyFileAndKey() throws {
+    let root = temporaryDirectory()
+    defer {
+        try? FileManager.default.removeItem(at: root)
+    }
+    let account = root.appendingPathComponent("account.json")
+    let key = root.appendingPathComponent("private.p8")
+    let link = root.appendingPathComponent("link")
+    try P256.Signing.PrivateKey().pemRepresentation.write(to: key, atomically: true, encoding: .utf8)
+    try JSONEncoder().encode([
+        "keyID": "private-id", "issuerID": "private-issuer", "privateKeyPath": key.path,
+    ]).write(to: account)
+    let files = FileManager.default
+    for url in [account, key] {
+        try files.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
+    }
+    let credentials = try AppStoreConnectCredentials.loadPrivateFile(at: account.path)
+    #expect(credentials.keyID == "private-id")
+    #expect(credentials.issuerID == "private-issuer")
+    _ = try JSONWebTokenSigner(credentials: credentials).signedToken()
+    for url in [account, key] {
+        try files.setAttributes([.posixPermissions: 0o644], ofItemAtPath: url.path)
+        #expect(throws: ApogeeError.self) {
+            try AppStoreConnectCredentials.loadPrivateFile(at: account.path)
+        }
+        try files.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
+    }
+    try files.createSymbolicLink(at: link, withDestinationURL: account)
+    #expect(throws: ApogeeError.self) {
+        try AppStoreConnectCredentials.loadPrivateFile(at: link.path)
+    }
+    try Data("private-sentinel".utf8).write(to: account)
+    do {
+        _ = try AppStoreConnectCredentials.loadPrivateFile(at: account.path)
+        Issue.record("Malformed credentials loaded")
+    } catch {
+        #expect(!error.localizedDescription.contains("private-sentinel"))
+        #expect(!error.localizedDescription.contains(account.path))
+    }
+}

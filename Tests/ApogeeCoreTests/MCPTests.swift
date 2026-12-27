@@ -175,3 +175,112 @@ func mcpReviewSubmissionDoesNotReportSuccessAfterFailedVerification() async thro
     #expect(text.contains("UNRESOLVED_ISSUES"))
     #expect(text.contains("before retrying"))
 }
+
+@Test
+func doctorChecksTheFixedAppOnlyWhenRequestedAndNeverAcceptsCredentials() async throws {
+    let configuration = ApogeeConfiguration(appID: "app-1", defaultPlatform: .macOS)
+    let tools = MCPReleaseTools(configuration: configuration, allowApply: true) { _ in
+        .init(api: FakeAppStoreConnectAPI())
+    }
+    let local = try await tools.call(.init(name: "doctor", arguments: ["metadata_path": fixturePath("Metadata")]))
+    let diagnostics = try #require(local.structuredContent?.objectValue)
+    #expect(diagnostics["mode"] == "local")
+    #expect(diagnostics["target"] == .null)
+    #expect(diagnostics["metadata"] == "valid")
+    #expect(diagnostics["defaultPlatform"] == "MAC_OS")
+    #expect(diagnostics["mcpAllowsApply"] == true)
+    let remote = try await tools.call(.init(name: "doctor", arguments: ["check_remote": true]))
+    #expect(remote.structuredContent?.objectValue?["target"]?.objectValue?["app"]?.objectValue?["id"] == "app-1")
+    for key in ["app_id", "credentials_file", "apogee_config", "apply"] {
+        let rejected = try await tools.call(.init(name: "doctor", arguments: [key: "other"]))
+        #expect(rejected.isError == true)
+    }
+}
+
+@Test
+func sharedDoctorRequiresATargetForRemoteChecksAndAllowsOfflineDiagnosis() async throws {
+    let tools = MCPReleaseTools { _ in
+        throw ApogeeError.missingEnvironmentVariable("private-sentinel")
+    }
+    let result = try await tools.call(.init(name: "doctor", arguments: [:]))
+    let report = try #require(result.structuredContent?.objectValue)
+    #expect(report["credentials"] == "missing")
+    #expect(report["metadata"] == "not-checked")
+    #expect(report["mcpAllowsApply"] == false)
+    #expect(!String(describing: result).contains("private-sentinel"))
+    let invalid = try await tools.call(.init(name: "doctor", arguments: ["check_remote": true]))
+    #expect(invalid.isError == true)
+    #expect(!String(describing: invalid).contains("private-sentinel"))
+}
+
+@Test
+func configuredMCPExpandsVersionForValidationAndPlans() async throws {
+    let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures/AppStore")
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    defer {
+        try? FileManager.default.removeItem(at: folder)
+    }
+    try FileManager.default.copyItem(at: root.appendingPathComponent("Metadata"), to: folder.appendingPathComponent("1.2.3"))
+    let configuration = ApogeeConfiguration(appID: "app-1", metadataPath: folder.path + "/{version}")
+    let api = FakeAppStoreConnectAPI()
+    let tools = MCPReleaseTools(configuration: configuration) { _ in .init(api: api) }
+    let missing = try await tools.call(.init(name: "validate-metadata", arguments: [:]))
+    #expect(missing.isError == true)
+    for name in ["validate-metadata", "update-release-notes", "update-metadata"] {
+        let result = try await tools.call(.init(name: name, arguments: ["version": "1.2.3"]))
+        #expect(result.isError == false)
+    }
+    #expect(await api.updatedLocalizationIDs.isEmpty)
+}
+
+@Test
+func allPlatformsAreReadOnlyAndExcludeAnExplicitPlatform() async throws {
+    let tools = MCPReleaseTools { _ in .init(api: FakeAppStoreConnectAPI()) }
+    var arguments: [String: Value] = ["app_id": "app-1", "version": "1.2.3", "all_platforms": true]
+    let result = try await tools.call(.init(name: "release-status", arguments: arguments))
+    #expect(result.structuredContent?.objectValue?["mode"] == "read-only")
+    #expect(result.structuredContent?.objectValue?["statuses"]?.arrayValue?.count == 4)
+    arguments["platform"] = "IOS"
+    let conflict = try await tools.call(.init(name: "release-status", arguments: arguments))
+    #expect(conflict.isError == true)
+}
+
+@Test
+func mcpPinsExplicitAccountAndLoadFailureUntilRestart() async throws {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    let files = FileManager.default
+    try files.createDirectory(at: root, withIntermediateDirectories: true)
+    defer {
+        try? files.removeItem(at: root)
+    }
+    let account = root.appendingPathComponent("account.json")
+    let key = root.appendingPathComponent("key.p8")
+    let command = try MCPCommand.parse(["--credentials-file", account.path])
+    let failed = command.makeTools(configuration: nil)
+    try JSONEncoder().encode([
+        "keyID": "example", "issuerID": "example", "privateKeyPath": key.path,
+    ]).write(to: account)
+    try Data("test-key-placeholder".utf8).write(to: key)
+    for url in [account, key] {
+        try files.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
+    }
+    let loaded = command.makeTools(configuration: nil)
+    try files.removeItem(at: key)
+    let restarted = command.makeTools(configuration: nil)
+    for (tools, expected) in [(failed, "invalid"), (loaded, "configured"), (restarted, "invalid")] {
+        let result = try await tools.call(.init(name: "doctor", arguments: [:]))
+        #expect(result.structuredContent?.objectValue?["credentials"] == .string(expected))
+        #expect(!String(describing: result).contains(root.path))
+    }
+}
+
+@Test
+func remoteDoctorDoesNotRevealThePrivateKeyPath() async throws {
+    let tools = MCPReleaseTools { _ in
+        throw ApogeeError.missingCredentialFile("private-sentinel")
+    }
+    let report = try await tools.call(.init(name: "doctor", arguments: ["check_remote": true, "app_id": "app-1"]))
+    #expect(report.isError == true)
+    #expect(!String(describing: report).contains("private-sentinel"))
+}

@@ -10,6 +10,7 @@ struct ReadMetadata: AsyncParsableCommand {
 
     @OptionGroup var lookup: AppLookupOptions
     @OptionGroup var configurationOptions: ConfigurationOptions
+    @OptionGroup var authentication: AuthenticationOptions
     @Option(help: "Target App Store version string.")
     var version: String
     @Option(help: "App Store platform.")
@@ -19,8 +20,7 @@ struct ReadMetadata: AsyncParsableCommand {
 
     func run() async throws {
         let configuration = try configurationOptions.configuration()
-        let credentials = try AppStoreConnectCredentials.load(credentialEnvironment: configuration.credentials)
-        let automation = ReleaseAutomation(api: GeneratedAppStoreConnectAPI(credentials: credentials))
+        let automation = try authentication.automation(configuration)
         let data = try await snapshotData(automation: automation, configuration: configuration)
         FileHandle.standardOutput.write(data)
     }

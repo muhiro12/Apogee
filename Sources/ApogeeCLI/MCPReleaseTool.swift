@@ -42,12 +42,25 @@ struct MCPReleaseTool: Sendable {
             .flag("allow_unrecoverable_replacement", "Legacy adapters only. Allow replacement without recovery."),
         ] : []
         return [
-            .init(ReleaseStatusCommand.self, version),
+            .init(Doctor.self, lookup + [
+                .path("metadata_path", "Optional directory containing locale folders."),
+                .init("version", "Version for a configured {version} path."),
+                .flag("check_remote", "Confirm read access to the selected app."),
+            ]) { doctor, settings, automation in
+                try await doctor.report(configuration: settings, sharedServer: configuration == nil,
+                                        allowApply: allowApply, automation: automation)
+            },
+            .init(ReleaseStatusCommand.self, version + [
+                .flag("all_platforms", "Check all supported platforms. Omit platform when enabled."),
+            ]),
             .init(BuildFeedbackCommand.self, version + [build, .path("export_path", "Download artifacts to a private directory.")]),
             .init(ReadMetadata.self, version + [.path("save_to", "Write the snapshot to a new file.")]),
             .init(CreateVersion.self, plan + publication),
             .init(UpdateVersionSettings.self, plan + publication + [.init("copyright", "Omit to preserve the current value.")]),
-            .init(ValidateMetadata.self, [metadata, .flag("release_notes_only", "Only validate release_notes.txt.")]),
+            .init(ValidateMetadata.self, [
+                metadata, .init("version", "Version for a configured {version} path."),
+                .flag("release_notes_only", "Only validate release_notes.txt."),
+            ]),
             .init(UpdateReleaseNotes.self, plan + [metadata]),
             .init(UpdateMetadata.self, plan + [metadata]),
             .init(AttachBuild.self, plan + [build]),
@@ -60,6 +73,15 @@ struct MCPReleaseTool: Sendable {
     }
 
     private init<Command: MCPCommandOutput>(_ command: Command.Type, _ fields: [Field]) {
+        self.init(command, fields) { parsed, configuration, automation in
+            try await parsed.output(configuration: configuration, automation: automation)
+        }
+    }
+
+    private init<Command: ParsableCommand>(
+        _ command: Command.Type, _ fields: [Field],
+        output: @escaping @Sendable (Command, ApogeeConfiguration, MCPReleaseTools.Automation) async throws -> String
+    ) {
         self.fields = fields
         let local = command == ValidateMetadata.self
         let writes = fields.contains { ["apply", "save_to", "export_path"].contains($0.key) }
@@ -77,7 +99,7 @@ struct MCPReleaseTool: Sendable {
         run = { arguments, configuration, automation in
             let options = command == ReadMetadata.self ? arguments : arguments + ["--output=json"]
             let parsed = try Command.parse(options)
-            return try await parsed.output(configuration: configuration, automation: automation)
+            return try await output(parsed, configuration, automation)
         }
     }
 
@@ -86,7 +108,9 @@ struct MCPReleaseTool: Sendable {
         if let unknown = arguments.keys.first(where: { !keys.contains($0) }) {
             throw ValidationError("Unknown or disabled option \(unknown). Check the tool schema.")
         }
-        if keys.contains("app_id"), (arguments["app_id"] == nil) == (arguments["bundle_id"] == nil) {
+        let needsTarget = tool.name != "doctor" || arguments["check_remote"] == true ||
+            arguments["app_id"] != nil || arguments["bundle_id"] != nil
+        if needsTarget, keys.contains("app_id"), (arguments["app_id"] == nil) == (arguments["bundle_id"] == nil) {
             throw ValidationError("Supply exactly one of app_id and bundle_id.")
         }
         var options: [String] = []

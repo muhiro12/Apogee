@@ -14,8 +14,7 @@ struct CreateVersion: AsyncParsableCommand {
     func run() async throws {
         _ = try publication.policy()
         let configuration = try release.configuration()
-        let credentials = try AppStoreConnectCredentials.load(credentialEnvironment: configuration.credentials)
-        let automation = ReleaseAutomation(api: GeneratedAppStoreConnectAPI(credentials: credentials))
+        let automation = try release.authentication.automation(configuration)
         print(try await renderedOutput(automation: automation, configuration: configuration))
     }
 

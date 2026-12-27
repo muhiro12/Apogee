@@ -73,7 +73,12 @@ let package = Package(
             path: "Sources/ApogeeCLI",
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency"),
-            ]
+            ],
+            plugins: [.plugin(name: "ApogeeBuildInfo")]
+        ),
+        .plugin(
+            name: "ApogeeBuildInfo",
+            capability: .buildTool()
         ),
         .plugin(
             name: "ApogeeCommandPlugin",

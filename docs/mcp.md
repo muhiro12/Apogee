@@ -3,7 +3,7 @@
 Use the [shared executable](../README.md#shared-cli) with a trusted MCP client.
 The client starts `apogee mcp` over standard I/O and closes stdin to stop it.
 No network listener, running app or open repository is required. The MCP
-adapter is provisional. Its server version identifies the adapter revision.
+adapter is provisional. Its server version matches `apogee --version`.
 
 ## Connect and check
 
@@ -13,6 +13,13 @@ absolute executable path and the argument `mcp`.
 ```sh
 codex mcp add apogee -- "$(command -v apogee)" mcp
 ```
+
+For a [private credential file](../README.md#private-credential-file), append
+`--credentials-file` and the absolute path after `mcp` in the launch command.
+Only the launcher can select this file. The server never accepts a credential
+file as a tool argument. It loads the selected JSON and key once at startup.
+Restart after changing either file, including after correcting a load error.
+Offline checks remain available when loading fails.
 
 Reconnect the client and ask it to list Apogee tools. Try an offline call
 using the absolute directory that contains the locale folders.
@@ -53,9 +60,21 @@ paths resolve beside the file. Tool path arguments must be absolute.
 Without a launch configuration, the server ignores the working directory's
 `apogee.json` and requires explicit input paths.
 
+## Inspect a deployment
+
+Call `doctor` with no arguments to check local credential availability and
+whether this session permits explicit apply. A shared server skips metadata
+unless given an absolute `metadata_path`. A configured server can expand
+`{version}` in input paths using the tool's `version`. To confirm read access,
+set `check_remote` to true and identify the app as for other remote calls.
+
+For `release-status`, pass `all_platforms: true` and omit `platform` to check
+one version across all supported platforms. Inspect each result and the
+list of missing platforms separately.
+
 ## Plan and apply
 
-All twelve [release operations](public-api.md#cli-and-configuration) use their
+The [release operations](public-api.md#cli-and-configuration) use their
 CLI names. Inspect `tools/list` for the current session's arguments. Options
 use snake case, such as `build_version`. Omit `apply` to plan. Results use the
 CLI JSON or metadata snapshot as both `structuredContent` and JSON text.

@@ -1,6 +1,6 @@
 # JSON command results
 
-Use `--output json` to consume `release-status` and plan command results without
+Use `--output json` for `doctor`, `release-status` and plan results without
 parsing the human renderer. `--output text` remains the default for those commands.
 This includes `validate-metadata`, `create-version`, `update-release-notes`,
 `update-metadata`, `attach-build`, `update-screenshots`, `submit-for-review`, and
@@ -62,7 +62,7 @@ using the payload, and fail closed on unrecognized modes or action kinds.
 
 | Field | Meaning |
 | --- | --- |
-| `kind` | `release-status` or `release-plan` |
+| `kind` | `diagnostics`, `release-status`, `release-statuses`, or `release-plan` |
 | `command` | The invoked command name |
 | `mode` | `read-only` for status; `local` for offline validation; `dry-run` or `apply` for remote plans |
 | `requestedTarget` | Effective lookup after CLI/configuration precedence: nullable `appID`, `bundleID`, `version`, and `platform`. Only the selected app lookup is populated. Null for local validation. |
@@ -73,6 +73,28 @@ version object contains only identity fields: `id`, nullable `versionString`, an
 nullable `platform`. Pre-apply lifecycle state is not presented as post-apply
 status. A version object is absent (`null`) for app-scoped webhook plans and a
 version-creation dry-run. Successful creation reports the identity read back.
+
+### Diagnostics
+
+`doctor` returns `kind: diagnostics`, `apogeeVersion`, `configuration`
+(`file`, `defaults`, or `shared`), `defaultPlatform`, and `mcpAllowsApply`
+(null for direct CLI). `credentials` is `missing`, `invalid`, `configured`
+(local inputs present), or `verified` (remote app lookup succeeded).
+Local checks do not validate signing or account permissions. `metadata`
+is `valid`, `invalid`, `no-matching-files`, or `not-checked`. `locales` lists
+the validated folders. Inspect these fields even after a successful exit.
+`requestedTarget` is null without a selected app. `target` is null unless
+`--check-remote` succeeds, in which case it contains the app and a null
+version. Remote errors fail the command.
+
+### Multiple platforms
+
+`release-status --all-platforms` returns `kind: release-statuses` and a null
+top-level `target`. Each entry in `statuses` is a complete single-platform
+result. `missingPlatforms` lists platforms on which the requested version was
+absent. Both arrays follow IOS, MAC_OS, TV_OS, VISION_OS order. An ambiguous
+match, a failed request or absence on every platform fails the entire command.
+No partial report is emitted.
 
 ### Release status
 

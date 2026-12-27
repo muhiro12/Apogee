@@ -222,6 +222,29 @@ public struct ReleaseAutomation: Sendable {
         platform: Platform = .iOS
     ) async throws -> ReleaseStatus {
         let context = try await releaseContext(appLookup: appLookup, version: version, platform: platform)
+        return try await status(for: context, platform: platform)
+    }
+
+    package func releaseStatuses(appLookup: AppLookup, version: String) async throws -> [(Platform, ReleaseStatus?)] {
+        let app = try await resolveApp(appLookup)
+        var results: [(Platform, ReleaseStatus?)] = []
+        for platform in [Platform.iOS, .macOS, .tvOS, .visionOS] {
+            try Task.checkCancellation()
+            let versions = try await api.appStoreVersions(appID: app.id, version: version, platform: platform)
+            guard !versions.isEmpty else {
+                results.append((platform, nil))
+                continue
+            }
+            let context = try checkedContext(app: app, versions: versions, version: version, platform: platform)
+            results.append((platform, try await status(for: context, platform: platform)))
+        }
+        guard results.contains(where: { $0.1 != nil }) else {
+            throw ApogeeError.appStoreVersionNotFound(appID: app.id, version: version)
+        }
+        return results
+    }
+
+    private func status(for context: ReleaseContext, platform: Platform) async throws -> ReleaseStatus {
         let build = try await api.build(versionID: context.version.id)
         let submissions = try await api.reviewSubmissions(appID: context.app.id, platform: platform)
         return .init(
@@ -743,6 +766,12 @@ public struct ReleaseAutomation: Sendable {
     private func releaseContext(appLookup: AppLookup, version: String, platform: Platform) async throws -> ReleaseContext {
         let app = try await resolveApp(appLookup)
         let versions = try await api.appStoreVersions(appID: app.id, version: version, platform: platform)
+        return try checkedContext(app: app, versions: versions, version: version, platform: platform)
+    }
+
+    private func checkedContext(
+        app: AppStoreConnectApp, versions: [AppStoreConnectVersion], version: String, platform: Platform
+    ) throws -> ReleaseContext {
         let appStoreVersion = try exactlyOneVersion(versions, appID: app.id, version: version)
         guard !appStoreVersion.id.isEmpty,
               appStoreVersion.versionString == nil || appStoreVersion.versionString == version,
@@ -752,7 +781,7 @@ public struct ReleaseAutomation: Sendable {
         return .init(app: app, version: appStoreVersion)
     }
 
-    private func resolveApp(_ appLookup: AppLookup) async throws -> AppStoreConnectApp {
+    package func resolveApp(_ appLookup: AppLookup) async throws -> AppStoreConnectApp {
         switch appLookup {
         case let .appID(appID):
             let app = try await api.app(id: appID)

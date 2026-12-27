@@ -69,6 +69,7 @@ cd Apogee
 git rev-parse HEAD
 swift package experimental-install -c release --disable-automatic-resolution --product apogee
 export PATH="$HOME/.swiftpm/bin:$PATH"
+apogee --version
 apogee --help
 ```
 
@@ -89,11 +90,23 @@ swift package experimental-install -c release --disable-automatic-resolution --p
 ```
 
 Run `command -v apogee` to check which executable your shell selects.
-From an app repository with a root configuration, try an offline check:
+The standalone `apogee --version` and MCP initialization identify the same
+build. A clean tagged checkout reports its release tag. Other builds report
+`development`, with a revision and dirty marker when available. Source
+archives without Git metadata cannot identify a tag.
+
+From an app repository, inspect the local setup, then validate the inputs:
 
 ```sh
+apogee doctor
 apogee validate-metadata --output json
 ```
+
+`doctor` reports configuration, credential availability, the selected app,
+default platform and local metadata coverage. It can report missing items
+and still exit successfully. Use `validate-metadata` to require valid files.
+Add `doctor --check-remote` to resolve the selected app with a read-only API
+request. This cannot establish write permissions.
 
 For an existing release-tools package, keep its configuration in place:
 
@@ -101,9 +114,10 @@ For an existing release-tools package, keep its configuration in place:
 apogee validate-metadata --apogee-config Tools/Release/apogee.json
 ```
 
-If inputs are grouped by version, also pass `--metadata-path` with the
-directory containing the locale folders. See [adoption](docs/adoption.md)
-for path resolution and a gradual switch from the plugin.
+For version-specific inputs, configure [version directories](#version-directories)
+or pass `--metadata-path` with the directory containing the locale folders.
+See [adoption](docs/adoption.md) for path resolution and a gradual switch
+from the plugin.
 
 ### MCP server
 
@@ -160,7 +174,7 @@ sources without installing the CLI.
 ## Authentication
 
 Apogee keeps repository-safe defaults in a root `apogee.json` file and reads
-App Store Connect API key material from environment variables.
+App Store Connect API key material from environment variables by default.
 The current authentication flow requires a **team API key** and its issuer ID;
 individual API keys are not supported. See Apple's
 [API key setup](https://developer.apple.com/help/app-store-connect/get-started/app-store-connect-api/).
@@ -218,7 +232,60 @@ tokens, or webhook secret values. Webhook plans may include the secret
 environment variable name so dry-runs remain reviewable without exposing the
 secret itself.
 
+### Private credential file
+
+To share a team key across CLI and MCP sessions without a shell wrapper,
+create a private JSON file outside the repository. For example, use
+`$HOME/.config/apogee/credentials.json` with the following fields:
+
+```json
+{
+  "keyID": "YOUR_KEY_ID",
+  "issuerID": "YOUR_ISSUER_ID",
+  "privateKeyPath": "/absolute/path/to/your-key.p8"
+}
+```
+
+Keep both files owned by the current user, with permissions `0600` or
+`0400`. Use regular files up to 64 KiB each, no symbolic links, and a private
+parent directory.
+The key path must be absolute. Pass the JSON path explicitly:
+
+```sh
+apogee doctor --credentials-file "$HOME/.config/apogee/credentials.json"
+apogee mcp --credentials-file "$HOME/.config/apogee/credentials.json"
+```
+
+This selects one complete account for the command or server. Restart the
+server after changing the JSON or its referenced key. Missing or
+invalid files never fall back to environment credentials. No file is
+auto-discovered. Keep credentials out of `apogee.json` and tool arguments.
+
 ## Metadata Layout
+
+### Version directories
+
+Use an optional `{version}` placeholder in configured input paths:
+
+```json
+{
+  "bundleID": "com.example.app",
+  "metadataPath": "AppStore/Metadata/{version}",
+  "screenshotsPath": "AppStore/Screenshots/{version}"
+}
+```
+
+```sh
+apogee doctor --version 2.0
+apogee validate-metadata --version 2.0
+apogee update-metadata --version 2.0 --dry-run
+```
+
+The version must consist of digits separated by optional dots, such as
+`2.0` or `2.0.1`. Apogee never picks the latest folder. Explicit path
+arguments override configuration and are used literally.
+
+### Default layout
 
 ```text
 AppStore/Metadata/
@@ -270,6 +337,7 @@ command plugin, replace the leading `apogee` with
 apogee validate-metadata --release-notes-only
 
 apogee release-status --version 1.2.3
+apogee release-status --version 1.2.3 --all-platforms
 
 apogee build-feedback --version 1.2.3 --build-version 123 --output json
 

@@ -102,7 +102,30 @@ struct OutputOptions: ParsableArguments {
         guard output == .json else {
             return PlanRenderer().render(status)
         }
+        return try json(statusObject(status, requestedTarget: requestedTarget))
+    }
+
+    func render(_ statuses: [(Platform, ReleaseStatus?)], lookup: AppLookup, version: String) throws -> String {
+        try Task.checkCancellation()
+        guard output == .json else {
+            return statuses.map { platform, status in
+                let summary = status.map { PlanRenderer().render($0) } ?? "No matching version."
+                return "\(platform.rawValue)\n\(summary)"
+            }.joined(separator: "\n\n")
+        }
+        let matches = statuses.compactMap { platform, status in
+            status.map { statusObject($0, requestedTarget: .init(lookup: lookup, version: version, platform: platform)) }
+        }
         return try json([
+            "schemaVersion": 1, "kind": "release-statuses", "command": "release-status", "mode": "read-only",
+            "requestedTarget": RequestedTarget(lookup: lookup, version: version).object,
+            "target": NSNull(), "statuses": matches,
+            "missingPlatforms": statuses.compactMap { platform, status in status == nil ? platform.rawValue : nil },
+        ])
+    }
+
+    private func statusObject(_ status: ReleaseStatus, requestedTarget: RequestedTarget) -> [String: Any] {
+        [
             "schemaVersion": 1, "kind": "release-status", "command": "release-status", "mode": "read-only",
             "requestedTarget": requestedTarget.object,
             "target": ["app": appObject(status.app), "version": versionObject(status.version)],
@@ -119,7 +142,7 @@ struct OutputOptions: ParsableArguments {
                     ]
                 },
             ],
-        ])
+        ]
     }
 }
 
@@ -169,7 +192,7 @@ extension OutputOptions {
     }
 }
 
-private func appObject(_ app: AppStoreConnectApp) -> [String: Any] {
+func appObject(_ app: AppStoreConnectApp) -> [String: Any] {
     ["id": app.id, "bundleID": nullable(app.bundleID), "name": nullable(app.name)]
 }
 
@@ -188,11 +211,11 @@ private func versionObject(_ version: AppStoreConnectVersion) -> [String: Any] {
     return object
 }
 
-private func nullable<T>(_ value: T?) -> Any {
+func nullable<T>(_ value: T?) -> Any {
     value as Any? ?? NSNull()
 }
 
-private func json(_ object: [String: Any]) throws -> String {
+func json(_ object: [String: Any]) throws -> String {
     let data = try JSONSerialization.data(withJSONObject: object, options: [.prettyPrinted, .sortedKeys])
     return String(decoding: data, as: UTF8.self)
 }
