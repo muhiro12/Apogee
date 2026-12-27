@@ -10,6 +10,7 @@ struct ApogeeCommand: AsyncParsableCommand {
         discussion: "Run apogee --version to identify the installed build.",
         subcommands: [
             ReleaseStatusCommand.self,
+            AppAvailabilityCommand.self,
             BuildFeedbackCommand.self,
             ReadMetadata.self,
             CreateVersion.self,

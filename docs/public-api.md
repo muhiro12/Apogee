@@ -21,6 +21,8 @@ server acceptance. Synthesized Codable/Hashable behavior belongs to its type.
 | `OperationMode` | Supported | Dry-run or apply |
 | `Platform` | Supported | API platform values |
 | `AppLookup` | Supported | Unique app selection |
+| `AppAvailability` | Supported | Verified app distribution settings across every returned territory page |
+| `AppAvailabilityError` | Supported | Unverified app territory coverage and sanitized HTTP failure details |
 | `ReleaseStatus` | Supported | Observed release snapshot |
 | `MetadataSnapshot` | Supported | Read-only localized metadata snapshot |
 | `ReleasePlan` | Supported | Structured differences and opaque confirmation token |
@@ -147,6 +149,11 @@ Apogee breaking change. Crypto, URLSession transport implementation, generated
 schemas, JWT encoding, and token-cache details are not public contracts.
 
 Only use trusted server URLs and transports: both receive authorization data.
+`ReleaseAutomation.appAvailability(appLookup:)` requires a complete territory
+inventory. The new `AppStoreConnectAPI.appAvailability(app:)` requirement
+defaults to `AppAvailabilityError.unsupportedAdapter`. An adapter must
+reject incomplete, ambiguous or unlinked territory records.
+
 Direct `AppStoreConnectAPI` mutation methods write immediately. They do not
 apply the CLI's dry-run or confirmation gates. Custom adapters must return every
 page, preserve unknown optional state and complete-or-nil review item linkage,
@@ -224,6 +231,7 @@ hashing, human rendering, or confirmation tokens.
 | `doctor` | Lookup, `--version`, `--metadata-path`, `--check-remote`, `--output` | Local diagnostics with an optional remote app read |
 | `validate-metadata` | `--version`, `--metadata-path`, `--release-notes-only` | Local-only validation |
 | `build-feedback` | Lookup, `--version`, `--build-version`, `--platform`, `--output`, `--export-path` | Remote feedback reads; artifacts download only into an explicit private destination |
+| `app-availability` | Lookup | Read app distribution territories without selecting a platform or version |
 | `release-status` | Lookup, `--version`, `--platform` or `--all-platforms` | Remote read only |
 | `read-metadata` | Lookup, `--version`, `--platform`, `--save-to` | Remote read only; JSON snapshot with optional new-file export |
 | `create-version` | Lookup, `--version`, `--platform`, `--release-type`, `--earliest-release-date`, mode | Create an absent version; default to manual release and verify identity, requested policy/date, and preparation state |

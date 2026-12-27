@@ -53,6 +53,11 @@ policy, and a scheduled date when selected, without metadata or build relationsh
 release type, and a scheduled date are sent, never build relationships or other
 attributes.
 
+The app distribution reader selects only the app's `appAvailabilityV2`
+relationship and its paginated `territoryAvailabilities` collection. It
+requests territory linkage and the explicit availability flag, independently
+of release status or subscription availability.
+
 The two app-scoped beta feedback collection operations support read-only
 candidate-build inspection; feedback deletion is not generated. Screenshot feedback
 carries its image locations in those collection responses, so exporting screenshots

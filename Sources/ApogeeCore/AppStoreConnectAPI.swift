@@ -8,6 +8,8 @@ import Foundation
 /// optional state, propagate cancellation, and avoid exposing request secrets in errors.
 /// A nil build means a known absent attachment; omitted build linkage must throw.
 public protocol AppStoreConnectAPI: Sendable {
+    /// Reads complete app-level territory availability. Defaults to unsupported.
+    func appAvailability(app: AppStoreConnectApp) async throws -> AppAvailability
     /// Reads all crash feedback for the exact app and build; defaults to unsupported.
     func crashFeedback(appID: String, buildID: String) async throws -> [BuildFeedbackSummary]
     /// Reads all screenshot feedback for the exact app and build; defaults to unsupported.
@@ -67,6 +69,10 @@ public protocol AppStoreConnectAPI: Sendable {
 }
 
 extension AppStoreConnectAPI {
+    public func appAvailability(app: AppStoreConnectApp) async throws -> AppAvailability {
+        throw AppAvailabilityError.unsupportedAdapter
+    }
+
     public func updateVersionSettings(id: String, patch: VersionSettingsPatch) async throws -> AppStoreConnectVersion {
         throw VersionSettingsError.unsupportedAdapter
     }

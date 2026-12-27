@@ -255,6 +255,41 @@ public struct ReleaseAutomation: Sendable {
         )
     }
 
+    /// Reads the selected app's distribution settings. Failed reads never produce partial territory lists.
+    public func appAvailability(appLookup: AppLookup) async throws -> AppAvailability {
+        var reader = api
+        if var generated = api as? GeneratedAppStoreConnectAPI {
+            generated.reportsAvailabilityErrors = true
+            reader = generated
+        }
+        do {
+            let app = try await resolveApp(appLookup, using: reader)
+            let report = try await reader.appAvailability(app: app)
+            guard report.app.id == app.id else {
+                throw AppAvailabilityError.incompleteInventory
+            }
+            try Task.checkCancellation()
+            return report
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch let error as AppAvailabilityError {
+            throw error
+        } catch let error as ApogeeError {
+            switch error {
+            case .appStoreConnectHTTPError(_, let status):
+                throw AppAvailabilityError.lookupFailed(status: status, codes: [])
+            case .appStoreConnectTransportFailed, .appStoreConnectRequestFailed,
+                 .appStoreConnectResponseDecodingFailed, .appStoreConnectDateDecodingFailed,
+                 .appNotFound, .appAmbiguous:
+                throw AppAvailabilityError.requestFailed(error)
+            default:
+                throw AppAvailabilityError.incompleteInventory
+            }
+        } catch {
+            throw AppAvailabilityError.incompleteInventory
+        }
+    }
+
     /// Reads all localizations for a uniquely resolved app version without local inputs.
     ///
     /// Returns locales in sorted order, preserves nil and empty fields, and rejects
@@ -781,7 +816,8 @@ public struct ReleaseAutomation: Sendable {
         return .init(app: app, version: appStoreVersion)
     }
 
-    package func resolveApp(_ appLookup: AppLookup) async throws -> AppStoreConnectApp {
+    package func resolveApp(_ appLookup: AppLookup, using reader: (any AppStoreConnectAPI)? = nil) async throws -> AppStoreConnectApp {
+        let api = reader ?? self.api
         switch appLookup {
         case let .appID(appID):
             let app = try await api.app(id: appID)

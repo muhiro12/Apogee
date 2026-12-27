@@ -9,6 +9,8 @@ package struct OpenAPITrimmer {
     // Keep only operations called by the adapter. Unsupported capabilities do
     // not reserve generated endpoints; add them with their verified implementation.
     private let selectedOperationIDs: Set<String> = [
+        "apps_appAvailabilityV2_getToOneRelated",
+        "appAvailabilitiesV2_territoryAvailabilities_getToManyRelated",
         "apps_assetLibrary_getToOneRelated",
         "appAssetLibraryRefData_getCollection",
         "appAssetLibraryImages_createInstance",

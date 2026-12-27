@@ -1,6 +1,6 @@
 # JSON command results
 
-Use `--output json` for `doctor`, `release-status` and plan results without
+Use `--output json` for `doctor`, `app-availability`, `release-status` and plan results without
 parsing the human renderer. `--output text` remains the default for those commands.
 This includes `validate-metadata`, `create-version`, `update-release-notes`,
 `update-metadata`, `attach-build`, `update-screenshots`, `submit-for-review`, and
@@ -62,7 +62,7 @@ using the payload, and fail closed on unrecognized modes or action kinds.
 
 | Field | Meaning |
 | --- | --- |
-| `kind` | `diagnostics`, `release-status`, `release-statuses`, or `release-plan` |
+| `kind` | `app-availability`, `diagnostics`, `release-status`, `release-statuses`, or `release-plan` |
 | `command` | The invoked command name |
 | `mode` | `read-only` for status; `local` for offline validation; `dry-run` or `apply` for remote plans |
 | `requestedTarget` | Effective lookup after CLI/configuration precedence: nullable `appID`, `bundleID`, `version`, and `platform`. Only the selected app lookup is populated. Null for local validation. |
@@ -73,6 +73,17 @@ version object contains only identity fields: `id`, nullable `versionString`, an
 nullable `platform`. Pre-apply lifecycle state is not presented as post-apply
 status. A version object is absent (`null`) for app-scoped webhook plans and a
 version-creation dry-run. Successful creation reports the identity read back.
+
+### App distribution
+
+`app-availability` is read-only and app-scoped. The version is null.
+`coverage: verified` means the complete relationship was read. The sorted
+`availableTerritories` and `unavailableTerritories` arrays contain only
+explicitly observed territory identifiers. Both can be empty.
+`availableInNewTerritories` is null when Apple omits the setting.
+Unverified coverage fails with no JSON output. For HTTP failures the
+diagnostic includes the status and bounded Apple error codes when available,
+without the response body, titles or details.
 
 ### Diagnostics
 

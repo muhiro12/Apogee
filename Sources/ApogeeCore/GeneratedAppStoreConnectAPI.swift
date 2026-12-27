@@ -13,6 +13,7 @@ public struct GeneratedAppStoreConnectAPI: AppStoreConnectAPI, ScreenshotAPI {
     private let serverURL: URL
     private let transport: any ClientTransport
     private let tokenProvider: AppStoreConnectTokenProvider
+    var reportsAvailabilityErrors = false
 
     private static let defaultTransport: URLSessionTransport = {
         let configuration = URLSessionConfiguration.ephemeral
@@ -60,7 +61,7 @@ public struct GeneratedAppStoreConnectAPI: AppStoreConnectAPI, ScreenshotAPI {
             transport: transport,
             middlewares: middlewares + [
                 AppStoreConnectPageMiddleware(nextPageURL: nextPageURL),
-                AppStoreConnectAuthorizationMiddleware(tokenProvider: tokenProvider),
+                AppStoreConnectAuthorizationMiddleware(tokenProvider: tokenProvider, reportsAvailabilityErrors: reportsAvailabilityErrors),
             ]
         )
     }
@@ -628,6 +629,8 @@ public struct GeneratedAppStoreConnectAPI: AppStoreConnectAPI, ScreenshotAPI {
     func perform<Value>(operation: String, _ body: () async throws -> Value) async throws -> Value {
         do {
             return try await body()
+        } catch let error as AppAvailabilityError {
+            throw error
         } catch let error as ApogeeError {
             throw error
         } catch let error as ScreenshotError {
@@ -635,6 +638,9 @@ public struct GeneratedAppStoreConnectAPI: AppStoreConnectAPI, ScreenshotAPI {
         } catch is CancellationError {
             throw CancellationError()
         } catch let error as ClientError {
+            if let underlying = error.underlyingError as? AppAvailabilityError {
+                throw underlying
+            }
             if let underlying = error.underlyingError as? ApogeeError {
                 throw underlying
             }
@@ -780,6 +786,7 @@ private struct AppStoreConnectTransportError: Error {}
 
 private struct AppStoreConnectAuthorizationMiddleware: ClientMiddleware {
     var tokenProvider: AppStoreConnectTokenProvider
+    let reportsAvailabilityErrors: Bool
 
     func intercept(
         _ request: HTTPRequest,
@@ -804,6 +811,9 @@ private struct AppStoreConnectAuthorizationMiddleware: ClientMiddleware {
             throw AppStoreConnectTransportError()
         }
         guard (200..<300).contains(response.0.status.code) else {
+            if reportsAvailabilityErrors {
+                throw try await AppAvailabilityError.failure(status: response.0.status.code, body: response.1)
+            }
             throw ApogeeError.appStoreConnectHTTPError(operation: operationID, statusCode: response.0.status.code)
         }
         return response

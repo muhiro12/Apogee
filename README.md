@@ -327,6 +327,16 @@ observations on stderr while keeping final JSON on stdout. See
 [screenshot updates](docs/screenshots.md) for display classes including iPhone Duo, migration from
 legacy directories, confirmation, recovery, and interrupted-upload handling.
 
+## App distribution
+
+Run `apogee app-availability --output json` with a configured app or an
+explicit `--app-id` or `--bundle-id`. The MCP tool uses the same name.
+This reads configured territories, including the setting for new territories
+when present. Actual storefront publication and subscription availability
+are separate checks. A verified empty set has zero returned territories.
+An inaccessible or missing resource (including HTTP 404) leaves coverage
+unverified and fails the call. No distribution settings are changed.
+
 ## CLI Examples
 
 The examples below use the direct `apogee` executable. When using the SwiftPM

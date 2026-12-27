@@ -38,6 +38,9 @@ package protocol APIProtocol: Sendable {
     /// - Remark: HTTP `GET /v1/apps/{id}`.
     /// - Remark: Generated from `#/paths//v1/apps/{id}/get(apps_getInstance)`.
     func apps_getInstance(_ input: Operations.apps_getInstance.Input) async throws -> Operations.apps_getInstance.Output
+    /// - Remark: HTTP `GET /v1/apps/{id}/appAvailabilityV2`.
+    /// - Remark: Generated from `#/paths//v1/apps/{id}/appAvailabilityV2/get(apps_appAvailabilityV2_getToOneRelated)`.
+    func apps_appAvailabilityV2_getToOneRelated(_ input: Operations.apps_appAvailabilityV2_getToOneRelated.Input) async throws -> Operations.apps_appAvailabilityV2_getToOneRelated.Output
     /// - Remark: HTTP `GET /v1/apps/{id}/appStoreVersions`.
     /// - Remark: Generated from `#/paths//v1/apps/{id}/appStoreVersions/get(apps_appStoreVersions_getToManyRelated)`.
     func apps_appStoreVersions_getToManyRelated(_ input: Operations.apps_appStoreVersions_getToManyRelated.Input) async throws -> Operations.apps_appStoreVersions_getToManyRelated.Output
@@ -131,6 +134,9 @@ package protocol APIProtocol: Sendable {
     /// - Remark: HTTP `DELETE /v1/webhooks/{id}`.
     /// - Remark: Generated from `#/paths//v1/webhooks/{id}/delete(webhooks_deleteInstance)`.
     func webhooks_deleteInstance(_ input: Operations.webhooks_deleteInstance.Input) async throws -> Operations.webhooks_deleteInstance.Output
+    /// - Remark: HTTP `GET /v2/appAvailabilities/{id}/territoryAvailabilities`.
+    /// - Remark: Generated from `#/paths//v2/appAvailabilities/{id}/territoryAvailabilities/get(appAvailabilitiesV2_territoryAvailabilities_getToManyRelated)`.
+    func appAvailabilitiesV2_territoryAvailabilities_getToManyRelated(_ input: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Input) async throws -> Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output
 }
 
 /// Convenience overloads for operation inputs.
@@ -237,6 +243,19 @@ extension APIProtocol {
         headers: Operations.apps_getInstance.Input.Headers = .init()
     ) async throws -> Operations.apps_getInstance.Output {
         try await apps_getInstance(Operations.apps_getInstance.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// - Remark: HTTP `GET /v1/apps/{id}/appAvailabilityV2`.
+    /// - Remark: Generated from `#/paths//v1/apps/{id}/appAvailabilityV2/get(apps_appAvailabilityV2_getToOneRelated)`.
+    package func apps_appAvailabilityV2_getToOneRelated(
+        path: Operations.apps_appAvailabilityV2_getToOneRelated.Input.Path,
+        query: Operations.apps_appAvailabilityV2_getToOneRelated.Input.Query = .init(),
+        headers: Operations.apps_appAvailabilityV2_getToOneRelated.Input.Headers = .init()
+    ) async throws -> Operations.apps_appAvailabilityV2_getToOneRelated.Output {
+        try await apps_appAvailabilityV2_getToOneRelated(Operations.apps_appAvailabilityV2_getToOneRelated.Input(
             path: path,
             query: query,
             headers: headers
@@ -622,6 +641,19 @@ extension APIProtocol {
     ) async throws -> Operations.webhooks_deleteInstance.Output {
         try await webhooks_deleteInstance(Operations.webhooks_deleteInstance.Input(
             path: path,
+            headers: headers
+        ))
+    }
+    /// - Remark: HTTP `GET /v2/appAvailabilities/{id}/territoryAvailabilities`.
+    /// - Remark: Generated from `#/paths//v2/appAvailabilities/{id}/territoryAvailabilities/get(appAvailabilitiesV2_territoryAvailabilities_getToManyRelated)`.
+    package func appAvailabilitiesV2_territoryAvailabilities_getToManyRelated(
+        path: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Input.Path,
+        query: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Input.Query = .init(),
+        headers: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Input.Headers = .init()
+    ) async throws -> Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output {
+        try await appAvailabilitiesV2_territoryAvailabilities_getToManyRelated(Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Input(
+            path: path,
+            query: query,
             headers: headers
         ))
     }
@@ -10883,6 +10915,168 @@ package enum Components {
             package func encode(to encoder: any Swift.Encoder) throws {
                 try self.value1.encode(to: encoder)
                 try self.value2.encode(to: encoder)
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2`.
+        package struct AppAvailabilityV2: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2/attributes`.
+            package struct attributesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2/attributes/availableInNewTerritories`.
+                package var availableInNewTerritories: Swift.Bool?
+                /// Creates a new `attributesPayload`.
+                ///
+                /// - Parameters:
+                ///   - availableInNewTerritories:
+                package init(availableInNewTerritories: Swift.Bool? = nil) {
+                    self.availableInNewTerritories = availableInNewTerritories
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case availableInNewTerritories
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2/attributes`.
+            package var attributes: Components.Schemas.AppAvailabilityV2.attributesPayload?
+            /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2/id`.
+            package var id: Swift.String
+            /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2/links`.
+            package var links: Components.Schemas.ResourceLinks?
+            /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2/relationships`.
+            package struct relationshipsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2/relationships/territoryAvailabilities`.
+                package struct territoryAvailabilitiesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2/relationships/territoryAvailabilities/dataPayload`.
+                    package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2/relationships/territoryAvailabilities/dataPayload/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2/relationships/territoryAvailabilities/dataPayload/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case territoryAvailabilities = "territoryAvailabilities"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2/relationships/territoryAvailabilities/dataPayload/type`.
+                        package var _type: Components.Schemas.AppAvailabilityV2.relationshipsPayload.territoryAvailabilitiesPayload.dataPayloadPayload._typePayload
+                        /// Creates a new `dataPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.AppAvailabilityV2.relationshipsPayload.territoryAvailabilitiesPayload.dataPayloadPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2/relationships/territoryAvailabilities/data`.
+                    package typealias dataPayload = [Components.Schemas.AppAvailabilityV2.relationshipsPayload.territoryAvailabilitiesPayload.dataPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2/relationships/territoryAvailabilities/data`.
+                    package var data: Components.Schemas.AppAvailabilityV2.relationshipsPayload.territoryAvailabilitiesPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2/relationships/territoryAvailabilities/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2/relationships/territoryAvailabilities/meta`.
+                    package var meta: Components.Schemas.PagingInformation?
+                    /// Creates a new `territoryAvailabilitiesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    ///   - meta:
+                    package init(
+                        data: Components.Schemas.AppAvailabilityV2.relationshipsPayload.territoryAvailabilitiesPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil,
+                        meta: Components.Schemas.PagingInformation? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                        self.meta = meta
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                        case meta
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2/relationships/territoryAvailabilities`.
+                package var territoryAvailabilities: Components.Schemas.AppAvailabilityV2.relationshipsPayload.territoryAvailabilitiesPayload?
+                /// Creates a new `relationshipsPayload`.
+                ///
+                /// - Parameters:
+                ///   - territoryAvailabilities:
+                package init(territoryAvailabilities: Components.Schemas.AppAvailabilityV2.relationshipsPayload.territoryAvailabilitiesPayload? = nil) {
+                    self.territoryAvailabilities = territoryAvailabilities
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case territoryAvailabilities
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2/relationships`.
+            package var relationships: Components.Schemas.AppAvailabilityV2.relationshipsPayload?
+            /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2/type`.
+            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case appAvailabilities = "appAvailabilities"
+            }
+            /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2/type`.
+            package var _type: Components.Schemas.AppAvailabilityV2._typePayload
+            /// Creates a new `AppAvailabilityV2`.
+            ///
+            /// - Parameters:
+            ///   - attributes:
+            ///   - id:
+            ///   - links:
+            ///   - relationships:
+            ///   - _type:
+            package init(
+                attributes: Components.Schemas.AppAvailabilityV2.attributesPayload? = nil,
+                id: Swift.String,
+                links: Components.Schemas.ResourceLinks? = nil,
+                relationships: Components.Schemas.AppAvailabilityV2.relationshipsPayload? = nil,
+                _type: Components.Schemas.AppAvailabilityV2._typePayload
+            ) {
+                self.attributes = attributes
+                self.id = id
+                self.links = links
+                self.relationships = relationships
+                self._type = _type
+            }
+            package enum CodingKeys: String, CodingKey {
+                case attributes
+                case id
+                case links
+                case relationships
+                case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2Response`.
+        package struct AppAvailabilityV2Response: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2Response/data`.
+            package var data: Components.Schemas.AppAvailabilityV2
+            /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2Response/included`.
+            package var included: [Components.Schemas.TerritoryAvailability]?
+            /// - Remark: Generated from `#/components/schemas/AppAvailabilityV2Response/links`.
+            package var links: Components.Schemas.DocumentLinks
+            /// Creates a new `AppAvailabilityV2Response`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            ///   - included:
+            ///   - links:
+            package init(
+                data: Components.Schemas.AppAvailabilityV2,
+                included: [Components.Schemas.TerritoryAvailability]? = nil,
+                links: Components.Schemas.DocumentLinks
+            ) {
+                self.data = data
+                self.included = included
+                self.links = links
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+                case included
+                case links
             }
         }
         /// - Remark: Generated from `#/components/schemas/AppClip`.
@@ -33595,6 +33789,291 @@ package enum Components {
                 case _type = "type"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/Territory`.
+        package struct Territory: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/Territory/attributes`.
+            package struct attributesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/Territory/attributes/currency`.
+                package var currency: Swift.String?
+                /// Creates a new `attributesPayload`.
+                ///
+                /// - Parameters:
+                ///   - currency:
+                package init(currency: Swift.String? = nil) {
+                    self.currency = currency
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case currency
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/Territory/attributes`.
+            package var attributes: Components.Schemas.Territory.attributesPayload?
+            /// - Remark: Generated from `#/components/schemas/Territory/id`.
+            package var id: Swift.String
+            /// - Remark: Generated from `#/components/schemas/Territory/links`.
+            package var links: Components.Schemas.ResourceLinks?
+            /// - Remark: Generated from `#/components/schemas/Territory/type`.
+            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case territories = "territories"
+            }
+            /// - Remark: Generated from `#/components/schemas/Territory/type`.
+            package var _type: Components.Schemas.Territory._typePayload
+            /// Creates a new `Territory`.
+            ///
+            /// - Parameters:
+            ///   - attributes:
+            ///   - id:
+            ///   - links:
+            ///   - _type:
+            package init(
+                attributes: Components.Schemas.Territory.attributesPayload? = nil,
+                id: Swift.String,
+                links: Components.Schemas.ResourceLinks? = nil,
+                _type: Components.Schemas.Territory._typePayload
+            ) {
+                self.attributes = attributes
+                self.id = id
+                self.links = links
+                self._type = _type
+            }
+            package enum CodingKeys: String, CodingKey {
+                case attributes
+                case id
+                case links
+                case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/TerritoryAvailabilitiesResponse`.
+        package struct TerritoryAvailabilitiesResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/TerritoryAvailabilitiesResponse/data`.
+            package var data: [Components.Schemas.TerritoryAvailability]
+            /// - Remark: Generated from `#/components/schemas/TerritoryAvailabilitiesResponse/included`.
+            package var included: [Components.Schemas.Territory]?
+            /// - Remark: Generated from `#/components/schemas/TerritoryAvailabilitiesResponse/links`.
+            package var links: Components.Schemas.PagedDocumentLinks
+            /// - Remark: Generated from `#/components/schemas/TerritoryAvailabilitiesResponse/meta`.
+            package var meta: Components.Schemas.PagingInformation?
+            /// Creates a new `TerritoryAvailabilitiesResponse`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            ///   - included:
+            ///   - links:
+            ///   - meta:
+            package init(
+                data: [Components.Schemas.TerritoryAvailability],
+                included: [Components.Schemas.Territory]? = nil,
+                links: Components.Schemas.PagedDocumentLinks,
+                meta: Components.Schemas.PagingInformation? = nil
+            ) {
+                self.data = data
+                self.included = included
+                self.links = links
+                self.meta = meta
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+                case included
+                case links
+                case meta
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/TerritoryAvailability`.
+        package struct TerritoryAvailability: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/attributes`.
+            package struct attributesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/attributes/available`.
+                package var available: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/attributes/contentStatusesPayload`.
+                @frozen package enum contentStatusesPayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case AVAILABLE = "AVAILABLE"
+                    case AVAILABLE_FOR_PREORDER_ON_DATE = "AVAILABLE_FOR_PREORDER_ON_DATE"
+                    case PROCESSING_TO_NOT_AVAILABLE = "PROCESSING_TO_NOT_AVAILABLE"
+                    case PROCESSING_TO_AVAILABLE = "PROCESSING_TO_AVAILABLE"
+                    case PROCESSING_TO_PRE_ORDER = "PROCESSING_TO_PRE_ORDER"
+                    case AVAILABLE_FOR_SALE_UNRELEASED_APP = "AVAILABLE_FOR_SALE_UNRELEASED_APP"
+                    case PREORDER_ON_UNRELEASED_APP = "PREORDER_ON_UNRELEASED_APP"
+                    case AVAILABLE_FOR_PREORDER = "AVAILABLE_FOR_PREORDER"
+                    case MISSING_RATING = "MISSING_RATING"
+                    case CANNOT_SELL_RESTRICTED_RATING = "CANNOT_SELL_RESTRICTED_RATING"
+                    case BRAZIL_REQUIRED_TAX_ID = "BRAZIL_REQUIRED_TAX_ID"
+                    case BRAZIL_GAMBLING_NOT_VERIFIED = "BRAZIL_GAMBLING_NOT_VERIFIED"
+                    case MISSING_GRN = "MISSING_GRN"
+                    case UNVERIFIED_GRN = "UNVERIFIED_GRN"
+                    case ICP_NUMBER_INVALID = "ICP_NUMBER_INVALID"
+                    case ICP_NUMBER_MISSING = "ICP_NUMBER_MISSING"
+                    case TRADER_STATUS_NOT_PROVIDED = "TRADER_STATUS_NOT_PROVIDED"
+                    case TRADER_STATUS_VERIFICATION_FAILED = "TRADER_STATUS_VERIFICATION_FAILED"
+                    case TRADER_STATUS_VERIFICATION_STATUS_MISSING = "TRADER_STATUS_VERIFICATION_STATUS_MISSING"
+                    case CANNOT_SELL_SEVENTEEN_PLUS_APPS = "CANNOT_SELL_SEVENTEEN_PLUS_APPS"
+                    case CANNOT_SELL_SEXUALLY_EXPLICIT = "CANNOT_SELL_SEXUALLY_EXPLICIT"
+                    case CANNOT_SELL_NON_IOS_GAMES = "CANNOT_SELL_NON_IOS_GAMES"
+                    case CANNOT_SELL_SEVENTEEN_PLUS_GAMES = "CANNOT_SELL_SEVENTEEN_PLUS_GAMES"
+                    case CANNOT_SELL_CASINO = "CANNOT_SELL_CASINO"
+                    case CANNOT_SELL_CASINO_WITHOUT_GRAC = "CANNOT_SELL_CASINO_WITHOUT_GRAC"
+                    case CANNOT_SELL_CASINO_WITHOUT_AGE_VERIFICATION = "CANNOT_SELL_CASINO_WITHOUT_AGE_VERIFICATION"
+                    case CANNOT_SELL_ADULT_ONLY = "CANNOT_SELL_ADULT_ONLY"
+                    case CANNOT_SELL_GAMBLING_CONTESTS = "CANNOT_SELL_GAMBLING_CONTESTS"
+                    case CANNOT_SELL_GAMBLING = "CANNOT_SELL_GAMBLING"
+                    case CANNOT_SELL_CONTESTS = "CANNOT_SELL_CONTESTS"
+                    case CANNOT_SELL_NINETEEN_PLUS_WITHOUT_GRAC = "CANNOT_SELL_NINETEEN_PLUS_WITHOUT_GRAC"
+                    case CANNOT_SELL = "CANNOT_SELL"
+                    case CANNOT_SELL_FREQUENT_INTENSE_GAMBLING = "CANNOT_SELL_FREQUENT_INTENSE_GAMBLING"
+                    case CANNOT_SELL_FREQUENT_INTENSE_ALCOHOL_TOBACCO_DRUGS = "CANNOT_SELL_FREQUENT_INTENSE_ALCOHOL_TOBACCO_DRUGS"
+                    case CANNOT_SELL_FREQUENT_INTENSE_VIOLENCE = "CANNOT_SELL_FREQUENT_INTENSE_VIOLENCE"
+                    case CANNOT_SELL_FREQUENT_INTENSE_SEXUAL_CONTENT_NUDITY = "CANNOT_SELL_FREQUENT_INTENSE_SEXUAL_CONTENT_NUDITY"
+                    case CANNOT_SELL_INFREQUENT_MILD_ALCOHOL_TOBACCO_DRUGS = "CANNOT_SELL_INFREQUENT_MILD_ALCOHOL_TOBACCO_DRUGS"
+                    case CANNOT_SELL_INFREQUENT_MILD_SEXUAL_CONTENT_NUDITY = "CANNOT_SELL_INFREQUENT_MILD_SEXUAL_CONTENT_NUDITY"
+                    case CANNOT_SELL_FREQUENT_INTENSE = "CANNOT_SELL_FREQUENT_INTENSE"
+                    case CANNOT_SELL_FREQUENT_INTENSE_WITHOUT_GRAC = "CANNOT_SELL_FREQUENT_INTENSE_WITHOUT_GRAC"
+                    case CANNOT_SELL_FREQUENT_GAMBLING = "CANNOT_SELL_FREQUENT_GAMBLING"
+                    case CANNOT_SELL_FREQUENT_ALCOHOL_TOBACCO_DRUGS = "CANNOT_SELL_FREQUENT_ALCOHOL_TOBACCO_DRUGS"
+                    case CANNOT_SELL_FREQUENT_VIOLENCE = "CANNOT_SELL_FREQUENT_VIOLENCE"
+                    case CANNOT_SELL_FREQUENT_SEXUAL_CONTENT_NUDITY = "CANNOT_SELL_FREQUENT_SEXUAL_CONTENT_NUDITY"
+                    case CANNOT_SELL_INFREQUENT_ALCOHOL_TOBACCO_DRUGS = "CANNOT_SELL_INFREQUENT_ALCOHOL_TOBACCO_DRUGS"
+                    case CANNOT_SELL_INFREQUENT_SEXUAL_CONTENT_NUDITY = "CANNOT_SELL_INFREQUENT_SEXUAL_CONTENT_NUDITY"
+                    case CANNOT_SELL_FREQUENT = "CANNOT_SELL_FREQUENT"
+                    case CANNOT_SELL_FREQUENT_WITHOUT_GRAC = "CANNOT_SELL_FREQUENT_WITHOUT_GRAC"
+                }
+                /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/attributes/contentStatuses`.
+                package typealias contentStatusesPayload = [Components.Schemas.TerritoryAvailability.attributesPayload.contentStatusesPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/attributes/contentStatuses`.
+                package var contentStatuses: Components.Schemas.TerritoryAvailability.attributesPayload.contentStatusesPayload?
+                /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/attributes/preOrderEnabled`.
+                package var preOrderEnabled: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/attributes/preOrderPublishDate`.
+                package var preOrderPublishDate: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/attributes/releaseDate`.
+                package var releaseDate: Swift.String?
+                /// Creates a new `attributesPayload`.
+                ///
+                /// - Parameters:
+                ///   - available:
+                ///   - contentStatuses:
+                ///   - preOrderEnabled:
+                ///   - preOrderPublishDate:
+                ///   - releaseDate:
+                package init(
+                    available: Swift.Bool? = nil,
+                    contentStatuses: Components.Schemas.TerritoryAvailability.attributesPayload.contentStatusesPayload? = nil,
+                    preOrderEnabled: Swift.Bool? = nil,
+                    preOrderPublishDate: Swift.String? = nil,
+                    releaseDate: Swift.String? = nil
+                ) {
+                    self.available = available
+                    self.contentStatuses = contentStatuses
+                    self.preOrderEnabled = preOrderEnabled
+                    self.preOrderPublishDate = preOrderPublishDate
+                    self.releaseDate = releaseDate
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case available
+                    case contentStatuses
+                    case preOrderEnabled
+                    case preOrderPublishDate
+                    case releaseDate
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/attributes`.
+            package var attributes: Components.Schemas.TerritoryAvailability.attributesPayload?
+            /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/id`.
+            package var id: Swift.String
+            /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/links`.
+            package var links: Components.Schemas.ResourceLinks?
+            /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/relationships`.
+            package struct relationshipsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/relationships/territory`.
+                package struct territoryPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/relationships/territory/data`.
+                    package struct dataPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/relationships/territory/data/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/relationships/territory/data/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case territories = "territories"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/relationships/territory/data/type`.
+                        package var _type: Components.Schemas.TerritoryAvailability.relationshipsPayload.territoryPayload.dataPayload._typePayload
+                        /// Creates a new `dataPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.TerritoryAvailability.relationshipsPayload.territoryPayload.dataPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/relationships/territory/data`.
+                    package var data: Components.Schemas.TerritoryAvailability.relationshipsPayload.territoryPayload.dataPayload?
+                    /// Creates a new `territoryPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    package init(data: Components.Schemas.TerritoryAvailability.relationshipsPayload.territoryPayload.dataPayload? = nil) {
+                        self.data = data
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/relationships/territory`.
+                package var territory: Components.Schemas.TerritoryAvailability.relationshipsPayload.territoryPayload?
+                /// Creates a new `relationshipsPayload`.
+                ///
+                /// - Parameters:
+                ///   - territory:
+                package init(territory: Components.Schemas.TerritoryAvailability.relationshipsPayload.territoryPayload? = nil) {
+                    self.territory = territory
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case territory
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/relationships`.
+            package var relationships: Components.Schemas.TerritoryAvailability.relationshipsPayload?
+            /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/type`.
+            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case territoryAvailabilities = "territoryAvailabilities"
+            }
+            /// - Remark: Generated from `#/components/schemas/TerritoryAvailability/type`.
+            package var _type: Components.Schemas.TerritoryAvailability._typePayload
+            /// Creates a new `TerritoryAvailability`.
+            ///
+            /// - Parameters:
+            ///   - attributes:
+            ///   - id:
+            ///   - links:
+            ///   - relationships:
+            ///   - _type:
+            package init(
+                attributes: Components.Schemas.TerritoryAvailability.attributesPayload? = nil,
+                id: Swift.String,
+                links: Components.Schemas.ResourceLinks? = nil,
+                relationships: Components.Schemas.TerritoryAvailability.relationshipsPayload? = nil,
+                _type: Components.Schemas.TerritoryAvailability._typePayload
+            ) {
+                self.attributes = attributes
+                self.id = id
+                self.links = links
+                self.relationships = relationships
+                self._type = _type
+            }
+            package enum CodingKeys: String, CodingKey {
+                case attributes
+                case id
+                case links
+                case relationships
+                case _type = "type"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/UploadOperation`.
         package struct UploadOperation: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/UploadOperation/length`.
@@ -39599,6 +40078,454 @@ package enum Operations {
             /// - Throws: An error if `self` is not `.tooManyRequests`.
             /// - SeeAlso: `.tooManyRequests`.
             package var tooManyRequests: Operations.apps_getInstance.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// - Remark: HTTP `GET /v1/apps/{id}/appAvailabilityV2`.
+    /// - Remark: Generated from `#/paths//v1/apps/{id}/appAvailabilityV2/get(apps_appAvailabilityV2_getToOneRelated)`.
+    package enum apps_appAvailabilityV2_getToOneRelated {
+        package static let id: Swift.String = "apps_appAvailabilityV2_getToOneRelated"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/path`.
+            package struct Path: Sendable, Hashable {
+                /// the id of the requested resource
+                ///
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/path/id`.
+                package var id: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - id: the id of the requested resource
+                package init(id: Swift.String) {
+                    self.id = id
+                }
+            }
+            package var path: Operations.apps_appAvailabilityV2_getToOneRelated.Input.Path
+            /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/query`.
+            package struct Query: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/query/fields_lbrack_appAvailabilities_rbrack_Payload`.
+                @frozen package enum fields_lbrack_appAvailabilities_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case availableInNewTerritories = "availableInNewTerritories"
+                    case territoryAvailabilities = "territoryAvailabilities"
+                }
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/query/fields[appAvailabilities]`.
+                package typealias fields_lbrack_appAvailabilities_rbrack_Payload = [Operations.apps_appAvailabilityV2_getToOneRelated.Input.Query.fields_lbrack_appAvailabilities_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type appAvailabilities
+                ///
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/query/fields[appAvailabilities]`.
+                package var fields_lbrack_appAvailabilities_rbrack_: Operations.apps_appAvailabilityV2_getToOneRelated.Input.Query.fields_lbrack_appAvailabilities_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/query/fields_lbrack_territoryAvailabilities_rbrack_Payload`.
+                @frozen package enum fields_lbrack_territoryAvailabilities_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case available = "available"
+                    case releaseDate = "releaseDate"
+                    case preOrderEnabled = "preOrderEnabled"
+                    case preOrderPublishDate = "preOrderPublishDate"
+                    case contentStatuses = "contentStatuses"
+                    case territory = "territory"
+                }
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/query/fields[territoryAvailabilities]`.
+                package typealias fields_lbrack_territoryAvailabilities_rbrack_Payload = [Operations.apps_appAvailabilityV2_getToOneRelated.Input.Query.fields_lbrack_territoryAvailabilities_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type territoryAvailabilities
+                ///
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/query/fields[territoryAvailabilities]`.
+                package var fields_lbrack_territoryAvailabilities_rbrack_: Operations.apps_appAvailabilityV2_getToOneRelated.Input.Query.fields_lbrack_territoryAvailabilities_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/query/includePayload`.
+                @frozen package enum includePayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case territoryAvailabilities = "territoryAvailabilities"
+                }
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/query/include`.
+                package typealias includePayload = [Operations.apps_appAvailabilityV2_getToOneRelated.Input.Query.includePayloadPayload]
+                /// comma-separated list of relationships to include
+                ///
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/query/include`.
+                package var include: Operations.apps_appAvailabilityV2_getToOneRelated.Input.Query.includePayload?
+                /// maximum number of related territoryAvailabilities returned (when they are included)
+                ///
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/query/limit[territoryAvailabilities]`.
+                package var limit_lbrack_territoryAvailabilities_rbrack_: Swift.Int?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - fields_lbrack_appAvailabilities_rbrack_: the fields to include for returned resources of type appAvailabilities
+                ///   - fields_lbrack_territoryAvailabilities_rbrack_: the fields to include for returned resources of type territoryAvailabilities
+                ///   - include: comma-separated list of relationships to include
+                ///   - limit_lbrack_territoryAvailabilities_rbrack_: maximum number of related territoryAvailabilities returned (when they are included)
+                package init(
+                    fields_lbrack_appAvailabilities_rbrack_: Operations.apps_appAvailabilityV2_getToOneRelated.Input.Query.fields_lbrack_appAvailabilities_rbrack_Payload? = nil,
+                    fields_lbrack_territoryAvailabilities_rbrack_: Operations.apps_appAvailabilityV2_getToOneRelated.Input.Query.fields_lbrack_territoryAvailabilities_rbrack_Payload? = nil,
+                    include: Operations.apps_appAvailabilityV2_getToOneRelated.Input.Query.includePayload? = nil,
+                    limit_lbrack_territoryAvailabilities_rbrack_: Swift.Int? = nil
+                ) {
+                    self.fields_lbrack_appAvailabilities_rbrack_ = fields_lbrack_appAvailabilities_rbrack_
+                    self.fields_lbrack_territoryAvailabilities_rbrack_ = fields_lbrack_territoryAvailabilities_rbrack_
+                    self.include = include
+                    self.limit_lbrack_territoryAvailabilities_rbrack_ = limit_lbrack_territoryAvailabilities_rbrack_
+                }
+            }
+            package var query: Operations.apps_appAvailabilityV2_getToOneRelated.Input.Query
+            /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.apps_appAvailabilityV2_getToOneRelated.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.apps_appAvailabilityV2_getToOneRelated.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.apps_appAvailabilityV2_getToOneRelated.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            package init(
+                path: Operations.apps_appAvailabilityV2_getToOneRelated.Input.Path,
+                query: Operations.apps_appAvailabilityV2_getToOneRelated.Input.Query = .init(),
+                headers: Operations.apps_appAvailabilityV2_getToOneRelated.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/responses/200/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AppAvailabilityV2Response)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.AppAvailabilityV2Response {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.apps_appAvailabilityV2_getToOneRelated.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.apps_appAvailabilityV2_getToOneRelated.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Single AppAvailability
+            ///
+            /// - Remark: Generated from `#/paths//v1/apps/{id}/appAvailabilityV2/get(apps_appAvailabilityV2_getToOneRelated)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.apps_appAvailabilityV2_getToOneRelated.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            package var ok: Operations.apps_appAvailabilityV2_getToOneRelated.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.apps_appAvailabilityV2_getToOneRelated.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.apps_appAvailabilityV2_getToOneRelated.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/apps/{id}/appAvailabilityV2/get(apps_appAvailabilityV2_getToOneRelated)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.apps_appAvailabilityV2_getToOneRelated.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.apps_appAvailabilityV2_getToOneRelated.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.apps_appAvailabilityV2_getToOneRelated.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.apps_appAvailabilityV2_getToOneRelated.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/apps/{id}/appAvailabilityV2/get(apps_appAvailabilityV2_getToOneRelated)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.apps_appAvailabilityV2_getToOneRelated.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.apps_appAvailabilityV2_getToOneRelated.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.apps_appAvailabilityV2_getToOneRelated.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.apps_appAvailabilityV2_getToOneRelated.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/apps/{id}/appAvailabilityV2/get(apps_appAvailabilityV2_getToOneRelated)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.apps_appAvailabilityV2_getToOneRelated.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.apps_appAvailabilityV2_getToOneRelated.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/responses/404/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.apps_appAvailabilityV2_getToOneRelated.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.apps_appAvailabilityV2_getToOneRelated.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Not found error
+            ///
+            /// - Remark: Generated from `#/paths//v1/apps/{id}/appAvailabilityV2/get(apps_appAvailabilityV2_getToOneRelated)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.apps_appAvailabilityV2_getToOneRelated.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            package var notFound: Operations.apps_appAvailabilityV2_getToOneRelated.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/apps/{id}/appAvailabilityV2/GET/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.apps_appAvailabilityV2_getToOneRelated.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.apps_appAvailabilityV2_getToOneRelated.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/apps/{id}/appAvailabilityV2/get(apps_appAvailabilityV2_getToOneRelated)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.apps_appAvailabilityV2_getToOneRelated.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.apps_appAvailabilityV2_getToOneRelated.Output.TooManyRequests {
                 get throws {
                     switch self {
                     case let .tooManyRequests(response):
@@ -56056,6 +56983,453 @@ package enum Operations {
             /// - Throws: An error if `self` is not `.tooManyRequests`.
             /// - SeeAlso: `.tooManyRequests`.
             package var tooManyRequests: Operations.webhooks_deleteInstance.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// - Remark: HTTP `GET /v2/appAvailabilities/{id}/territoryAvailabilities`.
+    /// - Remark: Generated from `#/paths//v2/appAvailabilities/{id}/territoryAvailabilities/get(appAvailabilitiesV2_territoryAvailabilities_getToManyRelated)`.
+    package enum appAvailabilitiesV2_territoryAvailabilities_getToManyRelated {
+        package static let id: Swift.String = "appAvailabilitiesV2_territoryAvailabilities_getToManyRelated"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/path`.
+            package struct Path: Sendable, Hashable {
+                /// the id of the requested resource
+                ///
+                /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/path/id`.
+                package var id: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - id: the id of the requested resource
+                package init(id: Swift.String) {
+                    self.id = id
+                }
+            }
+            package var path: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Input.Path
+            /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/query`.
+            package struct Query: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/query/fields_lbrack_territoryAvailabilities_rbrack_Payload`.
+                @frozen package enum fields_lbrack_territoryAvailabilities_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case available = "available"
+                    case releaseDate = "releaseDate"
+                    case preOrderEnabled = "preOrderEnabled"
+                    case preOrderPublishDate = "preOrderPublishDate"
+                    case contentStatuses = "contentStatuses"
+                    case territory = "territory"
+                }
+                /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/query/fields[territoryAvailabilities]`.
+                package typealias fields_lbrack_territoryAvailabilities_rbrack_Payload = [Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Input.Query.fields_lbrack_territoryAvailabilities_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type territoryAvailabilities
+                ///
+                /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/query/fields[territoryAvailabilities]`.
+                package var fields_lbrack_territoryAvailabilities_rbrack_: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Input.Query.fields_lbrack_territoryAvailabilities_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/query/fields_lbrack_territories_rbrack_Payload`.
+                @frozen package enum fields_lbrack_territories_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case currency = "currency"
+                }
+                /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/query/fields[territories]`.
+                package typealias fields_lbrack_territories_rbrack_Payload = [Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type territories
+                ///
+                /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/query/fields[territories]`.
+                package var fields_lbrack_territories_rbrack_: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_Payload?
+                /// maximum resources per page
+                ///
+                /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/query/limit`.
+                package var limit: Swift.Int?
+                /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/query/includePayload`.
+                @frozen package enum includePayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case territory = "territory"
+                }
+                /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/query/include`.
+                package typealias includePayload = [Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Input.Query.includePayloadPayload]
+                /// comma-separated list of relationships to include
+                ///
+                /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/query/include`.
+                package var include: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Input.Query.includePayload?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - fields_lbrack_territoryAvailabilities_rbrack_: the fields to include for returned resources of type territoryAvailabilities
+                ///   - fields_lbrack_territories_rbrack_: the fields to include for returned resources of type territories
+                ///   - limit: maximum resources per page
+                ///   - include: comma-separated list of relationships to include
+                package init(
+                    fields_lbrack_territoryAvailabilities_rbrack_: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Input.Query.fields_lbrack_territoryAvailabilities_rbrack_Payload? = nil,
+                    fields_lbrack_territories_rbrack_: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_Payload? = nil,
+                    limit: Swift.Int? = nil,
+                    include: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Input.Query.includePayload? = nil
+                ) {
+                    self.fields_lbrack_territoryAvailabilities_rbrack_ = fields_lbrack_territoryAvailabilities_rbrack_
+                    self.fields_lbrack_territories_rbrack_ = fields_lbrack_territories_rbrack_
+                    self.limit = limit
+                    self.include = include
+                }
+            }
+            package var query: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Input.Query
+            /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            package init(
+                path: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Input.Path,
+                query: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Input.Query = .init(),
+                headers: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/responses/200/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/responses/200/content/application\/json`.
+                    case json(Components.Schemas.TerritoryAvailabilitiesResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.TerritoryAvailabilitiesResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// List of TerritoryAvailabilities
+            ///
+            /// - Remark: Generated from `#/paths//v2/appAvailabilities/{id}/territoryAvailabilities/get(appAvailabilitiesV2_territoryAvailabilities_getToManyRelated)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            package var ok: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v2/appAvailabilities/{id}/territoryAvailabilities/get(appAvailabilitiesV2_territoryAvailabilities_getToManyRelated)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v2/appAvailabilities/{id}/territoryAvailabilities/get(appAvailabilitiesV2_territoryAvailabilities_getToManyRelated)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v2/appAvailabilities/{id}/territoryAvailabilities/get(appAvailabilitiesV2_territoryAvailabilities_getToManyRelated)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/responses/404/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Not found error
+            ///
+            /// - Remark: Generated from `#/paths//v2/appAvailabilities/{id}/territoryAvailabilities/get(appAvailabilitiesV2_territoryAvailabilities_getToManyRelated)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            package var notFound: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v2/appAvailabilities/{id}/territoryAvailabilities/GET/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v2/appAvailabilities/{id}/territoryAvailabilities/get(appAvailabilitiesV2_territoryAvailabilities_getToManyRelated)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.appAvailabilitiesV2_territoryAvailabilities_getToManyRelated.Output.TooManyRequests {
                 get throws {
                     switch self {
                     case let .tooManyRequests(response):

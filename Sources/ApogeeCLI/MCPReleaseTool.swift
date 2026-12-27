@@ -50,6 +50,7 @@ struct MCPReleaseTool: Sendable {
                 try await doctor.report(configuration: settings, sharedServer: configuration == nil,
                                         allowApply: allowApply, automation: automation)
             },
+            .init(AppAvailabilityCommand.self, lookup),
             .init(ReleaseStatusCommand.self, version + [
                 .flag("all_platforms", "Check all supported platforms. Omit platform when enabled."),
             ]),
@@ -202,6 +203,7 @@ extension MCPRemoteCommand {
     }
 }
 
+extension AppAvailabilityCommand: MCPRemoteCommand {}
 extension ReleaseStatusCommand: MCPRemoteCommand {}
 extension BuildFeedbackCommand: MCPRemoteCommand {}
 extension CreateVersion: MCPRemoteCommand {}
