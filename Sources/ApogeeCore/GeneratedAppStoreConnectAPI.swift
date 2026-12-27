@@ -631,6 +631,8 @@ public struct GeneratedAppStoreConnectAPI: AppStoreConnectAPI, ScreenshotAPI {
             return try await body()
         } catch let error as AppAvailabilityError {
             throw error
+        } catch let error as SubscriptionStatusError {
+            throw error
         } catch let error as ApogeeError {
             throw error
         } catch let error as ScreenshotError {

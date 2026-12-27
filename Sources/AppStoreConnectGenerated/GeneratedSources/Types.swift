@@ -53,6 +53,9 @@ package protocol APIProtocol: Sendable {
     /// - Remark: HTTP `GET /v1/apps/{id}/betaFeedbackScreenshotSubmissions`.
     /// - Remark: Generated from `#/paths//v1/apps/{id}/betaFeedbackScreenshotSubmissions/get(apps_betaFeedbackScreenshotSubmissions_getToManyRelated)`.
     func apps_betaFeedbackScreenshotSubmissions_getToManyRelated(_ input: Operations.apps_betaFeedbackScreenshotSubmissions_getToManyRelated.Input) async throws -> Operations.apps_betaFeedbackScreenshotSubmissions_getToManyRelated.Output
+    /// - Remark: HTTP `GET /v1/apps/{id}/subscriptionGroups`.
+    /// - Remark: Generated from `#/paths//v1/apps/{id}/subscriptionGroups/get(apps_subscriptionGroups_getToManyRelated)`.
+    func apps_subscriptionGroups_getToManyRelated(_ input: Operations.apps_subscriptionGroups_getToManyRelated.Input) async throws -> Operations.apps_subscriptionGroups_getToManyRelated.Output
     /// - Remark: HTTP `GET /v1/apps/{id}/webhooks`.
     /// - Remark: Generated from `#/paths//v1/apps/{id}/webhooks/get(apps_webhooks_getToManyRelated)`.
     func apps_webhooks_getToManyRelated(_ input: Operations.apps_webhooks_getToManyRelated.Input) async throws -> Operations.apps_webhooks_getToManyRelated.Output
@@ -125,6 +128,24 @@ package protocol APIProtocol: Sendable {
     /// - Remark: HTTP `PATCH /v1/reviewSubmissions/{id}`.
     /// - Remark: Generated from `#/paths//v1/reviewSubmissions/{id}/patch(reviewSubmissions_updateInstance)`.
     func reviewSubmissions_updateInstance(_ input: Operations.reviewSubmissions_updateInstance.Input) async throws -> Operations.reviewSubmissions_updateInstance.Output
+    /// - Remark: HTTP `GET /v1/subscriptionAvailabilities/{id}/availableTerritories`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionAvailabilities/{id}/availableTerritories/get(subscriptionAvailabilities_availableTerritories_getToManyRelated)`.
+    func subscriptionAvailabilities_availableTerritories_getToManyRelated(_ input: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Input) async throws -> Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output
+    /// - Remark: HTTP `GET /v1/subscriptionGroups/{id}/subscriptionGroupLocalizations`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/get(subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated)`.
+    func subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated(_ input: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Input) async throws -> Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output
+    /// - Remark: HTTP `GET /v1/subscriptionGroups/{id}/subscriptions`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptions/get(subscriptionGroups_subscriptions_getToManyRelated)`.
+    func subscriptionGroups_subscriptions_getToManyRelated(_ input: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input) async throws -> Operations.subscriptionGroups_subscriptions_getToManyRelated.Output
+    /// - Remark: HTTP `GET /v1/subscriptions/{id}/prices`.
+    /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/prices/get(subscriptions_prices_getToManyRelated)`.
+    func subscriptions_prices_getToManyRelated(_ input: Operations.subscriptions_prices_getToManyRelated.Input) async throws -> Operations.subscriptions_prices_getToManyRelated.Output
+    /// - Remark: HTTP `GET /v1/subscriptions/{id}/subscriptionAvailability`.
+    /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/subscriptionAvailability/get(subscriptions_subscriptionAvailability_getToOneRelated)`.
+    func subscriptions_subscriptionAvailability_getToOneRelated(_ input: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Input) async throws -> Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output
+    /// - Remark: HTTP `GET /v1/subscriptions/{id}/subscriptionLocalizations`.
+    /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/subscriptionLocalizations/get(subscriptions_subscriptionLocalizations_getToManyRelated)`.
+    func subscriptions_subscriptionLocalizations_getToManyRelated(_ input: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Input) async throws -> Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output
     /// - Remark: HTTP `POST /v1/webhooks`.
     /// - Remark: Generated from `#/paths//v1/webhooks/post(webhooks_createInstance)`.
     func webhooks_createInstance(_ input: Operations.webhooks_createInstance.Input) async throws -> Operations.webhooks_createInstance.Output
@@ -308,6 +329,19 @@ extension APIProtocol {
         headers: Operations.apps_betaFeedbackScreenshotSubmissions_getToManyRelated.Input.Headers = .init()
     ) async throws -> Operations.apps_betaFeedbackScreenshotSubmissions_getToManyRelated.Output {
         try await apps_betaFeedbackScreenshotSubmissions_getToManyRelated(Operations.apps_betaFeedbackScreenshotSubmissions_getToManyRelated.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// - Remark: HTTP `GET /v1/apps/{id}/subscriptionGroups`.
+    /// - Remark: Generated from `#/paths//v1/apps/{id}/subscriptionGroups/get(apps_subscriptionGroups_getToManyRelated)`.
+    package func apps_subscriptionGroups_getToManyRelated(
+        path: Operations.apps_subscriptionGroups_getToManyRelated.Input.Path,
+        query: Operations.apps_subscriptionGroups_getToManyRelated.Input.Query = .init(),
+        headers: Operations.apps_subscriptionGroups_getToManyRelated.Input.Headers = .init()
+    ) async throws -> Operations.apps_subscriptionGroups_getToManyRelated.Output {
+        try await apps_subscriptionGroups_getToManyRelated(Operations.apps_subscriptionGroups_getToManyRelated.Input(
             path: path,
             query: query,
             headers: headers
@@ -607,6 +641,84 @@ extension APIProtocol {
             path: path,
             headers: headers,
             body: body
+        ))
+    }
+    /// - Remark: HTTP `GET /v1/subscriptionAvailabilities/{id}/availableTerritories`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionAvailabilities/{id}/availableTerritories/get(subscriptionAvailabilities_availableTerritories_getToManyRelated)`.
+    package func subscriptionAvailabilities_availableTerritories_getToManyRelated(
+        path: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Input.Path,
+        query: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Input.Query = .init(),
+        headers: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Input.Headers = .init()
+    ) async throws -> Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output {
+        try await subscriptionAvailabilities_availableTerritories_getToManyRelated(Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// - Remark: HTTP `GET /v1/subscriptionGroups/{id}/subscriptionGroupLocalizations`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/get(subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated)`.
+    package func subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated(
+        path: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Input.Path,
+        query: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Input.Query = .init(),
+        headers: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Input.Headers = .init()
+    ) async throws -> Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output {
+        try await subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated(Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// - Remark: HTTP `GET /v1/subscriptionGroups/{id}/subscriptions`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptions/get(subscriptionGroups_subscriptions_getToManyRelated)`.
+    package func subscriptionGroups_subscriptions_getToManyRelated(
+        path: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Path,
+        query: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query = .init(),
+        headers: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Headers = .init()
+    ) async throws -> Operations.subscriptionGroups_subscriptions_getToManyRelated.Output {
+        try await subscriptionGroups_subscriptions_getToManyRelated(Operations.subscriptionGroups_subscriptions_getToManyRelated.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// - Remark: HTTP `GET /v1/subscriptions/{id}/prices`.
+    /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/prices/get(subscriptions_prices_getToManyRelated)`.
+    package func subscriptions_prices_getToManyRelated(
+        path: Operations.subscriptions_prices_getToManyRelated.Input.Path,
+        query: Operations.subscriptions_prices_getToManyRelated.Input.Query = .init(),
+        headers: Operations.subscriptions_prices_getToManyRelated.Input.Headers = .init()
+    ) async throws -> Operations.subscriptions_prices_getToManyRelated.Output {
+        try await subscriptions_prices_getToManyRelated(Operations.subscriptions_prices_getToManyRelated.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// - Remark: HTTP `GET /v1/subscriptions/{id}/subscriptionAvailability`.
+    /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/subscriptionAvailability/get(subscriptions_subscriptionAvailability_getToOneRelated)`.
+    package func subscriptions_subscriptionAvailability_getToOneRelated(
+        path: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Input.Path,
+        query: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Input.Query = .init(),
+        headers: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Input.Headers = .init()
+    ) async throws -> Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output {
+        try await subscriptions_subscriptionAvailability_getToOneRelated(Operations.subscriptions_subscriptionAvailability_getToOneRelated.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// - Remark: HTTP `GET /v1/subscriptions/{id}/subscriptionLocalizations`.
+    /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/subscriptionLocalizations/get(subscriptions_subscriptionLocalizations_getToManyRelated)`.
+    package func subscriptions_subscriptionLocalizations_getToManyRelated(
+        path: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Input.Path,
+        query: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Input.Query = .init(),
+        headers: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Input.Headers = .init()
+    ) async throws -> Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output {
+        try await subscriptions_subscriptionLocalizations_getToManyRelated(Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Input(
+            path: path,
+            query: query,
+            headers: headers
         ))
     }
     /// - Remark: HTTP `POST /v1/webhooks`.
@@ -29017,6 +29129,29 @@ package enum Components {
                 case _type = "type"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/IntegerRange`.
+        package struct IntegerRange: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/IntegerRange/maximum`.
+            package var maximum: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/IntegerRange/minimum`.
+            package var minimum: Swift.Int?
+            /// Creates a new `IntegerRange`.
+            ///
+            /// - Parameters:
+            ///   - maximum:
+            ///   - minimum:
+            package init(
+                maximum: Swift.Int? = nil,
+                minimum: Swift.Int? = nil
+            ) {
+                self.maximum = maximum
+                self.minimum = minimum
+            }
+            package enum CodingKeys: String, CodingKey {
+                case maximum
+                case minimum
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/InternalBetaState`.
         @frozen package enum InternalBetaState: String, Codable, Hashable, Sendable, CaseIterable {
             case PROCESSING = "PROCESSING"
@@ -30015,6 +30150,233 @@ package enum Components {
                 links: Components.Schemas.ResourceLinks? = nil,
                 relationships: Components.Schemas.RetentionMessageVersion.relationshipsPayload? = nil,
                 _type: Components.Schemas.RetentionMessageVersion._typePayload
+            ) {
+                self.attributes = attributes
+                self.id = id
+                self.links = links
+                self.relationships = relationships
+                self._type = _type
+            }
+            package enum CodingKeys: String, CodingKey {
+                case attributes
+                case id
+                case links
+                case relationships
+                case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/RetentionOffer`.
+        package struct RetentionOffer: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/RetentionOffer/attributes`.
+            package struct attributesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/RetentionOffer/attributes/customerEligibilityPaidSubscriptionDurationInMonths`.
+                package var customerEligibilityPaidSubscriptionDurationInMonths: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/RetentionOffer/attributes/customerEligibilityWaitBetweenOffersInMonths`.
+                package var customerEligibilityWaitBetweenOffersInMonths: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/RetentionOffer/attributes/duration`.
+                package var duration: Components.Schemas.SubscriptionOfferDuration?
+                /// - Remark: Generated from `#/components/schemas/RetentionOffer/attributes/offerId`.
+                package var offerId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/RetentionOffer/attributes/offerMode`.
+                package var offerMode: Components.Schemas.SubscriptionOfferMode?
+                /// - Remark: Generated from `#/components/schemas/RetentionOffer/attributes/periodCount`.
+                package var periodCount: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/RetentionOffer/attributes/referenceName`.
+                package var referenceName: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/RetentionOffer/attributes/targetSubscriptionPlanType`.
+                package var targetSubscriptionPlanType: Components.Schemas.SubscriptionPlanType?
+                /// Creates a new `attributesPayload`.
+                ///
+                /// - Parameters:
+                ///   - customerEligibilityPaidSubscriptionDurationInMonths:
+                ///   - customerEligibilityWaitBetweenOffersInMonths:
+                ///   - duration:
+                ///   - offerId:
+                ///   - offerMode:
+                ///   - periodCount:
+                ///   - referenceName:
+                ///   - targetSubscriptionPlanType:
+                package init(
+                    customerEligibilityPaidSubscriptionDurationInMonths: Swift.Int? = nil,
+                    customerEligibilityWaitBetweenOffersInMonths: Swift.Int? = nil,
+                    duration: Components.Schemas.SubscriptionOfferDuration? = nil,
+                    offerId: Swift.String? = nil,
+                    offerMode: Components.Schemas.SubscriptionOfferMode? = nil,
+                    periodCount: Swift.Int? = nil,
+                    referenceName: Swift.String? = nil,
+                    targetSubscriptionPlanType: Components.Schemas.SubscriptionPlanType? = nil
+                ) {
+                    self.customerEligibilityPaidSubscriptionDurationInMonths = customerEligibilityPaidSubscriptionDurationInMonths
+                    self.customerEligibilityWaitBetweenOffersInMonths = customerEligibilityWaitBetweenOffersInMonths
+                    self.duration = duration
+                    self.offerId = offerId
+                    self.offerMode = offerMode
+                    self.periodCount = periodCount
+                    self.referenceName = referenceName
+                    self.targetSubscriptionPlanType = targetSubscriptionPlanType
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case customerEligibilityPaidSubscriptionDurationInMonths
+                    case customerEligibilityWaitBetweenOffersInMonths
+                    case duration
+                    case offerId
+                    case offerMode
+                    case periodCount
+                    case referenceName
+                    case targetSubscriptionPlanType
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/RetentionOffer/attributes`.
+            package var attributes: Components.Schemas.RetentionOffer.attributesPayload?
+            /// - Remark: Generated from `#/components/schemas/RetentionOffer/id`.
+            package var id: Swift.String
+            /// - Remark: Generated from `#/components/schemas/RetentionOffer/links`.
+            package var links: Components.Schemas.ResourceLinks?
+            /// - Remark: Generated from `#/components/schemas/RetentionOffer/relationships`.
+            package struct relationshipsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/RetentionOffer/relationships/prices`.
+                package struct pricesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/RetentionOffer/relationships/prices/dataPayload`.
+                    package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/RetentionOffer/relationships/prices/dataPayload/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/RetentionOffer/relationships/prices/dataPayload/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case retentionOfferPrices = "retentionOfferPrices"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/RetentionOffer/relationships/prices/dataPayload/type`.
+                        package var _type: Components.Schemas.RetentionOffer.relationshipsPayload.pricesPayload.dataPayloadPayload._typePayload
+                        /// Creates a new `dataPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.RetentionOffer.relationshipsPayload.pricesPayload.dataPayloadPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/RetentionOffer/relationships/prices/data`.
+                    package typealias dataPayload = [Components.Schemas.RetentionOffer.relationshipsPayload.pricesPayload.dataPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/RetentionOffer/relationships/prices/data`.
+                    package var data: Components.Schemas.RetentionOffer.relationshipsPayload.pricesPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/RetentionOffer/relationships/prices/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// - Remark: Generated from `#/components/schemas/RetentionOffer/relationships/prices/meta`.
+                    package var meta: Components.Schemas.PagingInformation?
+                    /// Creates a new `pricesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    ///   - meta:
+                    package init(
+                        data: Components.Schemas.RetentionOffer.relationshipsPayload.pricesPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil,
+                        meta: Components.Schemas.PagingInformation? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                        self.meta = meta
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                        case meta
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/RetentionOffer/relationships/prices`.
+                package var prices: Components.Schemas.RetentionOffer.relationshipsPayload.pricesPayload?
+                /// - Remark: Generated from `#/components/schemas/RetentionOffer/relationships/subscription`.
+                package struct subscriptionPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/RetentionOffer/relationships/subscription/data`.
+                    package struct dataPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/RetentionOffer/relationships/subscription/data/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/RetentionOffer/relationships/subscription/data/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptions = "subscriptions"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/RetentionOffer/relationships/subscription/data/type`.
+                        package var _type: Components.Schemas.RetentionOffer.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                        /// Creates a new `dataPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.RetentionOffer.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/RetentionOffer/relationships/subscription/data`.
+                    package var data: Components.Schemas.RetentionOffer.relationshipsPayload.subscriptionPayload.dataPayload?
+                    /// Creates a new `subscriptionPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    package init(data: Components.Schemas.RetentionOffer.relationshipsPayload.subscriptionPayload.dataPayload? = nil) {
+                        self.data = data
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/RetentionOffer/relationships/subscription`.
+                package var subscription: Components.Schemas.RetentionOffer.relationshipsPayload.subscriptionPayload?
+                /// Creates a new `relationshipsPayload`.
+                ///
+                /// - Parameters:
+                ///   - prices:
+                ///   - subscription:
+                package init(
+                    prices: Components.Schemas.RetentionOffer.relationshipsPayload.pricesPayload? = nil,
+                    subscription: Components.Schemas.RetentionOffer.relationshipsPayload.subscriptionPayload? = nil
+                ) {
+                    self.prices = prices
+                    self.subscription = subscription
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case prices
+                    case subscription
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/RetentionOffer/relationships`.
+            package var relationships: Components.Schemas.RetentionOffer.relationshipsPayload?
+            /// - Remark: Generated from `#/components/schemas/RetentionOffer/type`.
+            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case retentionOffers = "retentionOffers"
+            }
+            /// - Remark: Generated from `#/components/schemas/RetentionOffer/type`.
+            package var _type: Components.Schemas.RetentionOffer._typePayload
+            /// Creates a new `RetentionOffer`.
+            ///
+            /// - Parameters:
+            ///   - attributes:
+            ///   - id:
+            ///   - links:
+            ///   - relationships:
+            ///   - _type:
+            package init(
+                attributes: Components.Schemas.RetentionOffer.attributesPayload? = nil,
+                id: Swift.String,
+                links: Components.Schemas.ResourceLinks? = nil,
+                relationships: Components.Schemas.RetentionOffer.relationshipsPayload? = nil,
+                _type: Components.Schemas.RetentionOffer._typePayload
             ) {
                 self.attributes = attributes
                 self.id = id
@@ -32910,6 +33272,1488 @@ package enum Components {
                 case description
             }
         }
+        /// - Remark: Generated from `#/components/schemas/Subscription`.
+        package struct Subscription: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/Subscription/attributes`.
+            package struct attributesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/Subscription/attributes/familySharable`.
+                package var familySharable: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/Subscription/attributes/groupLevel`.
+                package var groupLevel: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/Subscription/attributes/marketSettingsPayload`.
+                @frozen package enum marketSettingsPayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case APPLE_SCHOOL = "APPLE_SCHOOL"
+                    case APP_STORE = "APP_STORE"
+                    case APPLE_BUSINESS = "APPLE_BUSINESS"
+                }
+                /// - Remark: Generated from `#/components/schemas/Subscription/attributes/marketSettings`.
+                package typealias marketSettingsPayload = [Components.Schemas.Subscription.attributesPayload.marketSettingsPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/Subscription/attributes/marketSettings`.
+                package var marketSettings: Components.Schemas.Subscription.attributesPayload.marketSettingsPayload?
+                /// - Remark: Generated from `#/components/schemas/Subscription/attributes/multiSeatStatus`.
+                @frozen package enum multiSeatStatusPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case ENABLED = "ENABLED"
+                    case DISABLED = "DISABLED"
+                }
+                /// - Remark: Generated from `#/components/schemas/Subscription/attributes/multiSeatStatus`.
+                package var multiSeatStatus: Components.Schemas.Subscription.attributesPayload.multiSeatStatusPayload?
+                /// - Remark: Generated from `#/components/schemas/Subscription/attributes/name`.
+                package var name: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/Subscription/attributes/productId`.
+                package var productId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/Subscription/attributes/reviewNote`.
+                package var reviewNote: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/Subscription/attributes/state`.
+                @frozen package enum statePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case MISSING_METADATA = "MISSING_METADATA"
+                    case READY_TO_SUBMIT = "READY_TO_SUBMIT"
+                    case WAITING_FOR_REVIEW = "WAITING_FOR_REVIEW"
+                    case IN_REVIEW = "IN_REVIEW"
+                    case DEVELOPER_ACTION_NEEDED = "DEVELOPER_ACTION_NEEDED"
+                    case PENDING_BINARY_APPROVAL = "PENDING_BINARY_APPROVAL"
+                    case APPROVED = "APPROVED"
+                    case DEVELOPER_REMOVED_FROM_SALE = "DEVELOPER_REMOVED_FROM_SALE"
+                    case REMOVED_FROM_SALE = "REMOVED_FROM_SALE"
+                    case REJECTED = "REJECTED"
+                }
+                /// - Remark: Generated from `#/components/schemas/Subscription/attributes/state`.
+                package var state: Components.Schemas.Subscription.attributesPayload.statePayload?
+                /// - Remark: Generated from `#/components/schemas/Subscription/attributes/subscriptionPeriod`.
+                @frozen package enum subscriptionPeriodPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case ONE_WEEK = "ONE_WEEK"
+                    case ONE_MONTH = "ONE_MONTH"
+                    case TWO_MONTHS = "TWO_MONTHS"
+                    case THREE_MONTHS = "THREE_MONTHS"
+                    case SIX_MONTHS = "SIX_MONTHS"
+                    case ONE_YEAR = "ONE_YEAR"
+                }
+                /// - Remark: Generated from `#/components/schemas/Subscription/attributes/subscriptionPeriod`.
+                package var subscriptionPeriod: Components.Schemas.Subscription.attributesPayload.subscriptionPeriodPayload?
+                /// Creates a new `attributesPayload`.
+                ///
+                /// - Parameters:
+                ///   - familySharable:
+                ///   - groupLevel:
+                ///   - marketSettings:
+                ///   - multiSeatStatus:
+                ///   - name:
+                ///   - productId:
+                ///   - reviewNote:
+                ///   - state:
+                ///   - subscriptionPeriod:
+                package init(
+                    familySharable: Swift.Bool? = nil,
+                    groupLevel: Swift.Int? = nil,
+                    marketSettings: Components.Schemas.Subscription.attributesPayload.marketSettingsPayload? = nil,
+                    multiSeatStatus: Components.Schemas.Subscription.attributesPayload.multiSeatStatusPayload? = nil,
+                    name: Swift.String? = nil,
+                    productId: Swift.String? = nil,
+                    reviewNote: Swift.String? = nil,
+                    state: Components.Schemas.Subscription.attributesPayload.statePayload? = nil,
+                    subscriptionPeriod: Components.Schemas.Subscription.attributesPayload.subscriptionPeriodPayload? = nil
+                ) {
+                    self.familySharable = familySharable
+                    self.groupLevel = groupLevel
+                    self.marketSettings = marketSettings
+                    self.multiSeatStatus = multiSeatStatus
+                    self.name = name
+                    self.productId = productId
+                    self.reviewNote = reviewNote
+                    self.state = state
+                    self.subscriptionPeriod = subscriptionPeriod
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case familySharable
+                    case groupLevel
+                    case marketSettings
+                    case multiSeatStatus
+                    case name
+                    case productId
+                    case reviewNote
+                    case state
+                    case subscriptionPeriod
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/Subscription/attributes`.
+            package var attributes: Components.Schemas.Subscription.attributesPayload?
+            /// - Remark: Generated from `#/components/schemas/Subscription/id`.
+            package var id: Swift.String
+            /// - Remark: Generated from `#/components/schemas/Subscription/links`.
+            package var links: Components.Schemas.ResourceLinks?
+            /// - Remark: Generated from `#/components/schemas/Subscription/relationships`.
+            package struct relationshipsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/appStoreReviewScreenshot`.
+                package struct appStoreReviewScreenshotPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/appStoreReviewScreenshot/data`.
+                    package struct dataPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/appStoreReviewScreenshot/data/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/appStoreReviewScreenshot/data/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptionAppStoreReviewScreenshots = "subscriptionAppStoreReviewScreenshots"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/appStoreReviewScreenshot/data/type`.
+                        package var _type: Components.Schemas.Subscription.relationshipsPayload.appStoreReviewScreenshotPayload.dataPayload._typePayload
+                        /// Creates a new `dataPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.Subscription.relationshipsPayload.appStoreReviewScreenshotPayload.dataPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/appStoreReviewScreenshot/data`.
+                    package var data: Components.Schemas.Subscription.relationshipsPayload.appStoreReviewScreenshotPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/appStoreReviewScreenshot/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// Creates a new `appStoreReviewScreenshotPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    package init(
+                        data: Components.Schemas.Subscription.relationshipsPayload.appStoreReviewScreenshotPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/appStoreReviewScreenshot`.
+                package var appStoreReviewScreenshot: Components.Schemas.Subscription.relationshipsPayload.appStoreReviewScreenshotPayload?
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/group`.
+                package struct groupPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/group/data`.
+                    package struct dataPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/group/data/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/group/data/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptionGroups = "subscriptionGroups"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/group/data/type`.
+                        package var _type: Components.Schemas.Subscription.relationshipsPayload.groupPayload.dataPayload._typePayload
+                        /// Creates a new `dataPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.Subscription.relationshipsPayload.groupPayload.dataPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/group/data`.
+                    package var data: Components.Schemas.Subscription.relationshipsPayload.groupPayload.dataPayload?
+                    /// Creates a new `groupPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    package init(data: Components.Schemas.Subscription.relationshipsPayload.groupPayload.dataPayload? = nil) {
+                        self.data = data
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/group`.
+                package var group: Components.Schemas.Subscription.relationshipsPayload.groupPayload?
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/images`.
+                package struct imagesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/images/dataPayload`.
+                    package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/images/dataPayload/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/images/dataPayload/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptionImages = "subscriptionImages"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/images/dataPayload/type`.
+                        package var _type: Components.Schemas.Subscription.relationshipsPayload.imagesPayload.dataPayloadPayload._typePayload
+                        /// Creates a new `dataPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.Subscription.relationshipsPayload.imagesPayload.dataPayloadPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/images/data`.
+                    package typealias dataPayload = [Components.Schemas.Subscription.relationshipsPayload.imagesPayload.dataPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/images/data`.
+                    package var data: Components.Schemas.Subscription.relationshipsPayload.imagesPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/images/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/images/meta`.
+                    package var meta: Components.Schemas.PagingInformation?
+                    /// Creates a new `imagesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    ///   - meta:
+                    package init(
+                        data: Components.Schemas.Subscription.relationshipsPayload.imagesPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil,
+                        meta: Components.Schemas.PagingInformation? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                        self.meta = meta
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                        case meta
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/images`.
+                package var images: Components.Schemas.Subscription.relationshipsPayload.imagesPayload?
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/introductoryOffers`.
+                package struct introductoryOffersPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/introductoryOffers/dataPayload`.
+                    package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/introductoryOffers/dataPayload/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/introductoryOffers/dataPayload/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptionIntroductoryOffers = "subscriptionIntroductoryOffers"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/introductoryOffers/dataPayload/type`.
+                        package var _type: Components.Schemas.Subscription.relationshipsPayload.introductoryOffersPayload.dataPayloadPayload._typePayload
+                        /// Creates a new `dataPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.Subscription.relationshipsPayload.introductoryOffersPayload.dataPayloadPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/introductoryOffers/data`.
+                    package typealias dataPayload = [Components.Schemas.Subscription.relationshipsPayload.introductoryOffersPayload.dataPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/introductoryOffers/data`.
+                    package var data: Components.Schemas.Subscription.relationshipsPayload.introductoryOffersPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/introductoryOffers/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/introductoryOffers/meta`.
+                    package var meta: Components.Schemas.PagingInformation?
+                    /// Creates a new `introductoryOffersPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    ///   - meta:
+                    package init(
+                        data: Components.Schemas.Subscription.relationshipsPayload.introductoryOffersPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil,
+                        meta: Components.Schemas.PagingInformation? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                        self.meta = meta
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                        case meta
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/introductoryOffers`.
+                package var introductoryOffers: Components.Schemas.Subscription.relationshipsPayload.introductoryOffersPayload?
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/offerCodes`.
+                package struct offerCodesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/offerCodes/dataPayload`.
+                    package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/offerCodes/dataPayload/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/offerCodes/dataPayload/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptionOfferCodes = "subscriptionOfferCodes"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/offerCodes/dataPayload/type`.
+                        package var _type: Components.Schemas.Subscription.relationshipsPayload.offerCodesPayload.dataPayloadPayload._typePayload
+                        /// Creates a new `dataPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.Subscription.relationshipsPayload.offerCodesPayload.dataPayloadPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/offerCodes/data`.
+                    package typealias dataPayload = [Components.Schemas.Subscription.relationshipsPayload.offerCodesPayload.dataPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/offerCodes/data`.
+                    package var data: Components.Schemas.Subscription.relationshipsPayload.offerCodesPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/offerCodes/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/offerCodes/meta`.
+                    package var meta: Components.Schemas.PagingInformation?
+                    /// Creates a new `offerCodesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    ///   - meta:
+                    package init(
+                        data: Components.Schemas.Subscription.relationshipsPayload.offerCodesPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil,
+                        meta: Components.Schemas.PagingInformation? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                        self.meta = meta
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                        case meta
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/offerCodes`.
+                package var offerCodes: Components.Schemas.Subscription.relationshipsPayload.offerCodesPayload?
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/planAvailabilities`.
+                package struct planAvailabilitiesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/planAvailabilities/dataPayload`.
+                    package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/planAvailabilities/dataPayload/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/planAvailabilities/dataPayload/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptionPlanAvailabilities = "subscriptionPlanAvailabilities"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/planAvailabilities/dataPayload/type`.
+                        package var _type: Components.Schemas.Subscription.relationshipsPayload.planAvailabilitiesPayload.dataPayloadPayload._typePayload
+                        /// Creates a new `dataPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.Subscription.relationshipsPayload.planAvailabilitiesPayload.dataPayloadPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/planAvailabilities/data`.
+                    package typealias dataPayload = [Components.Schemas.Subscription.relationshipsPayload.planAvailabilitiesPayload.dataPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/planAvailabilities/data`.
+                    package var data: Components.Schemas.Subscription.relationshipsPayload.planAvailabilitiesPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/planAvailabilities/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/planAvailabilities/meta`.
+                    package var meta: Components.Schemas.PagingInformation?
+                    /// Creates a new `planAvailabilitiesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    ///   - meta:
+                    package init(
+                        data: Components.Schemas.Subscription.relationshipsPayload.planAvailabilitiesPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil,
+                        meta: Components.Schemas.PagingInformation? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                        self.meta = meta
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                        case meta
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/planAvailabilities`.
+                package var planAvailabilities: Components.Schemas.Subscription.relationshipsPayload.planAvailabilitiesPayload?
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/pricePoints`.
+                package struct pricePointsPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/pricePoints/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// Creates a new `pricePointsPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - links:
+                    package init(links: Components.Schemas.RelationshipLinks? = nil) {
+                        self.links = links
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case links
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/pricePoints`.
+                package var pricePoints: Components.Schemas.Subscription.relationshipsPayload.pricePointsPayload?
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/prices`.
+                package struct pricesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/prices/dataPayload`.
+                    package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/prices/dataPayload/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/prices/dataPayload/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptionPrices = "subscriptionPrices"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/prices/dataPayload/type`.
+                        package var _type: Components.Schemas.Subscription.relationshipsPayload.pricesPayload.dataPayloadPayload._typePayload
+                        /// Creates a new `dataPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.Subscription.relationshipsPayload.pricesPayload.dataPayloadPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/prices/data`.
+                    package typealias dataPayload = [Components.Schemas.Subscription.relationshipsPayload.pricesPayload.dataPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/prices/data`.
+                    package var data: Components.Schemas.Subscription.relationshipsPayload.pricesPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/prices/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/prices/meta`.
+                    package var meta: Components.Schemas.PagingInformation?
+                    /// Creates a new `pricesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    ///   - meta:
+                    package init(
+                        data: Components.Schemas.Subscription.relationshipsPayload.pricesPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil,
+                        meta: Components.Schemas.PagingInformation? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                        self.meta = meta
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                        case meta
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/prices`.
+                package var prices: Components.Schemas.Subscription.relationshipsPayload.pricesPayload?
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/promotedPurchase`.
+                package struct promotedPurchasePayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/promotedPurchase/data`.
+                    package struct dataPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/promotedPurchase/data/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/promotedPurchase/data/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case promotedPurchases = "promotedPurchases"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/promotedPurchase/data/type`.
+                        package var _type: Components.Schemas.Subscription.relationshipsPayload.promotedPurchasePayload.dataPayload._typePayload
+                        /// Creates a new `dataPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.Subscription.relationshipsPayload.promotedPurchasePayload.dataPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/promotedPurchase/data`.
+                    package var data: Components.Schemas.Subscription.relationshipsPayload.promotedPurchasePayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/promotedPurchase/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// Creates a new `promotedPurchasePayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    package init(
+                        data: Components.Schemas.Subscription.relationshipsPayload.promotedPurchasePayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/promotedPurchase`.
+                package var promotedPurchase: Components.Schemas.Subscription.relationshipsPayload.promotedPurchasePayload?
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/promotionalOffers`.
+                package struct promotionalOffersPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/promotionalOffers/dataPayload`.
+                    package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/promotionalOffers/dataPayload/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/promotionalOffers/dataPayload/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptionPromotionalOffers = "subscriptionPromotionalOffers"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/promotionalOffers/dataPayload/type`.
+                        package var _type: Components.Schemas.Subscription.relationshipsPayload.promotionalOffersPayload.dataPayloadPayload._typePayload
+                        /// Creates a new `dataPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.Subscription.relationshipsPayload.promotionalOffersPayload.dataPayloadPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/promotionalOffers/data`.
+                    package typealias dataPayload = [Components.Schemas.Subscription.relationshipsPayload.promotionalOffersPayload.dataPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/promotionalOffers/data`.
+                    package var data: Components.Schemas.Subscription.relationshipsPayload.promotionalOffersPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/promotionalOffers/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/promotionalOffers/meta`.
+                    package var meta: Components.Schemas.PagingInformation?
+                    /// Creates a new `promotionalOffersPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    ///   - meta:
+                    package init(
+                        data: Components.Schemas.Subscription.relationshipsPayload.promotionalOffersPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil,
+                        meta: Components.Schemas.PagingInformation? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                        self.meta = meta
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                        case meta
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/promotionalOffers`.
+                package var promotionalOffers: Components.Schemas.Subscription.relationshipsPayload.promotionalOffersPayload?
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionMessage`.
+                package struct retentionMessagePayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionMessage/data`.
+                    package struct dataPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionMessage/data/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionMessage/data/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case retentionMessages = "retentionMessages"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionMessage/data/type`.
+                        package var _type: Components.Schemas.Subscription.relationshipsPayload.retentionMessagePayload.dataPayload._typePayload
+                        /// Creates a new `dataPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.Subscription.relationshipsPayload.retentionMessagePayload.dataPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionMessage/data`.
+                    package var data: Components.Schemas.Subscription.relationshipsPayload.retentionMessagePayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionMessage/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// Creates a new `retentionMessagePayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    package init(
+                        data: Components.Schemas.Subscription.relationshipsPayload.retentionMessagePayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionMessage`.
+                package var retentionMessage: Components.Schemas.Subscription.relationshipsPayload.retentionMessagePayload?
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionMessageOffers`.
+                package struct retentionMessageOffersPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionMessageOffers/dataPayload`.
+                    package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionMessageOffers/dataPayload/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionMessageOffers/dataPayload/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case retentionOffers = "retentionOffers"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionMessageOffers/dataPayload/type`.
+                        package var _type: Components.Schemas.Subscription.relationshipsPayload.retentionMessageOffersPayload.dataPayloadPayload._typePayload
+                        /// Creates a new `dataPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.Subscription.relationshipsPayload.retentionMessageOffersPayload.dataPayloadPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionMessageOffers/data`.
+                    package typealias dataPayload = [Components.Schemas.Subscription.relationshipsPayload.retentionMessageOffersPayload.dataPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionMessageOffers/data`.
+                    package var data: Components.Schemas.Subscription.relationshipsPayload.retentionMessageOffersPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionMessageOffers/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionMessageOffers/meta`.
+                    package var meta: Components.Schemas.PagingInformation?
+                    /// Creates a new `retentionMessageOffersPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    ///   - meta:
+                    package init(
+                        data: Components.Schemas.Subscription.relationshipsPayload.retentionMessageOffersPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil,
+                        meta: Components.Schemas.PagingInformation? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                        self.meta = meta
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                        case meta
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionMessageOffers`.
+                package var retentionMessageOffers: Components.Schemas.Subscription.relationshipsPayload.retentionMessageOffersPayload?
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionOffers`.
+                package struct retentionOffersPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionOffers/dataPayload`.
+                    package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionOffers/dataPayload/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionOffers/dataPayload/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case retentionOffers = "retentionOffers"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionOffers/dataPayload/type`.
+                        package var _type: Components.Schemas.Subscription.relationshipsPayload.retentionOffersPayload.dataPayloadPayload._typePayload
+                        /// Creates a new `dataPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.Subscription.relationshipsPayload.retentionOffersPayload.dataPayloadPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionOffers/data`.
+                    package typealias dataPayload = [Components.Schemas.Subscription.relationshipsPayload.retentionOffersPayload.dataPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionOffers/data`.
+                    package var data: Components.Schemas.Subscription.relationshipsPayload.retentionOffersPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionOffers/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionOffers/meta`.
+                    package var meta: Components.Schemas.PagingInformation?
+                    /// Creates a new `retentionOffersPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    ///   - meta:
+                    package init(
+                        data: Components.Schemas.Subscription.relationshipsPayload.retentionOffersPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil,
+                        meta: Components.Schemas.PagingInformation? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                        self.meta = meta
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                        case meta
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/retentionOffers`.
+                package var retentionOffers: Components.Schemas.Subscription.relationshipsPayload.retentionOffersPayload?
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/subscriptionAvailability`.
+                package struct subscriptionAvailabilityPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/subscriptionAvailability/data`.
+                    package struct dataPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/subscriptionAvailability/data/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/subscriptionAvailability/data/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptionAvailabilities = "subscriptionAvailabilities"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/subscriptionAvailability/data/type`.
+                        package var _type: Components.Schemas.Subscription.relationshipsPayload.subscriptionAvailabilityPayload.dataPayload._typePayload
+                        /// Creates a new `dataPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.Subscription.relationshipsPayload.subscriptionAvailabilityPayload.dataPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/subscriptionAvailability/data`.
+                    package var data: Components.Schemas.Subscription.relationshipsPayload.subscriptionAvailabilityPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/subscriptionAvailability/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// Creates a new `subscriptionAvailabilityPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    package init(
+                        data: Components.Schemas.Subscription.relationshipsPayload.subscriptionAvailabilityPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/subscriptionAvailability`.
+                package var subscriptionAvailability: Components.Schemas.Subscription.relationshipsPayload.subscriptionAvailabilityPayload?
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/subscriptionLocalizations`.
+                package struct subscriptionLocalizationsPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/subscriptionLocalizations/dataPayload`.
+                    package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/subscriptionLocalizations/dataPayload/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/subscriptionLocalizations/dataPayload/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptionLocalizations = "subscriptionLocalizations"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/subscriptionLocalizations/dataPayload/type`.
+                        package var _type: Components.Schemas.Subscription.relationshipsPayload.subscriptionLocalizationsPayload.dataPayloadPayload._typePayload
+                        /// Creates a new `dataPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.Subscription.relationshipsPayload.subscriptionLocalizationsPayload.dataPayloadPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/subscriptionLocalizations/data`.
+                    package typealias dataPayload = [Components.Schemas.Subscription.relationshipsPayload.subscriptionLocalizationsPayload.dataPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/subscriptionLocalizations/data`.
+                    package var data: Components.Schemas.Subscription.relationshipsPayload.subscriptionLocalizationsPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/subscriptionLocalizations/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/subscriptionLocalizations/meta`.
+                    package var meta: Components.Schemas.PagingInformation?
+                    /// Creates a new `subscriptionLocalizationsPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    ///   - meta:
+                    package init(
+                        data: Components.Schemas.Subscription.relationshipsPayload.subscriptionLocalizationsPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil,
+                        meta: Components.Schemas.PagingInformation? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                        self.meta = meta
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                        case meta
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/subscriptionLocalizations`.
+                package var subscriptionLocalizations: Components.Schemas.Subscription.relationshipsPayload.subscriptionLocalizationsPayload?
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/versions`.
+                package struct versionsPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/versions/dataPayload`.
+                    package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/versions/dataPayload/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/versions/dataPayload/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptionVersions = "subscriptionVersions"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/versions/dataPayload/type`.
+                        package var _type: Components.Schemas.Subscription.relationshipsPayload.versionsPayload.dataPayloadPayload._typePayload
+                        /// Creates a new `dataPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.Subscription.relationshipsPayload.versionsPayload.dataPayloadPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/versions/data`.
+                    package typealias dataPayload = [Components.Schemas.Subscription.relationshipsPayload.versionsPayload.dataPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/versions/data`.
+                    package var data: Components.Schemas.Subscription.relationshipsPayload.versionsPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/versions/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/versions/meta`.
+                    package var meta: Components.Schemas.PagingInformation?
+                    /// Creates a new `versionsPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    ///   - meta:
+                    package init(
+                        data: Components.Schemas.Subscription.relationshipsPayload.versionsPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil,
+                        meta: Components.Schemas.PagingInformation? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                        self.meta = meta
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                        case meta
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/versions`.
+                package var versions: Components.Schemas.Subscription.relationshipsPayload.versionsPayload?
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/winBackOffers`.
+                package struct winBackOffersPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/winBackOffers/dataPayload`.
+                    package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/winBackOffers/dataPayload/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/winBackOffers/dataPayload/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case winBackOffers = "winBackOffers"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/Subscription/relationships/winBackOffers/dataPayload/type`.
+                        package var _type: Components.Schemas.Subscription.relationshipsPayload.winBackOffersPayload.dataPayloadPayload._typePayload
+                        /// Creates a new `dataPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.Subscription.relationshipsPayload.winBackOffersPayload.dataPayloadPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/winBackOffers/data`.
+                    package typealias dataPayload = [Components.Schemas.Subscription.relationshipsPayload.winBackOffersPayload.dataPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/winBackOffers/data`.
+                    package var data: Components.Schemas.Subscription.relationshipsPayload.winBackOffersPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/winBackOffers/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// - Remark: Generated from `#/components/schemas/Subscription/relationships/winBackOffers/meta`.
+                    package var meta: Components.Schemas.PagingInformation?
+                    /// Creates a new `winBackOffersPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    ///   - meta:
+                    package init(
+                        data: Components.Schemas.Subscription.relationshipsPayload.winBackOffersPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil,
+                        meta: Components.Schemas.PagingInformation? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                        self.meta = meta
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                        case meta
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/Subscription/relationships/winBackOffers`.
+                package var winBackOffers: Components.Schemas.Subscription.relationshipsPayload.winBackOffersPayload?
+                /// Creates a new `relationshipsPayload`.
+                ///
+                /// - Parameters:
+                ///   - appStoreReviewScreenshot:
+                ///   - group:
+                ///   - images:
+                ///   - introductoryOffers:
+                ///   - offerCodes:
+                ///   - planAvailabilities:
+                ///   - pricePoints:
+                ///   - prices:
+                ///   - promotedPurchase:
+                ///   - promotionalOffers:
+                ///   - retentionMessage:
+                ///   - retentionMessageOffers:
+                ///   - retentionOffers:
+                ///   - subscriptionAvailability:
+                ///   - subscriptionLocalizations:
+                ///   - versions:
+                ///   - winBackOffers:
+                package init(
+                    appStoreReviewScreenshot: Components.Schemas.Subscription.relationshipsPayload.appStoreReviewScreenshotPayload? = nil,
+                    group: Components.Schemas.Subscription.relationshipsPayload.groupPayload? = nil,
+                    images: Components.Schemas.Subscription.relationshipsPayload.imagesPayload? = nil,
+                    introductoryOffers: Components.Schemas.Subscription.relationshipsPayload.introductoryOffersPayload? = nil,
+                    offerCodes: Components.Schemas.Subscription.relationshipsPayload.offerCodesPayload? = nil,
+                    planAvailabilities: Components.Schemas.Subscription.relationshipsPayload.planAvailabilitiesPayload? = nil,
+                    pricePoints: Components.Schemas.Subscription.relationshipsPayload.pricePointsPayload? = nil,
+                    prices: Components.Schemas.Subscription.relationshipsPayload.pricesPayload? = nil,
+                    promotedPurchase: Components.Schemas.Subscription.relationshipsPayload.promotedPurchasePayload? = nil,
+                    promotionalOffers: Components.Schemas.Subscription.relationshipsPayload.promotionalOffersPayload? = nil,
+                    retentionMessage: Components.Schemas.Subscription.relationshipsPayload.retentionMessagePayload? = nil,
+                    retentionMessageOffers: Components.Schemas.Subscription.relationshipsPayload.retentionMessageOffersPayload? = nil,
+                    retentionOffers: Components.Schemas.Subscription.relationshipsPayload.retentionOffersPayload? = nil,
+                    subscriptionAvailability: Components.Schemas.Subscription.relationshipsPayload.subscriptionAvailabilityPayload? = nil,
+                    subscriptionLocalizations: Components.Schemas.Subscription.relationshipsPayload.subscriptionLocalizationsPayload? = nil,
+                    versions: Components.Schemas.Subscription.relationshipsPayload.versionsPayload? = nil,
+                    winBackOffers: Components.Schemas.Subscription.relationshipsPayload.winBackOffersPayload? = nil
+                ) {
+                    self.appStoreReviewScreenshot = appStoreReviewScreenshot
+                    self.group = group
+                    self.images = images
+                    self.introductoryOffers = introductoryOffers
+                    self.offerCodes = offerCodes
+                    self.planAvailabilities = planAvailabilities
+                    self.pricePoints = pricePoints
+                    self.prices = prices
+                    self.promotedPurchase = promotedPurchase
+                    self.promotionalOffers = promotionalOffers
+                    self.retentionMessage = retentionMessage
+                    self.retentionMessageOffers = retentionMessageOffers
+                    self.retentionOffers = retentionOffers
+                    self.subscriptionAvailability = subscriptionAvailability
+                    self.subscriptionLocalizations = subscriptionLocalizations
+                    self.versions = versions
+                    self.winBackOffers = winBackOffers
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case appStoreReviewScreenshot
+                    case group
+                    case images
+                    case introductoryOffers
+                    case offerCodes
+                    case planAvailabilities
+                    case pricePoints
+                    case prices
+                    case promotedPurchase
+                    case promotionalOffers
+                    case retentionMessage
+                    case retentionMessageOffers
+                    case retentionOffers
+                    case subscriptionAvailability
+                    case subscriptionLocalizations
+                    case versions
+                    case winBackOffers
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/Subscription/relationships`.
+            package var relationships: Components.Schemas.Subscription.relationshipsPayload?
+            /// - Remark: Generated from `#/components/schemas/Subscription/type`.
+            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case subscriptions = "subscriptions"
+            }
+            /// - Remark: Generated from `#/components/schemas/Subscription/type`.
+            package var _type: Components.Schemas.Subscription._typePayload
+            /// Creates a new `Subscription`.
+            ///
+            /// - Parameters:
+            ///   - attributes:
+            ///   - id:
+            ///   - links:
+            ///   - relationships:
+            ///   - _type:
+            package init(
+                attributes: Components.Schemas.Subscription.attributesPayload? = nil,
+                id: Swift.String,
+                links: Components.Schemas.ResourceLinks? = nil,
+                relationships: Components.Schemas.Subscription.relationshipsPayload? = nil,
+                _type: Components.Schemas.Subscription._typePayload
+            ) {
+                self.attributes = attributes
+                self.id = id
+                self.links = links
+                self.relationships = relationships
+                self._type = _type
+            }
+            package enum CodingKeys: String, CodingKey {
+                case attributes
+                case id
+                case links
+                case relationships
+                case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot`.
+        package struct SubscriptionAppStoreReviewScreenshot: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/attributes`.
+            package struct attributesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/attributes/assetDeliveryState`.
+                package var assetDeliveryState: Components.Schemas.AppMediaAssetState?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/attributes/assetToken`.
+                package var assetToken: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/attributes/assetType`.
+                package var assetType: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/attributes/fileName`.
+                package var fileName: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/attributes/fileSize`.
+                package var fileSize: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/attributes/imageAsset`.
+                package var imageAsset: Components.Schemas.ImageAsset?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/attributes/sourceFileChecksum`.
+                package var sourceFileChecksum: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/attributes/uploadOperations`.
+                package var uploadOperations: [Components.Schemas.UploadOperation]?
+                /// Creates a new `attributesPayload`.
+                ///
+                /// - Parameters:
+                ///   - assetDeliveryState:
+                ///   - assetToken:
+                ///   - assetType:
+                ///   - fileName:
+                ///   - fileSize:
+                ///   - imageAsset:
+                ///   - sourceFileChecksum:
+                ///   - uploadOperations:
+                package init(
+                    assetDeliveryState: Components.Schemas.AppMediaAssetState? = nil,
+                    assetToken: Swift.String? = nil,
+                    assetType: Swift.String? = nil,
+                    fileName: Swift.String? = nil,
+                    fileSize: Swift.Int? = nil,
+                    imageAsset: Components.Schemas.ImageAsset? = nil,
+                    sourceFileChecksum: Swift.String? = nil,
+                    uploadOperations: [Components.Schemas.UploadOperation]? = nil
+                ) {
+                    self.assetDeliveryState = assetDeliveryState
+                    self.assetToken = assetToken
+                    self.assetType = assetType
+                    self.fileName = fileName
+                    self.fileSize = fileSize
+                    self.imageAsset = imageAsset
+                    self.sourceFileChecksum = sourceFileChecksum
+                    self.uploadOperations = uploadOperations
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case assetDeliveryState
+                    case assetToken
+                    case assetType
+                    case fileName
+                    case fileSize
+                    case imageAsset
+                    case sourceFileChecksum
+                    case uploadOperations
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/attributes`.
+            package var attributes: Components.Schemas.SubscriptionAppStoreReviewScreenshot.attributesPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/id`.
+            package var id: Swift.String
+            /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/links`.
+            package var links: Components.Schemas.ResourceLinks?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/relationships`.
+            package struct relationshipsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/relationships/subscription`.
+                package struct subscriptionPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/relationships/subscription/data`.
+                    package struct dataPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/relationships/subscription/data/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/relationships/subscription/data/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptions = "subscriptions"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/relationships/subscription/data/type`.
+                        package var _type: Components.Schemas.SubscriptionAppStoreReviewScreenshot.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                        /// Creates a new `dataPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.SubscriptionAppStoreReviewScreenshot.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/relationships/subscription/data`.
+                    package var data: Components.Schemas.SubscriptionAppStoreReviewScreenshot.relationshipsPayload.subscriptionPayload.dataPayload?
+                    /// Creates a new `subscriptionPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    package init(data: Components.Schemas.SubscriptionAppStoreReviewScreenshot.relationshipsPayload.subscriptionPayload.dataPayload? = nil) {
+                        self.data = data
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/relationships/subscription`.
+                package var subscription: Components.Schemas.SubscriptionAppStoreReviewScreenshot.relationshipsPayload.subscriptionPayload?
+                /// Creates a new `relationshipsPayload`.
+                ///
+                /// - Parameters:
+                ///   - subscription:
+                package init(subscription: Components.Schemas.SubscriptionAppStoreReviewScreenshot.relationshipsPayload.subscriptionPayload? = nil) {
+                    self.subscription = subscription
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case subscription
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/relationships`.
+            package var relationships: Components.Schemas.SubscriptionAppStoreReviewScreenshot.relationshipsPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/type`.
+            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case subscriptionAppStoreReviewScreenshots = "subscriptionAppStoreReviewScreenshots"
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionAppStoreReviewScreenshot/type`.
+            package var _type: Components.Schemas.SubscriptionAppStoreReviewScreenshot._typePayload
+            /// Creates a new `SubscriptionAppStoreReviewScreenshot`.
+            ///
+            /// - Parameters:
+            ///   - attributes:
+            ///   - id:
+            ///   - links:
+            ///   - relationships:
+            ///   - _type:
+            package init(
+                attributes: Components.Schemas.SubscriptionAppStoreReviewScreenshot.attributesPayload? = nil,
+                id: Swift.String,
+                links: Components.Schemas.ResourceLinks? = nil,
+                relationships: Components.Schemas.SubscriptionAppStoreReviewScreenshot.relationshipsPayload? = nil,
+                _type: Components.Schemas.SubscriptionAppStoreReviewScreenshot._typePayload
+            ) {
+                self.attributes = attributes
+                self.id = id
+                self.links = links
+                self.relationships = relationships
+                self._type = _type
+            }
+            package enum CodingKeys: String, CodingKey {
+                case attributes
+                case id
+                case links
+                case relationships
+                case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionAvailability`.
+        package struct SubscriptionAvailability: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionAvailability/attributes`.
+            package struct attributesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionAvailability/attributes/availableInNewTerritories`.
+                package var availableInNewTerritories: Swift.Bool?
+                /// Creates a new `attributesPayload`.
+                ///
+                /// - Parameters:
+                ///   - availableInNewTerritories:
+                package init(availableInNewTerritories: Swift.Bool? = nil) {
+                    self.availableInNewTerritories = availableInNewTerritories
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case availableInNewTerritories
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionAvailability/attributes`.
+            package var attributes: Components.Schemas.SubscriptionAvailability.attributesPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionAvailability/id`.
+            package var id: Swift.String
+            /// - Remark: Generated from `#/components/schemas/SubscriptionAvailability/links`.
+            package var links: Components.Schemas.ResourceLinks?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionAvailability/relationships`.
+            package struct relationshipsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionAvailability/relationships/availableTerritories`.
+                package struct availableTerritoriesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionAvailability/relationships/availableTerritories/dataPayload`.
+                    package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionAvailability/relationships/availableTerritories/dataPayload/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionAvailability/relationships/availableTerritories/dataPayload/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case territories = "territories"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionAvailability/relationships/availableTerritories/dataPayload/type`.
+                        package var _type: Components.Schemas.SubscriptionAvailability.relationshipsPayload.availableTerritoriesPayload.dataPayloadPayload._typePayload
+                        /// Creates a new `dataPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.SubscriptionAvailability.relationshipsPayload.availableTerritoriesPayload.dataPayloadPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionAvailability/relationships/availableTerritories/data`.
+                    package typealias dataPayload = [Components.Schemas.SubscriptionAvailability.relationshipsPayload.availableTerritoriesPayload.dataPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionAvailability/relationships/availableTerritories/data`.
+                    package var data: Components.Schemas.SubscriptionAvailability.relationshipsPayload.availableTerritoriesPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionAvailability/relationships/availableTerritories/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionAvailability/relationships/availableTerritories/meta`.
+                    package var meta: Components.Schemas.PagingInformation?
+                    /// Creates a new `availableTerritoriesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    ///   - meta:
+                    package init(
+                        data: Components.Schemas.SubscriptionAvailability.relationshipsPayload.availableTerritoriesPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil,
+                        meta: Components.Schemas.PagingInformation? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                        self.meta = meta
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                        case meta
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionAvailability/relationships/availableTerritories`.
+                package var availableTerritories: Components.Schemas.SubscriptionAvailability.relationshipsPayload.availableTerritoriesPayload?
+                /// Creates a new `relationshipsPayload`.
+                ///
+                /// - Parameters:
+                ///   - availableTerritories:
+                package init(availableTerritories: Components.Schemas.SubscriptionAvailability.relationshipsPayload.availableTerritoriesPayload? = nil) {
+                    self.availableTerritories = availableTerritories
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case availableTerritories
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionAvailability/relationships`.
+            package var relationships: Components.Schemas.SubscriptionAvailability.relationshipsPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionAvailability/type`.
+            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case subscriptionAvailabilities = "subscriptionAvailabilities"
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionAvailability/type`.
+            package var _type: Components.Schemas.SubscriptionAvailability._typePayload
+            /// Creates a new `SubscriptionAvailability`.
+            ///
+            /// - Parameters:
+            ///   - attributes:
+            ///   - id:
+            ///   - links:
+            ///   - relationships:
+            ///   - _type:
+            package init(
+                attributes: Components.Schemas.SubscriptionAvailability.attributesPayload? = nil,
+                id: Swift.String,
+                links: Components.Schemas.ResourceLinks? = nil,
+                relationships: Components.Schemas.SubscriptionAvailability.relationshipsPayload? = nil,
+                _type: Components.Schemas.SubscriptionAvailability._typePayload
+            ) {
+                self.attributes = attributes
+                self.id = id
+                self.links = links
+                self.relationships = relationships
+                self._type = _type
+            }
+            package enum CodingKeys: String, CodingKey {
+                case attributes
+                case id
+                case links
+                case relationships
+                case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionAvailabilityResponse`.
+        package struct SubscriptionAvailabilityResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionAvailabilityResponse/data`.
+            package var data: Components.Schemas.SubscriptionAvailability
+            /// - Remark: Generated from `#/components/schemas/SubscriptionAvailabilityResponse/included`.
+            package var included: [Components.Schemas.Territory]?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionAvailabilityResponse/links`.
+            package var links: Components.Schemas.DocumentLinks
+            /// Creates a new `SubscriptionAvailabilityResponse`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            ///   - included:
+            ///   - links:
+            package init(
+                data: Components.Schemas.SubscriptionAvailability,
+                included: [Components.Schemas.Territory]? = nil,
+                links: Components.Schemas.DocumentLinks
+            ) {
+                self.data = data
+                self.included = included
+                self.links = links
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+                case included
+                case links
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionCustomerEligibility`.
+        @frozen package enum SubscriptionCustomerEligibility: String, Codable, Hashable, Sendable, CaseIterable {
+            case NEW = "NEW"
+            case EXISTING = "EXISTING"
+            case EXPIRED = "EXPIRED"
+        }
         /// - Remark: Generated from `#/components/schemas/SubscriptionGracePeriod`.
         package struct SubscriptionGracePeriod: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/SubscriptionGracePeriod/attributes`.
@@ -33258,6 +35102,265 @@ package enum Components {
                 case _type = "type"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization`.
+        package struct SubscriptionGroupLocalization: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization/attributes`.
+            package struct attributesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization/attributes/customAppName`.
+                package var customAppName: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization/attributes/locale`.
+                package var locale: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization/attributes/name`.
+                package var name: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization/attributes/state`.
+                @frozen package enum statePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case PREPARE_FOR_SUBMISSION = "PREPARE_FOR_SUBMISSION"
+                    case WAITING_FOR_REVIEW = "WAITING_FOR_REVIEW"
+                    case APPROVED = "APPROVED"
+                    case REJECTED = "REJECTED"
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization/attributes/state`.
+                package var state: Components.Schemas.SubscriptionGroupLocalization.attributesPayload.statePayload?
+                /// Creates a new `attributesPayload`.
+                ///
+                /// - Parameters:
+                ///   - customAppName:
+                ///   - locale:
+                ///   - name:
+                ///   - state:
+                package init(
+                    customAppName: Swift.String? = nil,
+                    locale: Swift.String? = nil,
+                    name: Swift.String? = nil,
+                    state: Components.Schemas.SubscriptionGroupLocalization.attributesPayload.statePayload? = nil
+                ) {
+                    self.customAppName = customAppName
+                    self.locale = locale
+                    self.name = name
+                    self.state = state
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case customAppName
+                    case locale
+                    case name
+                    case state
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization/attributes`.
+            package var attributes: Components.Schemas.SubscriptionGroupLocalization.attributesPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization/id`.
+            package var id: Swift.String
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization/links`.
+            package var links: Components.Schemas.ResourceLinks?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization/relationships`.
+            package struct relationshipsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization/relationships/subscriptionGroup`.
+                package struct subscriptionGroupPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization/relationships/subscriptionGroup/data`.
+                    package struct dataPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization/relationships/subscriptionGroup/data/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization/relationships/subscriptionGroup/data/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptionGroups = "subscriptionGroups"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization/relationships/subscriptionGroup/data/type`.
+                        package var _type: Components.Schemas.SubscriptionGroupLocalization.relationshipsPayload.subscriptionGroupPayload.dataPayload._typePayload
+                        /// Creates a new `dataPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.SubscriptionGroupLocalization.relationshipsPayload.subscriptionGroupPayload.dataPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization/relationships/subscriptionGroup/data`.
+                    package var data: Components.Schemas.SubscriptionGroupLocalization.relationshipsPayload.subscriptionGroupPayload.dataPayload?
+                    /// Creates a new `subscriptionGroupPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    package init(data: Components.Schemas.SubscriptionGroupLocalization.relationshipsPayload.subscriptionGroupPayload.dataPayload? = nil) {
+                        self.data = data
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization/relationships/subscriptionGroup`.
+                package var subscriptionGroup: Components.Schemas.SubscriptionGroupLocalization.relationshipsPayload.subscriptionGroupPayload?
+                /// Creates a new `relationshipsPayload`.
+                ///
+                /// - Parameters:
+                ///   - subscriptionGroup:
+                package init(subscriptionGroup: Components.Schemas.SubscriptionGroupLocalization.relationshipsPayload.subscriptionGroupPayload? = nil) {
+                    self.subscriptionGroup = subscriptionGroup
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case subscriptionGroup
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization/relationships`.
+            package var relationships: Components.Schemas.SubscriptionGroupLocalization.relationshipsPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization/type`.
+            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case subscriptionGroupLocalizations = "subscriptionGroupLocalizations"
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization/type`.
+            package var _type: Components.Schemas.SubscriptionGroupLocalization._typePayload
+            /// Creates a new `SubscriptionGroupLocalization`.
+            ///
+            /// - Parameters:
+            ///   - attributes:
+            ///   - id:
+            ///   - links:
+            ///   - relationships:
+            ///   - _type:
+            package init(
+                attributes: Components.Schemas.SubscriptionGroupLocalization.attributesPayload? = nil,
+                id: Swift.String,
+                links: Components.Schemas.ResourceLinks? = nil,
+                relationships: Components.Schemas.SubscriptionGroupLocalization.relationshipsPayload? = nil,
+                _type: Components.Schemas.SubscriptionGroupLocalization._typePayload
+            ) {
+                self.attributes = attributes
+                self.id = id
+                self.links = links
+                self.relationships = relationships
+                self._type = _type
+            }
+            package enum CodingKeys: String, CodingKey {
+                case attributes
+                case id
+                case links
+                case relationships
+                case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationsResponse`.
+        package struct SubscriptionGroupLocalizationsResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationsResponse/data`.
+            package var data: [Components.Schemas.SubscriptionGroupLocalization]
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationsResponse/included`.
+            package var included: [Components.Schemas.SubscriptionGroup]?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationsResponse/links`.
+            package var links: Components.Schemas.PagedDocumentLinks
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationsResponse/meta`.
+            package var meta: Components.Schemas.PagingInformation?
+            /// Creates a new `SubscriptionGroupLocalizationsResponse`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            ///   - included:
+            ///   - links:
+            ///   - meta:
+            package init(
+                data: [Components.Schemas.SubscriptionGroupLocalization],
+                included: [Components.Schemas.SubscriptionGroup]? = nil,
+                links: Components.Schemas.PagedDocumentLinks,
+                meta: Components.Schemas.PagingInformation? = nil
+            ) {
+                self.data = data
+                self.included = included
+                self.links = links
+                self.meta = meta
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+                case included
+                case links
+                case meta
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionGroupsResponse`.
+        package struct SubscriptionGroupsResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupsResponse/data`.
+            package var data: [Components.Schemas.SubscriptionGroup]
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupsResponse/includedPayload`.
+            @frozen package enum includedPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupsResponse/includedPayload/SubscriptionGroupLocalization`.
+                case subscriptionGroupLocalizations(Components.Schemas.SubscriptionGroupLocalization)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupsResponse/includedPayload/SubscriptionGroupVersion`.
+                case subscriptionGroupVersions(Components.Schemas.SubscriptionGroupVersion)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupsResponse/includedPayload/Subscription`.
+                case subscriptions(Components.Schemas.Subscription)
+                package enum CodingKeys: String, CodingKey {
+                    case _type = "type"
+                }
+                package init(from decoder: any Swift.Decoder) throws {
+                    let container = try decoder.container(keyedBy: CodingKeys.self)
+                    let discriminator = try container.decode(
+                        Swift.String.self,
+                        forKey: ._type
+                    )
+                    switch discriminator {
+                    case "subscriptionGroupLocalizations":
+                        self = .subscriptionGroupLocalizations(try .init(from: decoder))
+                    case "subscriptionGroupVersions":
+                        self = .subscriptionGroupVersions(try .init(from: decoder))
+                    case "subscriptions":
+                        self = .subscriptions(try .init(from: decoder))
+                    default:
+                        throw Swift.DecodingError.unknownOneOfDiscriminator(
+                            discriminatorKey: CodingKeys._type,
+                            discriminatorValue: discriminator,
+                            codingPath: decoder.codingPath
+                        )
+                    }
+                }
+                package func encode(to encoder: any Swift.Encoder) throws {
+                    switch self {
+                    case let .subscriptionGroupLocalizations(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionGroupVersions(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptions(value):
+                        try value.encode(to: encoder)
+                    }
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupsResponse/included`.
+            package typealias includedPayload = [Components.Schemas.SubscriptionGroupsResponse.includedPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupsResponse/included`.
+            package var included: Components.Schemas.SubscriptionGroupsResponse.includedPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupsResponse/links`.
+            package var links: Components.Schemas.PagedDocumentLinks
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupsResponse/meta`.
+            package var meta: Components.Schemas.PagingInformation?
+            /// Creates a new `SubscriptionGroupsResponse`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            ///   - included:
+            ///   - links:
+            ///   - meta:
+            package init(
+                data: [Components.Schemas.SubscriptionGroup],
+                included: Components.Schemas.SubscriptionGroupsResponse.includedPayload? = nil,
+                links: Components.Schemas.PagedDocumentLinks,
+                meta: Components.Schemas.PagingInformation? = nil
+            ) {
+                self.data = data
+                self.included = included
+                self.links = links
+                self.meta = meta
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+                case included
+                case links
+                case meta
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/SubscriptionGroupVersion`.
         package struct SubscriptionGroupVersion: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/SubscriptionGroupVersion/attributes`.
@@ -33459,6 +35562,1941 @@ package enum Components {
                 case links
                 case relationships
                 case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionImage`.
+        package struct SubscriptionImage: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionImage/attributes`.
+            package struct attributesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionImage/attributes/assetToken`.
+                package var assetToken: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionImage/attributes/fileName`.
+                package var fileName: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionImage/attributes/fileSize`.
+                package var fileSize: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionImage/attributes/imageAsset`.
+                package var imageAsset: Components.Schemas.ImageAsset?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionImage/attributes/sourceFileChecksum`.
+                package var sourceFileChecksum: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionImage/attributes/state`.
+                @frozen package enum statePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case AWAITING_UPLOAD = "AWAITING_UPLOAD"
+                    case UPLOAD_COMPLETE = "UPLOAD_COMPLETE"
+                    case FAILED = "FAILED"
+                    case PREPARE_FOR_SUBMISSION = "PREPARE_FOR_SUBMISSION"
+                    case WAITING_FOR_REVIEW = "WAITING_FOR_REVIEW"
+                    case APPROVED = "APPROVED"
+                    case REJECTED = "REJECTED"
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionImage/attributes/state`.
+                package var state: Components.Schemas.SubscriptionImage.attributesPayload.statePayload?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionImage/attributes/uploadOperations`.
+                package var uploadOperations: [Components.Schemas.UploadOperation]?
+                /// Creates a new `attributesPayload`.
+                ///
+                /// - Parameters:
+                ///   - assetToken:
+                ///   - fileName:
+                ///   - fileSize:
+                ///   - imageAsset:
+                ///   - sourceFileChecksum:
+                ///   - state:
+                ///   - uploadOperations:
+                package init(
+                    assetToken: Swift.String? = nil,
+                    fileName: Swift.String? = nil,
+                    fileSize: Swift.Int? = nil,
+                    imageAsset: Components.Schemas.ImageAsset? = nil,
+                    sourceFileChecksum: Swift.String? = nil,
+                    state: Components.Schemas.SubscriptionImage.attributesPayload.statePayload? = nil,
+                    uploadOperations: [Components.Schemas.UploadOperation]? = nil
+                ) {
+                    self.assetToken = assetToken
+                    self.fileName = fileName
+                    self.fileSize = fileSize
+                    self.imageAsset = imageAsset
+                    self.sourceFileChecksum = sourceFileChecksum
+                    self.state = state
+                    self.uploadOperations = uploadOperations
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case assetToken
+                    case fileName
+                    case fileSize
+                    case imageAsset
+                    case sourceFileChecksum
+                    case state
+                    case uploadOperations
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionImage/attributes`.
+            package var attributes: Components.Schemas.SubscriptionImage.attributesPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionImage/id`.
+            package var id: Swift.String
+            /// - Remark: Generated from `#/components/schemas/SubscriptionImage/links`.
+            package var links: Components.Schemas.ResourceLinks?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionImage/relationships`.
+            package struct relationshipsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionImage/relationships/subscription`.
+                package struct subscriptionPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionImage/relationships/subscription/data`.
+                    package struct dataPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionImage/relationships/subscription/data/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionImage/relationships/subscription/data/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptions = "subscriptions"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionImage/relationships/subscription/data/type`.
+                        package var _type: Components.Schemas.SubscriptionImage.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                        /// Creates a new `dataPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.SubscriptionImage.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionImage/relationships/subscription/data`.
+                    package var data: Components.Schemas.SubscriptionImage.relationshipsPayload.subscriptionPayload.dataPayload?
+                    /// Creates a new `subscriptionPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    package init(data: Components.Schemas.SubscriptionImage.relationshipsPayload.subscriptionPayload.dataPayload? = nil) {
+                        self.data = data
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionImage/relationships/subscription`.
+                package var subscription: Components.Schemas.SubscriptionImage.relationshipsPayload.subscriptionPayload?
+                /// Creates a new `relationshipsPayload`.
+                ///
+                /// - Parameters:
+                ///   - subscription:
+                package init(subscription: Components.Schemas.SubscriptionImage.relationshipsPayload.subscriptionPayload? = nil) {
+                    self.subscription = subscription
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case subscription
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionImage/relationships`.
+            package var relationships: Components.Schemas.SubscriptionImage.relationshipsPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionImage/type`.
+            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case subscriptionImages = "subscriptionImages"
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionImage/type`.
+            package var _type: Components.Schemas.SubscriptionImage._typePayload
+            /// Creates a new `SubscriptionImage`.
+            ///
+            /// - Parameters:
+            ///   - attributes:
+            ///   - id:
+            ///   - links:
+            ///   - relationships:
+            ///   - _type:
+            package init(
+                attributes: Components.Schemas.SubscriptionImage.attributesPayload? = nil,
+                id: Swift.String,
+                links: Components.Schemas.ResourceLinks? = nil,
+                relationships: Components.Schemas.SubscriptionImage.relationshipsPayload? = nil,
+                _type: Components.Schemas.SubscriptionImage._typePayload
+            ) {
+                self.attributes = attributes
+                self.id = id
+                self.links = links
+                self.relationships = relationships
+                self._type = _type
+            }
+            package enum CodingKeys: String, CodingKey {
+                case attributes
+                case id
+                case links
+                case relationships
+                case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer`.
+        package struct SubscriptionIntroductoryOffer: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/attributes`.
+            package struct attributesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/attributes/duration`.
+                package var duration: Components.Schemas.SubscriptionOfferDuration?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/attributes/endDate`.
+                package var endDate: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/attributes/numberOfPeriods`.
+                package var numberOfPeriods: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/attributes/offerMode`.
+                package var offerMode: Components.Schemas.SubscriptionOfferMode?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/attributes/startDate`.
+                package var startDate: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/attributes/targetSubscriptionPlanType`.
+                package var targetSubscriptionPlanType: Components.Schemas.SubscriptionPlanType?
+                /// Creates a new `attributesPayload`.
+                ///
+                /// - Parameters:
+                ///   - duration:
+                ///   - endDate:
+                ///   - numberOfPeriods:
+                ///   - offerMode:
+                ///   - startDate:
+                ///   - targetSubscriptionPlanType:
+                package init(
+                    duration: Components.Schemas.SubscriptionOfferDuration? = nil,
+                    endDate: Swift.String? = nil,
+                    numberOfPeriods: Swift.Int? = nil,
+                    offerMode: Components.Schemas.SubscriptionOfferMode? = nil,
+                    startDate: Swift.String? = nil,
+                    targetSubscriptionPlanType: Components.Schemas.SubscriptionPlanType? = nil
+                ) {
+                    self.duration = duration
+                    self.endDate = endDate
+                    self.numberOfPeriods = numberOfPeriods
+                    self.offerMode = offerMode
+                    self.startDate = startDate
+                    self.targetSubscriptionPlanType = targetSubscriptionPlanType
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case duration
+                    case endDate
+                    case numberOfPeriods
+                    case offerMode
+                    case startDate
+                    case targetSubscriptionPlanType
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/attributes`.
+            package var attributes: Components.Schemas.SubscriptionIntroductoryOffer.attributesPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/id`.
+            package var id: Swift.String
+            /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/links`.
+            package var links: Components.Schemas.ResourceLinks?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships`.
+            package struct relationshipsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships/subscription`.
+                package struct subscriptionPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships/subscription/data`.
+                    package struct dataPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships/subscription/data/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships/subscription/data/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptions = "subscriptions"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships/subscription/data/type`.
+                        package var _type: Components.Schemas.SubscriptionIntroductoryOffer.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                        /// Creates a new `dataPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.SubscriptionIntroductoryOffer.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships/subscription/data`.
+                    package var data: Components.Schemas.SubscriptionIntroductoryOffer.relationshipsPayload.subscriptionPayload.dataPayload?
+                    /// Creates a new `subscriptionPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    package init(data: Components.Schemas.SubscriptionIntroductoryOffer.relationshipsPayload.subscriptionPayload.dataPayload? = nil) {
+                        self.data = data
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships/subscription`.
+                package var subscription: Components.Schemas.SubscriptionIntroductoryOffer.relationshipsPayload.subscriptionPayload?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships/subscriptionPricePoint`.
+                package struct subscriptionPricePointPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships/subscriptionPricePoint/data`.
+                    package struct dataPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships/subscriptionPricePoint/data/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships/subscriptionPricePoint/data/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptionPricePoints = "subscriptionPricePoints"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships/subscriptionPricePoint/data/type`.
+                        package var _type: Components.Schemas.SubscriptionIntroductoryOffer.relationshipsPayload.subscriptionPricePointPayload.dataPayload._typePayload
+                        /// Creates a new `dataPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.SubscriptionIntroductoryOffer.relationshipsPayload.subscriptionPricePointPayload.dataPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships/subscriptionPricePoint/data`.
+                    package var data: Components.Schemas.SubscriptionIntroductoryOffer.relationshipsPayload.subscriptionPricePointPayload.dataPayload?
+                    /// Creates a new `subscriptionPricePointPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    package init(data: Components.Schemas.SubscriptionIntroductoryOffer.relationshipsPayload.subscriptionPricePointPayload.dataPayload? = nil) {
+                        self.data = data
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships/subscriptionPricePoint`.
+                package var subscriptionPricePoint: Components.Schemas.SubscriptionIntroductoryOffer.relationshipsPayload.subscriptionPricePointPayload?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships/territory`.
+                package struct territoryPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships/territory/data`.
+                    package struct dataPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships/territory/data/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships/territory/data/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case territories = "territories"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships/territory/data/type`.
+                        package var _type: Components.Schemas.SubscriptionIntroductoryOffer.relationshipsPayload.territoryPayload.dataPayload._typePayload
+                        /// Creates a new `dataPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.SubscriptionIntroductoryOffer.relationshipsPayload.territoryPayload.dataPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships/territory/data`.
+                    package var data: Components.Schemas.SubscriptionIntroductoryOffer.relationshipsPayload.territoryPayload.dataPayload?
+                    /// Creates a new `territoryPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    package init(data: Components.Schemas.SubscriptionIntroductoryOffer.relationshipsPayload.territoryPayload.dataPayload? = nil) {
+                        self.data = data
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships/territory`.
+                package var territory: Components.Schemas.SubscriptionIntroductoryOffer.relationshipsPayload.territoryPayload?
+                /// Creates a new `relationshipsPayload`.
+                ///
+                /// - Parameters:
+                ///   - subscription:
+                ///   - subscriptionPricePoint:
+                ///   - territory:
+                package init(
+                    subscription: Components.Schemas.SubscriptionIntroductoryOffer.relationshipsPayload.subscriptionPayload? = nil,
+                    subscriptionPricePoint: Components.Schemas.SubscriptionIntroductoryOffer.relationshipsPayload.subscriptionPricePointPayload? = nil,
+                    territory: Components.Schemas.SubscriptionIntroductoryOffer.relationshipsPayload.territoryPayload? = nil
+                ) {
+                    self.subscription = subscription
+                    self.subscriptionPricePoint = subscriptionPricePoint
+                    self.territory = territory
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case subscription
+                    case subscriptionPricePoint
+                    case territory
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/relationships`.
+            package var relationships: Components.Schemas.SubscriptionIntroductoryOffer.relationshipsPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/type`.
+            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case subscriptionIntroductoryOffers = "subscriptionIntroductoryOffers"
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionIntroductoryOffer/type`.
+            package var _type: Components.Schemas.SubscriptionIntroductoryOffer._typePayload
+            /// Creates a new `SubscriptionIntroductoryOffer`.
+            ///
+            /// - Parameters:
+            ///   - attributes:
+            ///   - id:
+            ///   - links:
+            ///   - relationships:
+            ///   - _type:
+            package init(
+                attributes: Components.Schemas.SubscriptionIntroductoryOffer.attributesPayload? = nil,
+                id: Swift.String,
+                links: Components.Schemas.ResourceLinks? = nil,
+                relationships: Components.Schemas.SubscriptionIntroductoryOffer.relationshipsPayload? = nil,
+                _type: Components.Schemas.SubscriptionIntroductoryOffer._typePayload
+            ) {
+                self.attributes = attributes
+                self.id = id
+                self.links = links
+                self.relationships = relationships
+                self._type = _type
+            }
+            package enum CodingKeys: String, CodingKey {
+                case attributes
+                case id
+                case links
+                case relationships
+                case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionLocalization`.
+        package struct SubscriptionLocalization: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalization/attributes`.
+            package struct attributesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionLocalization/attributes/description`.
+                package var description: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionLocalization/attributes/locale`.
+                package var locale: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionLocalization/attributes/name`.
+                package var name: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionLocalization/attributes/state`.
+                @frozen package enum statePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case PREPARE_FOR_SUBMISSION = "PREPARE_FOR_SUBMISSION"
+                    case WAITING_FOR_REVIEW = "WAITING_FOR_REVIEW"
+                    case APPROVED = "APPROVED"
+                    case REJECTED = "REJECTED"
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionLocalization/attributes/state`.
+                package var state: Components.Schemas.SubscriptionLocalization.attributesPayload.statePayload?
+                /// Creates a new `attributesPayload`.
+                ///
+                /// - Parameters:
+                ///   - description:
+                ///   - locale:
+                ///   - name:
+                ///   - state:
+                package init(
+                    description: Swift.String? = nil,
+                    locale: Swift.String? = nil,
+                    name: Swift.String? = nil,
+                    state: Components.Schemas.SubscriptionLocalization.attributesPayload.statePayload? = nil
+                ) {
+                    self.description = description
+                    self.locale = locale
+                    self.name = name
+                    self.state = state
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case description
+                    case locale
+                    case name
+                    case state
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalization/attributes`.
+            package var attributes: Components.Schemas.SubscriptionLocalization.attributesPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalization/id`.
+            package var id: Swift.String
+            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalization/links`.
+            package var links: Components.Schemas.ResourceLinks?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalization/relationships`.
+            package struct relationshipsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionLocalization/relationships/subscription`.
+                package struct subscriptionPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionLocalization/relationships/subscription/data`.
+                    package struct dataPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionLocalization/relationships/subscription/data/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionLocalization/relationships/subscription/data/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptions = "subscriptions"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionLocalization/relationships/subscription/data/type`.
+                        package var _type: Components.Schemas.SubscriptionLocalization.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                        /// Creates a new `dataPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.SubscriptionLocalization.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionLocalization/relationships/subscription/data`.
+                    package var data: Components.Schemas.SubscriptionLocalization.relationshipsPayload.subscriptionPayload.dataPayload?
+                    /// Creates a new `subscriptionPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    package init(data: Components.Schemas.SubscriptionLocalization.relationshipsPayload.subscriptionPayload.dataPayload? = nil) {
+                        self.data = data
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionLocalization/relationships/subscription`.
+                package var subscription: Components.Schemas.SubscriptionLocalization.relationshipsPayload.subscriptionPayload?
+                /// Creates a new `relationshipsPayload`.
+                ///
+                /// - Parameters:
+                ///   - subscription:
+                package init(subscription: Components.Schemas.SubscriptionLocalization.relationshipsPayload.subscriptionPayload? = nil) {
+                    self.subscription = subscription
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case subscription
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalization/relationships`.
+            package var relationships: Components.Schemas.SubscriptionLocalization.relationshipsPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalization/type`.
+            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case subscriptionLocalizations = "subscriptionLocalizations"
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalization/type`.
+            package var _type: Components.Schemas.SubscriptionLocalization._typePayload
+            /// Creates a new `SubscriptionLocalization`.
+            ///
+            /// - Parameters:
+            ///   - attributes:
+            ///   - id:
+            ///   - links:
+            ///   - relationships:
+            ///   - _type:
+            package init(
+                attributes: Components.Schemas.SubscriptionLocalization.attributesPayload? = nil,
+                id: Swift.String,
+                links: Components.Schemas.ResourceLinks? = nil,
+                relationships: Components.Schemas.SubscriptionLocalization.relationshipsPayload? = nil,
+                _type: Components.Schemas.SubscriptionLocalization._typePayload
+            ) {
+                self.attributes = attributes
+                self.id = id
+                self.links = links
+                self.relationships = relationships
+                self._type = _type
+            }
+            package enum CodingKeys: String, CodingKey {
+                case attributes
+                case id
+                case links
+                case relationships
+                case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationsResponse`.
+        package struct SubscriptionLocalizationsResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationsResponse/data`.
+            package var data: [Components.Schemas.SubscriptionLocalization]
+            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationsResponse/included`.
+            package var included: [Components.Schemas.Subscription]?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationsResponse/links`.
+            package var links: Components.Schemas.PagedDocumentLinks
+            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationsResponse/meta`.
+            package var meta: Components.Schemas.PagingInformation?
+            /// Creates a new `SubscriptionLocalizationsResponse`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            ///   - included:
+            ///   - links:
+            ///   - meta:
+            package init(
+                data: [Components.Schemas.SubscriptionLocalization],
+                included: [Components.Schemas.Subscription]? = nil,
+                links: Components.Schemas.PagedDocumentLinks,
+                meta: Components.Schemas.PagingInformation? = nil
+            ) {
+                self.data = data
+                self.included = included
+                self.links = links
+                self.meta = meta
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+                case included
+                case links
+                case meta
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode`.
+        package struct SubscriptionOfferCode: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/attributes`.
+            package struct attributesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/attributes/active`.
+                package var active: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/attributes/autoRenewEnabled`.
+                package var autoRenewEnabled: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/attributes/customerEligibilities`.
+                package var customerEligibilities: [Components.Schemas.SubscriptionCustomerEligibility]?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/attributes/duration`.
+                package var duration: Components.Schemas.SubscriptionOfferDuration?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/attributes/name`.
+                package var name: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/attributes/numberOfPeriods`.
+                package var numberOfPeriods: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/attributes/offerEligibility`.
+                package var offerEligibility: Components.Schemas.SubscriptionOfferEligibility?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/attributes/offerMode`.
+                package var offerMode: Components.Schemas.SubscriptionOfferMode?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/attributes/productionCodeCount`.
+                package var productionCodeCount: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/attributes/sandboxCodeCount`.
+                package var sandboxCodeCount: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/attributes/targetSubscriptionPlanType`.
+                package var targetSubscriptionPlanType: Components.Schemas.SubscriptionPlanType?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/attributes/totalNumberOfCodes`.
+                package var totalNumberOfCodes: Swift.Int?
+                /// Creates a new `attributesPayload`.
+                ///
+                /// - Parameters:
+                ///   - active:
+                ///   - autoRenewEnabled:
+                ///   - customerEligibilities:
+                ///   - duration:
+                ///   - name:
+                ///   - numberOfPeriods:
+                ///   - offerEligibility:
+                ///   - offerMode:
+                ///   - productionCodeCount:
+                ///   - sandboxCodeCount:
+                ///   - targetSubscriptionPlanType:
+                ///   - totalNumberOfCodes:
+                package init(
+                    active: Swift.Bool? = nil,
+                    autoRenewEnabled: Swift.Bool? = nil,
+                    customerEligibilities: [Components.Schemas.SubscriptionCustomerEligibility]? = nil,
+                    duration: Components.Schemas.SubscriptionOfferDuration? = nil,
+                    name: Swift.String? = nil,
+                    numberOfPeriods: Swift.Int? = nil,
+                    offerEligibility: Components.Schemas.SubscriptionOfferEligibility? = nil,
+                    offerMode: Components.Schemas.SubscriptionOfferMode? = nil,
+                    productionCodeCount: Swift.Int? = nil,
+                    sandboxCodeCount: Swift.Int? = nil,
+                    targetSubscriptionPlanType: Components.Schemas.SubscriptionPlanType? = nil,
+                    totalNumberOfCodes: Swift.Int? = nil
+                ) {
+                    self.active = active
+                    self.autoRenewEnabled = autoRenewEnabled
+                    self.customerEligibilities = customerEligibilities
+                    self.duration = duration
+                    self.name = name
+                    self.numberOfPeriods = numberOfPeriods
+                    self.offerEligibility = offerEligibility
+                    self.offerMode = offerMode
+                    self.productionCodeCount = productionCodeCount
+                    self.sandboxCodeCount = sandboxCodeCount
+                    self.targetSubscriptionPlanType = targetSubscriptionPlanType
+                    self.totalNumberOfCodes = totalNumberOfCodes
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case active
+                    case autoRenewEnabled
+                    case customerEligibilities
+                    case duration
+                    case name
+                    case numberOfPeriods
+                    case offerEligibility
+                    case offerMode
+                    case productionCodeCount
+                    case sandboxCodeCount
+                    case targetSubscriptionPlanType
+                    case totalNumberOfCodes
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/attributes`.
+            package var attributes: Components.Schemas.SubscriptionOfferCode.attributesPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/id`.
+            package var id: Swift.String
+            /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/links`.
+            package var links: Components.Schemas.ResourceLinks?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships`.
+            package struct relationshipsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/customCodes`.
+                package struct customCodesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/customCodes/dataPayload`.
+                    package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/customCodes/dataPayload/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/customCodes/dataPayload/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptionOfferCodeCustomCodes = "subscriptionOfferCodeCustomCodes"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/customCodes/dataPayload/type`.
+                        package var _type: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.customCodesPayload.dataPayloadPayload._typePayload
+                        /// Creates a new `dataPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.customCodesPayload.dataPayloadPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/customCodes/data`.
+                    package typealias dataPayload = [Components.Schemas.SubscriptionOfferCode.relationshipsPayload.customCodesPayload.dataPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/customCodes/data`.
+                    package var data: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.customCodesPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/customCodes/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/customCodes/meta`.
+                    package var meta: Components.Schemas.PagingInformation?
+                    /// Creates a new `customCodesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    ///   - meta:
+                    package init(
+                        data: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.customCodesPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil,
+                        meta: Components.Schemas.PagingInformation? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                        self.meta = meta
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                        case meta
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/customCodes`.
+                package var customCodes: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.customCodesPayload?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/oneTimeUseCodes`.
+                package struct oneTimeUseCodesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/oneTimeUseCodes/dataPayload`.
+                    package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/oneTimeUseCodes/dataPayload/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/oneTimeUseCodes/dataPayload/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptionOfferCodeOneTimeUseCodes = "subscriptionOfferCodeOneTimeUseCodes"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/oneTimeUseCodes/dataPayload/type`.
+                        package var _type: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.oneTimeUseCodesPayload.dataPayloadPayload._typePayload
+                        /// Creates a new `dataPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.oneTimeUseCodesPayload.dataPayloadPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/oneTimeUseCodes/data`.
+                    package typealias dataPayload = [Components.Schemas.SubscriptionOfferCode.relationshipsPayload.oneTimeUseCodesPayload.dataPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/oneTimeUseCodes/data`.
+                    package var data: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.oneTimeUseCodesPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/oneTimeUseCodes/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/oneTimeUseCodes/meta`.
+                    package var meta: Components.Schemas.PagingInformation?
+                    /// Creates a new `oneTimeUseCodesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    ///   - meta:
+                    package init(
+                        data: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.oneTimeUseCodesPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil,
+                        meta: Components.Schemas.PagingInformation? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                        self.meta = meta
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                        case meta
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/oneTimeUseCodes`.
+                package var oneTimeUseCodes: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.oneTimeUseCodesPayload?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/prices`.
+                package struct pricesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/prices/dataPayload`.
+                    package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/prices/dataPayload/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/prices/dataPayload/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptionOfferCodePrices = "subscriptionOfferCodePrices"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/prices/dataPayload/type`.
+                        package var _type: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.pricesPayload.dataPayloadPayload._typePayload
+                        /// Creates a new `dataPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.pricesPayload.dataPayloadPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/prices/data`.
+                    package typealias dataPayload = [Components.Schemas.SubscriptionOfferCode.relationshipsPayload.pricesPayload.dataPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/prices/data`.
+                    package var data: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.pricesPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/prices/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/prices/meta`.
+                    package var meta: Components.Schemas.PagingInformation?
+                    /// Creates a new `pricesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    ///   - meta:
+                    package init(
+                        data: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.pricesPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil,
+                        meta: Components.Schemas.PagingInformation? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                        self.meta = meta
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                        case meta
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/prices`.
+                package var prices: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.pricesPayload?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/subscription`.
+                package struct subscriptionPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/subscription/data`.
+                    package struct dataPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/subscription/data/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/subscription/data/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptions = "subscriptions"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/subscription/data/type`.
+                        package var _type: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                        /// Creates a new `dataPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/subscription/data`.
+                    package var data: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.subscriptionPayload.dataPayload?
+                    /// Creates a new `subscriptionPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    package init(data: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.subscriptionPayload.dataPayload? = nil) {
+                        self.data = data
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships/subscription`.
+                package var subscription: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.subscriptionPayload?
+                /// Creates a new `relationshipsPayload`.
+                ///
+                /// - Parameters:
+                ///   - customCodes:
+                ///   - oneTimeUseCodes:
+                ///   - prices:
+                ///   - subscription:
+                package init(
+                    customCodes: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.customCodesPayload? = nil,
+                    oneTimeUseCodes: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.oneTimeUseCodesPayload? = nil,
+                    prices: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.pricesPayload? = nil,
+                    subscription: Components.Schemas.SubscriptionOfferCode.relationshipsPayload.subscriptionPayload? = nil
+                ) {
+                    self.customCodes = customCodes
+                    self.oneTimeUseCodes = oneTimeUseCodes
+                    self.prices = prices
+                    self.subscription = subscription
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case customCodes
+                    case oneTimeUseCodes
+                    case prices
+                    case subscription
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/relationships`.
+            package var relationships: Components.Schemas.SubscriptionOfferCode.relationshipsPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/type`.
+            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case subscriptionOfferCodes = "subscriptionOfferCodes"
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode/type`.
+            package var _type: Components.Schemas.SubscriptionOfferCode._typePayload
+            /// Creates a new `SubscriptionOfferCode`.
+            ///
+            /// - Parameters:
+            ///   - attributes:
+            ///   - id:
+            ///   - links:
+            ///   - relationships:
+            ///   - _type:
+            package init(
+                attributes: Components.Schemas.SubscriptionOfferCode.attributesPayload? = nil,
+                id: Swift.String,
+                links: Components.Schemas.ResourceLinks? = nil,
+                relationships: Components.Schemas.SubscriptionOfferCode.relationshipsPayload? = nil,
+                _type: Components.Schemas.SubscriptionOfferCode._typePayload
+            ) {
+                self.attributes = attributes
+                self.id = id
+                self.links = links
+                self.relationships = relationships
+                self._type = _type
+            }
+            package enum CodingKeys: String, CodingKey {
+                case attributes
+                case id
+                case links
+                case relationships
+                case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionOfferDuration`.
+        @frozen package enum SubscriptionOfferDuration: String, Codable, Hashable, Sendable, CaseIterable {
+            case THREE_DAYS = "THREE_DAYS"
+            case ONE_WEEK = "ONE_WEEK"
+            case TWO_WEEKS = "TWO_WEEKS"
+            case ONE_MONTH = "ONE_MONTH"
+            case TWO_MONTHS = "TWO_MONTHS"
+            case THREE_MONTHS = "THREE_MONTHS"
+            case SIX_MONTHS = "SIX_MONTHS"
+            case ONE_YEAR = "ONE_YEAR"
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionOfferEligibility`.
+        @frozen package enum SubscriptionOfferEligibility: String, Codable, Hashable, Sendable, CaseIterable {
+            case STACK_WITH_INTRO_OFFERS = "STACK_WITH_INTRO_OFFERS"
+            case REPLACE_INTRO_OFFERS = "REPLACE_INTRO_OFFERS"
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionOfferMode`.
+        @frozen package enum SubscriptionOfferMode: String, Codable, Hashable, Sendable, CaseIterable {
+            case PAY_AS_YOU_GO = "PAY_AS_YOU_GO"
+            case PAY_UP_FRONT = "PAY_UP_FRONT"
+            case FREE_TRIAL = "FREE_TRIAL"
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability`.
+        package struct SubscriptionPlanAvailability: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability/attributes`.
+            package struct attributesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability/attributes/availableInNewTerritories`.
+                package var availableInNewTerritories: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability/attributes/planType`.
+                package var planType: Components.Schemas.SubscriptionPlanType?
+                /// Creates a new `attributesPayload`.
+                ///
+                /// - Parameters:
+                ///   - availableInNewTerritories:
+                ///   - planType:
+                package init(
+                    availableInNewTerritories: Swift.Bool? = nil,
+                    planType: Components.Schemas.SubscriptionPlanType? = nil
+                ) {
+                    self.availableInNewTerritories = availableInNewTerritories
+                    self.planType = planType
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case availableInNewTerritories
+                    case planType
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability/attributes`.
+            package var attributes: Components.Schemas.SubscriptionPlanAvailability.attributesPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability/id`.
+            package var id: Swift.String
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability/links`.
+            package var links: Components.Schemas.ResourceLinks?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability/relationships`.
+            package struct relationshipsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability/relationships/availableTerritories`.
+                package struct availableTerritoriesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability/relationships/availableTerritories/dataPayload`.
+                    package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability/relationships/availableTerritories/dataPayload/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability/relationships/availableTerritories/dataPayload/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case territories = "territories"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability/relationships/availableTerritories/dataPayload/type`.
+                        package var _type: Components.Schemas.SubscriptionPlanAvailability.relationshipsPayload.availableTerritoriesPayload.dataPayloadPayload._typePayload
+                        /// Creates a new `dataPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.SubscriptionPlanAvailability.relationshipsPayload.availableTerritoriesPayload.dataPayloadPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability/relationships/availableTerritories/data`.
+                    package typealias dataPayload = [Components.Schemas.SubscriptionPlanAvailability.relationshipsPayload.availableTerritoriesPayload.dataPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability/relationships/availableTerritories/data`.
+                    package var data: Components.Schemas.SubscriptionPlanAvailability.relationshipsPayload.availableTerritoriesPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability/relationships/availableTerritories/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability/relationships/availableTerritories/meta`.
+                    package var meta: Components.Schemas.PagingInformation?
+                    /// Creates a new `availableTerritoriesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    ///   - meta:
+                    package init(
+                        data: Components.Schemas.SubscriptionPlanAvailability.relationshipsPayload.availableTerritoriesPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil,
+                        meta: Components.Schemas.PagingInformation? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                        self.meta = meta
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                        case meta
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability/relationships/availableTerritories`.
+                package var availableTerritories: Components.Schemas.SubscriptionPlanAvailability.relationshipsPayload.availableTerritoriesPayload?
+                /// Creates a new `relationshipsPayload`.
+                ///
+                /// - Parameters:
+                ///   - availableTerritories:
+                package init(availableTerritories: Components.Schemas.SubscriptionPlanAvailability.relationshipsPayload.availableTerritoriesPayload? = nil) {
+                    self.availableTerritories = availableTerritories
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case availableTerritories
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability/relationships`.
+            package var relationships: Components.Schemas.SubscriptionPlanAvailability.relationshipsPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability/type`.
+            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case subscriptionPlanAvailabilities = "subscriptionPlanAvailabilities"
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability/type`.
+            package var _type: Components.Schemas.SubscriptionPlanAvailability._typePayload
+            /// Creates a new `SubscriptionPlanAvailability`.
+            ///
+            /// - Parameters:
+            ///   - attributes:
+            ///   - id:
+            ///   - links:
+            ///   - relationships:
+            ///   - _type:
+            package init(
+                attributes: Components.Schemas.SubscriptionPlanAvailability.attributesPayload? = nil,
+                id: Swift.String,
+                links: Components.Schemas.ResourceLinks? = nil,
+                relationships: Components.Schemas.SubscriptionPlanAvailability.relationshipsPayload? = nil,
+                _type: Components.Schemas.SubscriptionPlanAvailability._typePayload
+            ) {
+                self.attributes = attributes
+                self.id = id
+                self.links = links
+                self.relationships = relationships
+                self._type = _type
+            }
+            package enum CodingKeys: String, CodingKey {
+                case attributes
+                case id
+                case links
+                case relationships
+                case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionPlanType`.
+        @frozen package enum SubscriptionPlanType: String, Codable, Hashable, Sendable, CaseIterable {
+            case MONTHLY = "MONTHLY"
+            case UPFRONT = "UPFRONT"
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionPrice`.
+        package struct SubscriptionPrice: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/attributes`.
+            package struct attributesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/attributes/planType`.
+                package var planType: Components.Schemas.SubscriptionPlanType?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/attributes/preserved`.
+                package var preserved: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/attributes/startDate`.
+                package var startDate: Swift.String?
+                /// Creates a new `attributesPayload`.
+                ///
+                /// - Parameters:
+                ///   - planType:
+                ///   - preserved:
+                ///   - startDate:
+                package init(
+                    planType: Components.Schemas.SubscriptionPlanType? = nil,
+                    preserved: Swift.Bool? = nil,
+                    startDate: Swift.String? = nil
+                ) {
+                    self.planType = planType
+                    self.preserved = preserved
+                    self.startDate = startDate
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case planType
+                    case preserved
+                    case startDate
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/attributes`.
+            package var attributes: Components.Schemas.SubscriptionPrice.attributesPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/id`.
+            package var id: Swift.String
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/links`.
+            package var links: Components.Schemas.ResourceLinks?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships`.
+            package struct relationshipsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/subscriptionPricePoint`.
+                package struct subscriptionPricePointPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/subscriptionPricePoint/data`.
+                    package struct dataPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/subscriptionPricePoint/data/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/subscriptionPricePoint/data/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptionPricePoints = "subscriptionPricePoints"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/subscriptionPricePoint/data/type`.
+                        package var _type: Components.Schemas.SubscriptionPrice.relationshipsPayload.subscriptionPricePointPayload.dataPayload._typePayload
+                        /// Creates a new `dataPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.SubscriptionPrice.relationshipsPayload.subscriptionPricePointPayload.dataPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/subscriptionPricePoint/data`.
+                    package var data: Components.Schemas.SubscriptionPrice.relationshipsPayload.subscriptionPricePointPayload.dataPayload?
+                    /// Creates a new `subscriptionPricePointPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    package init(data: Components.Schemas.SubscriptionPrice.relationshipsPayload.subscriptionPricePointPayload.dataPayload? = nil) {
+                        self.data = data
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/subscriptionPricePoint`.
+                package var subscriptionPricePoint: Components.Schemas.SubscriptionPrice.relationshipsPayload.subscriptionPricePointPayload?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/territory`.
+                package struct territoryPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/territory/data`.
+                    package struct dataPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/territory/data/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/territory/data/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case territories = "territories"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/territory/data/type`.
+                        package var _type: Components.Schemas.SubscriptionPrice.relationshipsPayload.territoryPayload.dataPayload._typePayload
+                        /// Creates a new `dataPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.SubscriptionPrice.relationshipsPayload.territoryPayload.dataPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/territory/data`.
+                    package var data: Components.Schemas.SubscriptionPrice.relationshipsPayload.territoryPayload.dataPayload?
+                    /// Creates a new `territoryPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    package init(data: Components.Schemas.SubscriptionPrice.relationshipsPayload.territoryPayload.dataPayload? = nil) {
+                        self.data = data
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/territory`.
+                package var territory: Components.Schemas.SubscriptionPrice.relationshipsPayload.territoryPayload?
+                /// Creates a new `relationshipsPayload`.
+                ///
+                /// - Parameters:
+                ///   - subscriptionPricePoint:
+                ///   - territory:
+                package init(
+                    subscriptionPricePoint: Components.Schemas.SubscriptionPrice.relationshipsPayload.subscriptionPricePointPayload? = nil,
+                    territory: Components.Schemas.SubscriptionPrice.relationshipsPayload.territoryPayload? = nil
+                ) {
+                    self.subscriptionPricePoint = subscriptionPricePoint
+                    self.territory = territory
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case subscriptionPricePoint
+                    case territory
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships`.
+            package var relationships: Components.Schemas.SubscriptionPrice.relationshipsPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/type`.
+            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case subscriptionPrices = "subscriptionPrices"
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/type`.
+            package var _type: Components.Schemas.SubscriptionPrice._typePayload
+            /// Creates a new `SubscriptionPrice`.
+            ///
+            /// - Parameters:
+            ///   - attributes:
+            ///   - id:
+            ///   - links:
+            ///   - relationships:
+            ///   - _type:
+            package init(
+                attributes: Components.Schemas.SubscriptionPrice.attributesPayload? = nil,
+                id: Swift.String,
+                links: Components.Schemas.ResourceLinks? = nil,
+                relationships: Components.Schemas.SubscriptionPrice.relationshipsPayload? = nil,
+                _type: Components.Schemas.SubscriptionPrice._typePayload
+            ) {
+                self.attributes = attributes
+                self.id = id
+                self.links = links
+                self.relationships = relationships
+                self._type = _type
+            }
+            package enum CodingKeys: String, CodingKey {
+                case attributes
+                case id
+                case links
+                case relationships
+                case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint`.
+        package struct SubscriptionPricePoint: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/attributes`.
+            package struct attributesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/attributes/customerPrice`.
+                package var customerPrice: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/attributes/proceeds`.
+                package var proceeds: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/attributes/proceedsYear2`.
+                package var proceedsYear2: Swift.String?
+                /// Creates a new `attributesPayload`.
+                ///
+                /// - Parameters:
+                ///   - customerPrice:
+                ///   - proceeds:
+                ///   - proceedsYear2:
+                package init(
+                    customerPrice: Swift.String? = nil,
+                    proceeds: Swift.String? = nil,
+                    proceedsYear2: Swift.String? = nil
+                ) {
+                    self.customerPrice = customerPrice
+                    self.proceeds = proceeds
+                    self.proceedsYear2 = proceedsYear2
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case customerPrice
+                    case proceeds
+                    case proceedsYear2
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/attributes`.
+            package var attributes: Components.Schemas.SubscriptionPricePoint.attributesPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/id`.
+            package var id: Swift.String
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/links`.
+            package var links: Components.Schemas.ResourceLinks?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/relationships`.
+            package struct relationshipsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/relationships/adjustedEqualizations`.
+                package struct adjustedEqualizationsPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/relationships/adjustedEqualizations/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// Creates a new `adjustedEqualizationsPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - links:
+                    package init(links: Components.Schemas.RelationshipLinks? = nil) {
+                        self.links = links
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case links
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/relationships/adjustedEqualizations`.
+                package var adjustedEqualizations: Components.Schemas.SubscriptionPricePoint.relationshipsPayload.adjustedEqualizationsPayload?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/relationships/equalizations`.
+                package struct equalizationsPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/relationships/equalizations/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// Creates a new `equalizationsPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - links:
+                    package init(links: Components.Schemas.RelationshipLinks? = nil) {
+                        self.links = links
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case links
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/relationships/equalizations`.
+                package var equalizations: Components.Schemas.SubscriptionPricePoint.relationshipsPayload.equalizationsPayload?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/relationships/territory`.
+                package struct territoryPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/relationships/territory/data`.
+                    package struct dataPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/relationships/territory/data/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/relationships/territory/data/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case territories = "territories"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/relationships/territory/data/type`.
+                        package var _type: Components.Schemas.SubscriptionPricePoint.relationshipsPayload.territoryPayload.dataPayload._typePayload
+                        /// Creates a new `dataPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.SubscriptionPricePoint.relationshipsPayload.territoryPayload.dataPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/relationships/territory/data`.
+                    package var data: Components.Schemas.SubscriptionPricePoint.relationshipsPayload.territoryPayload.dataPayload?
+                    /// Creates a new `territoryPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    package init(data: Components.Schemas.SubscriptionPricePoint.relationshipsPayload.territoryPayload.dataPayload? = nil) {
+                        self.data = data
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/relationships/territory`.
+                package var territory: Components.Schemas.SubscriptionPricePoint.relationshipsPayload.territoryPayload?
+                /// Creates a new `relationshipsPayload`.
+                ///
+                /// - Parameters:
+                ///   - adjustedEqualizations:
+                ///   - equalizations:
+                ///   - territory:
+                package init(
+                    adjustedEqualizations: Components.Schemas.SubscriptionPricePoint.relationshipsPayload.adjustedEqualizationsPayload? = nil,
+                    equalizations: Components.Schemas.SubscriptionPricePoint.relationshipsPayload.equalizationsPayload? = nil,
+                    territory: Components.Schemas.SubscriptionPricePoint.relationshipsPayload.territoryPayload? = nil
+                ) {
+                    self.adjustedEqualizations = adjustedEqualizations
+                    self.equalizations = equalizations
+                    self.territory = territory
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case adjustedEqualizations
+                    case equalizations
+                    case territory
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/relationships`.
+            package var relationships: Components.Schemas.SubscriptionPricePoint.relationshipsPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/type`.
+            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case subscriptionPricePoints = "subscriptionPricePoints"
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint/type`.
+            package var _type: Components.Schemas.SubscriptionPricePoint._typePayload
+            /// Creates a new `SubscriptionPricePoint`.
+            ///
+            /// - Parameters:
+            ///   - attributes:
+            ///   - id:
+            ///   - links:
+            ///   - relationships:
+            ///   - _type:
+            package init(
+                attributes: Components.Schemas.SubscriptionPricePoint.attributesPayload? = nil,
+                id: Swift.String,
+                links: Components.Schemas.ResourceLinks? = nil,
+                relationships: Components.Schemas.SubscriptionPricePoint.relationshipsPayload? = nil,
+                _type: Components.Schemas.SubscriptionPricePoint._typePayload
+            ) {
+                self.attributes = attributes
+                self.id = id
+                self.links = links
+                self.relationships = relationships
+                self._type = _type
+            }
+            package enum CodingKeys: String, CodingKey {
+                case attributes
+                case id
+                case links
+                case relationships
+                case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionPricesResponse`.
+        package struct SubscriptionPricesResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPricesResponse/data`.
+            package var data: [Components.Schemas.SubscriptionPrice]
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPricesResponse/includedPayload`.
+            @frozen package enum includedPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPricesResponse/includedPayload/SubscriptionPricePoint`.
+                case subscriptionPricePoints(Components.Schemas.SubscriptionPricePoint)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPricesResponse/includedPayload/Territory`.
+                case territories(Components.Schemas.Territory)
+                package enum CodingKeys: String, CodingKey {
+                    case _type = "type"
+                }
+                package init(from decoder: any Swift.Decoder) throws {
+                    let container = try decoder.container(keyedBy: CodingKeys.self)
+                    let discriminator = try container.decode(
+                        Swift.String.self,
+                        forKey: ._type
+                    )
+                    switch discriminator {
+                    case "subscriptionPricePoints":
+                        self = .subscriptionPricePoints(try .init(from: decoder))
+                    case "territories":
+                        self = .territories(try .init(from: decoder))
+                    default:
+                        throw Swift.DecodingError.unknownOneOfDiscriminator(
+                            discriminatorKey: CodingKeys._type,
+                            discriminatorValue: discriminator,
+                            codingPath: decoder.codingPath
+                        )
+                    }
+                }
+                package func encode(to encoder: any Swift.Encoder) throws {
+                    switch self {
+                    case let .subscriptionPricePoints(value):
+                        try value.encode(to: encoder)
+                    case let .territories(value):
+                        try value.encode(to: encoder)
+                    }
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPricesResponse/included`.
+            package typealias includedPayload = [Components.Schemas.SubscriptionPricesResponse.includedPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPricesResponse/included`.
+            package var included: Components.Schemas.SubscriptionPricesResponse.includedPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPricesResponse/links`.
+            package var links: Components.Schemas.PagedDocumentLinks
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPricesResponse/meta`.
+            package var meta: Components.Schemas.PagingInformation?
+            /// Creates a new `SubscriptionPricesResponse`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            ///   - included:
+            ///   - links:
+            ///   - meta:
+            package init(
+                data: [Components.Schemas.SubscriptionPrice],
+                included: Components.Schemas.SubscriptionPricesResponse.includedPayload? = nil,
+                links: Components.Schemas.PagedDocumentLinks,
+                meta: Components.Schemas.PagingInformation? = nil
+            ) {
+                self.data = data
+                self.included = included
+                self.links = links
+                self.meta = meta
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+                case included
+                case links
+                case meta
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer`.
+        package struct SubscriptionPromotionalOffer: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/attributes`.
+            package struct attributesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/attributes/duration`.
+                package var duration: Components.Schemas.SubscriptionOfferDuration?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/attributes/name`.
+                package var name: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/attributes/numberOfPeriods`.
+                package var numberOfPeriods: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/attributes/offerCode`.
+                package var offerCode: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/attributes/offerMode`.
+                package var offerMode: Components.Schemas.SubscriptionOfferMode?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/attributes/targetSubscriptionPlanType`.
+                package var targetSubscriptionPlanType: Components.Schemas.SubscriptionPlanType?
+                /// Creates a new `attributesPayload`.
+                ///
+                /// - Parameters:
+                ///   - duration:
+                ///   - name:
+                ///   - numberOfPeriods:
+                ///   - offerCode:
+                ///   - offerMode:
+                ///   - targetSubscriptionPlanType:
+                package init(
+                    duration: Components.Schemas.SubscriptionOfferDuration? = nil,
+                    name: Swift.String? = nil,
+                    numberOfPeriods: Swift.Int? = nil,
+                    offerCode: Swift.String? = nil,
+                    offerMode: Components.Schemas.SubscriptionOfferMode? = nil,
+                    targetSubscriptionPlanType: Components.Schemas.SubscriptionPlanType? = nil
+                ) {
+                    self.duration = duration
+                    self.name = name
+                    self.numberOfPeriods = numberOfPeriods
+                    self.offerCode = offerCode
+                    self.offerMode = offerMode
+                    self.targetSubscriptionPlanType = targetSubscriptionPlanType
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case duration
+                    case name
+                    case numberOfPeriods
+                    case offerCode
+                    case offerMode
+                    case targetSubscriptionPlanType
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/attributes`.
+            package var attributes: Components.Schemas.SubscriptionPromotionalOffer.attributesPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/id`.
+            package var id: Swift.String
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/links`.
+            package var links: Components.Schemas.ResourceLinks?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/relationships`.
+            package struct relationshipsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/relationships/prices`.
+                package struct pricesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/relationships/prices/dataPayload`.
+                    package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/relationships/prices/dataPayload/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/relationships/prices/dataPayload/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptionPromotionalOfferPrices = "subscriptionPromotionalOfferPrices"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/relationships/prices/dataPayload/type`.
+                        package var _type: Components.Schemas.SubscriptionPromotionalOffer.relationshipsPayload.pricesPayload.dataPayloadPayload._typePayload
+                        /// Creates a new `dataPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.SubscriptionPromotionalOffer.relationshipsPayload.pricesPayload.dataPayloadPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/relationships/prices/data`.
+                    package typealias dataPayload = [Components.Schemas.SubscriptionPromotionalOffer.relationshipsPayload.pricesPayload.dataPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/relationships/prices/data`.
+                    package var data: Components.Schemas.SubscriptionPromotionalOffer.relationshipsPayload.pricesPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/relationships/prices/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/relationships/prices/meta`.
+                    package var meta: Components.Schemas.PagingInformation?
+                    /// Creates a new `pricesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    ///   - meta:
+                    package init(
+                        data: Components.Schemas.SubscriptionPromotionalOffer.relationshipsPayload.pricesPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil,
+                        meta: Components.Schemas.PagingInformation? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                        self.meta = meta
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                        case meta
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/relationships/prices`.
+                package var prices: Components.Schemas.SubscriptionPromotionalOffer.relationshipsPayload.pricesPayload?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/relationships/subscription`.
+                package struct subscriptionPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/relationships/subscription/data`.
+                    package struct dataPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/relationships/subscription/data/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/relationships/subscription/data/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptions = "subscriptions"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/relationships/subscription/data/type`.
+                        package var _type: Components.Schemas.SubscriptionPromotionalOffer.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                        /// Creates a new `dataPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.SubscriptionPromotionalOffer.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/relationships/subscription/data`.
+                    package var data: Components.Schemas.SubscriptionPromotionalOffer.relationshipsPayload.subscriptionPayload.dataPayload?
+                    /// Creates a new `subscriptionPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    package init(data: Components.Schemas.SubscriptionPromotionalOffer.relationshipsPayload.subscriptionPayload.dataPayload? = nil) {
+                        self.data = data
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/relationships/subscription`.
+                package var subscription: Components.Schemas.SubscriptionPromotionalOffer.relationshipsPayload.subscriptionPayload?
+                /// Creates a new `relationshipsPayload`.
+                ///
+                /// - Parameters:
+                ///   - prices:
+                ///   - subscription:
+                package init(
+                    prices: Components.Schemas.SubscriptionPromotionalOffer.relationshipsPayload.pricesPayload? = nil,
+                    subscription: Components.Schemas.SubscriptionPromotionalOffer.relationshipsPayload.subscriptionPayload? = nil
+                ) {
+                    self.prices = prices
+                    self.subscription = subscription
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case prices
+                    case subscription
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/relationships`.
+            package var relationships: Components.Schemas.SubscriptionPromotionalOffer.relationshipsPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/type`.
+            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case subscriptionPromotionalOffers = "subscriptionPromotionalOffers"
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer/type`.
+            package var _type: Components.Schemas.SubscriptionPromotionalOffer._typePayload
+            /// Creates a new `SubscriptionPromotionalOffer`.
+            ///
+            /// - Parameters:
+            ///   - attributes:
+            ///   - id:
+            ///   - links:
+            ///   - relationships:
+            ///   - _type:
+            package init(
+                attributes: Components.Schemas.SubscriptionPromotionalOffer.attributesPayload? = nil,
+                id: Swift.String,
+                links: Components.Schemas.ResourceLinks? = nil,
+                relationships: Components.Schemas.SubscriptionPromotionalOffer.relationshipsPayload? = nil,
+                _type: Components.Schemas.SubscriptionPromotionalOffer._typePayload
+            ) {
+                self.attributes = attributes
+                self.id = id
+                self.links = links
+                self.relationships = relationships
+                self._type = _type
+            }
+            package enum CodingKeys: String, CodingKey {
+                case attributes
+                case id
+                case links
+                case relationships
+                case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse`.
+        package struct SubscriptionsResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/data`.
+            package var data: [Components.Schemas.Subscription]
+            /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/includedPayload`.
+            @frozen package enum includedPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/includedPayload/PromotedPurchase`.
+                case promotedPurchases(Components.Schemas.PromotedPurchase)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/includedPayload/RetentionMessage`.
+                case retentionMessages(Components.Schemas.RetentionMessage)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/includedPayload/RetentionOffer`.
+                case retentionOffers(Components.Schemas.RetentionOffer)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/includedPayload/SubscriptionAppStoreReviewScreenshot`.
+                case subscriptionAppStoreReviewScreenshots(Components.Schemas.SubscriptionAppStoreReviewScreenshot)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/includedPayload/SubscriptionAvailability`.
+                case subscriptionAvailabilities(Components.Schemas.SubscriptionAvailability)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/includedPayload/SubscriptionGroup`.
+                case subscriptionGroups(Components.Schemas.SubscriptionGroup)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/includedPayload/SubscriptionImage`.
+                case subscriptionImages(Components.Schemas.SubscriptionImage)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/includedPayload/SubscriptionIntroductoryOffer`.
+                case subscriptionIntroductoryOffers(Components.Schemas.SubscriptionIntroductoryOffer)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/includedPayload/SubscriptionLocalization`.
+                case subscriptionLocalizations(Components.Schemas.SubscriptionLocalization)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/includedPayload/SubscriptionOfferCode`.
+                case subscriptionOfferCodes(Components.Schemas.SubscriptionOfferCode)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/includedPayload/SubscriptionPlanAvailability`.
+                case subscriptionPlanAvailabilities(Components.Schemas.SubscriptionPlanAvailability)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/includedPayload/SubscriptionPrice`.
+                case subscriptionPrices(Components.Schemas.SubscriptionPrice)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/includedPayload/SubscriptionPromotionalOffer`.
+                case subscriptionPromotionalOffers(Components.Schemas.SubscriptionPromotionalOffer)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/includedPayload/SubscriptionVersion`.
+                case subscriptionVersions(Components.Schemas.SubscriptionVersion)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/includedPayload/WinBackOffer`.
+                case winBackOffers(Components.Schemas.WinBackOffer)
+                package enum CodingKeys: String, CodingKey {
+                    case _type = "type"
+                }
+                package init(from decoder: any Swift.Decoder) throws {
+                    let container = try decoder.container(keyedBy: CodingKeys.self)
+                    let discriminator = try container.decode(
+                        Swift.String.self,
+                        forKey: ._type
+                    )
+                    switch discriminator {
+                    case "promotedPurchases":
+                        self = .promotedPurchases(try .init(from: decoder))
+                    case "retentionMessages":
+                        self = .retentionMessages(try .init(from: decoder))
+                    case "retentionOffers":
+                        self = .retentionOffers(try .init(from: decoder))
+                    case "subscriptionAppStoreReviewScreenshots":
+                        self = .subscriptionAppStoreReviewScreenshots(try .init(from: decoder))
+                    case "subscriptionAvailabilities":
+                        self = .subscriptionAvailabilities(try .init(from: decoder))
+                    case "subscriptionGroups":
+                        self = .subscriptionGroups(try .init(from: decoder))
+                    case "subscriptionImages":
+                        self = .subscriptionImages(try .init(from: decoder))
+                    case "subscriptionIntroductoryOffers":
+                        self = .subscriptionIntroductoryOffers(try .init(from: decoder))
+                    case "subscriptionLocalizations":
+                        self = .subscriptionLocalizations(try .init(from: decoder))
+                    case "subscriptionOfferCodes":
+                        self = .subscriptionOfferCodes(try .init(from: decoder))
+                    case "subscriptionPlanAvailabilities":
+                        self = .subscriptionPlanAvailabilities(try .init(from: decoder))
+                    case "subscriptionPrices":
+                        self = .subscriptionPrices(try .init(from: decoder))
+                    case "subscriptionPromotionalOffers":
+                        self = .subscriptionPromotionalOffers(try .init(from: decoder))
+                    case "subscriptionVersions":
+                        self = .subscriptionVersions(try .init(from: decoder))
+                    case "winBackOffers":
+                        self = .winBackOffers(try .init(from: decoder))
+                    default:
+                        throw Swift.DecodingError.unknownOneOfDiscriminator(
+                            discriminatorKey: CodingKeys._type,
+                            discriminatorValue: discriminator,
+                            codingPath: decoder.codingPath
+                        )
+                    }
+                }
+                package func encode(to encoder: any Swift.Encoder) throws {
+                    switch self {
+                    case let .promotedPurchases(value):
+                        try value.encode(to: encoder)
+                    case let .retentionMessages(value):
+                        try value.encode(to: encoder)
+                    case let .retentionOffers(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionAppStoreReviewScreenshots(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionAvailabilities(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionGroups(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionImages(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionIntroductoryOffers(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionLocalizations(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionOfferCodes(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionPlanAvailabilities(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionPrices(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionPromotionalOffers(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionVersions(value):
+                        try value.encode(to: encoder)
+                    case let .winBackOffers(value):
+                        try value.encode(to: encoder)
+                    }
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/included`.
+            package typealias includedPayload = [Components.Schemas.SubscriptionsResponse.includedPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/included`.
+            package var included: Components.Schemas.SubscriptionsResponse.includedPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/links`.
+            package var links: Components.Schemas.PagedDocumentLinks
+            /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/meta`.
+            package var meta: Components.Schemas.PagingInformation?
+            /// Creates a new `SubscriptionsResponse`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            ///   - included:
+            ///   - links:
+            ///   - meta:
+            package init(
+                data: [Components.Schemas.Subscription],
+                included: Components.Schemas.SubscriptionsResponse.includedPayload? = nil,
+                links: Components.Schemas.PagedDocumentLinks,
+                meta: Components.Schemas.PagingInformation? = nil
+            ) {
+                self.data = data
+                self.included = included
+                self.links = links
+                self.meta = meta
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+                case included
+                case links
+                case meta
             }
         }
         /// - Remark: Generated from `#/components/schemas/SubscriptionStatusUrlVersion`.
@@ -33787,6 +37825,35 @@ package enum Components {
                 case links
                 case relationships
                 case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/TerritoriesResponse`.
+        package struct TerritoriesResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/TerritoriesResponse/data`.
+            package var data: [Components.Schemas.Territory]
+            /// - Remark: Generated from `#/components/schemas/TerritoriesResponse/links`.
+            package var links: Components.Schemas.PagedDocumentLinks
+            /// - Remark: Generated from `#/components/schemas/TerritoriesResponse/meta`.
+            package var meta: Components.Schemas.PagingInformation?
+            /// Creates a new `TerritoriesResponse`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            ///   - links:
+            ///   - meta:
+            package init(
+                data: [Components.Schemas.Territory],
+                links: Components.Schemas.PagedDocumentLinks,
+                meta: Components.Schemas.PagingInformation? = nil
+            ) {
+                self.data = data
+                self.links = links
+                self.meta = meta
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+                case links
+                case meta
             }
         }
         /// - Remark: Generated from `#/components/schemas/Territory`.
@@ -34587,6 +38654,223 @@ package enum Components {
             }
             package enum CodingKeys: String, CodingKey {
                 case data
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/WinBackOffer`.
+        package struct WinBackOffer: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/WinBackOffer/attributes`.
+            package struct attributesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/WinBackOffer/attributes/customerEligibilityPaidSubscriptionDurationInMonths`.
+                package var customerEligibilityPaidSubscriptionDurationInMonths: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/WinBackOffer/attributes/customerEligibilityTimeSinceLastSubscribedInMonths`.
+                package var customerEligibilityTimeSinceLastSubscribedInMonths: Components.Schemas.IntegerRange?
+                /// - Remark: Generated from `#/components/schemas/WinBackOffer/attributes/customerEligibilityWaitBetweenOffersInMonths`.
+                package var customerEligibilityWaitBetweenOffersInMonths: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/WinBackOffer/attributes/duration`.
+                package var duration: Components.Schemas.SubscriptionOfferDuration?
+                /// - Remark: Generated from `#/components/schemas/WinBackOffer/attributes/endDate`.
+                package var endDate: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/WinBackOffer/attributes/offerId`.
+                package var offerId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/WinBackOffer/attributes/offerMode`.
+                package var offerMode: Components.Schemas.SubscriptionOfferMode?
+                /// - Remark: Generated from `#/components/schemas/WinBackOffer/attributes/periodCount`.
+                package var periodCount: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/WinBackOffer/attributes/priority`.
+                @frozen package enum priorityPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case HIGH = "HIGH"
+                    case NORMAL = "NORMAL"
+                }
+                /// - Remark: Generated from `#/components/schemas/WinBackOffer/attributes/priority`.
+                package var priority: Components.Schemas.WinBackOffer.attributesPayload.priorityPayload?
+                /// - Remark: Generated from `#/components/schemas/WinBackOffer/attributes/promotionIntent`.
+                @frozen package enum promotionIntentPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case NOT_PROMOTED = "NOT_PROMOTED"
+                    case USE_AUTO_GENERATED_ASSETS = "USE_AUTO_GENERATED_ASSETS"
+                }
+                /// - Remark: Generated from `#/components/schemas/WinBackOffer/attributes/promotionIntent`.
+                package var promotionIntent: Components.Schemas.WinBackOffer.attributesPayload.promotionIntentPayload?
+                /// - Remark: Generated from `#/components/schemas/WinBackOffer/attributes/referenceName`.
+                package var referenceName: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/WinBackOffer/attributes/startDate`.
+                package var startDate: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/WinBackOffer/attributes/targetSubscriptionPlanType`.
+                package var targetSubscriptionPlanType: Components.Schemas.SubscriptionPlanType?
+                /// Creates a new `attributesPayload`.
+                ///
+                /// - Parameters:
+                ///   - customerEligibilityPaidSubscriptionDurationInMonths:
+                ///   - customerEligibilityTimeSinceLastSubscribedInMonths:
+                ///   - customerEligibilityWaitBetweenOffersInMonths:
+                ///   - duration:
+                ///   - endDate:
+                ///   - offerId:
+                ///   - offerMode:
+                ///   - periodCount:
+                ///   - priority:
+                ///   - promotionIntent:
+                ///   - referenceName:
+                ///   - startDate:
+                ///   - targetSubscriptionPlanType:
+                package init(
+                    customerEligibilityPaidSubscriptionDurationInMonths: Swift.Int? = nil,
+                    customerEligibilityTimeSinceLastSubscribedInMonths: Components.Schemas.IntegerRange? = nil,
+                    customerEligibilityWaitBetweenOffersInMonths: Swift.Int? = nil,
+                    duration: Components.Schemas.SubscriptionOfferDuration? = nil,
+                    endDate: Swift.String? = nil,
+                    offerId: Swift.String? = nil,
+                    offerMode: Components.Schemas.SubscriptionOfferMode? = nil,
+                    periodCount: Swift.Int? = nil,
+                    priority: Components.Schemas.WinBackOffer.attributesPayload.priorityPayload? = nil,
+                    promotionIntent: Components.Schemas.WinBackOffer.attributesPayload.promotionIntentPayload? = nil,
+                    referenceName: Swift.String? = nil,
+                    startDate: Swift.String? = nil,
+                    targetSubscriptionPlanType: Components.Schemas.SubscriptionPlanType? = nil
+                ) {
+                    self.customerEligibilityPaidSubscriptionDurationInMonths = customerEligibilityPaidSubscriptionDurationInMonths
+                    self.customerEligibilityTimeSinceLastSubscribedInMonths = customerEligibilityTimeSinceLastSubscribedInMonths
+                    self.customerEligibilityWaitBetweenOffersInMonths = customerEligibilityWaitBetweenOffersInMonths
+                    self.duration = duration
+                    self.endDate = endDate
+                    self.offerId = offerId
+                    self.offerMode = offerMode
+                    self.periodCount = periodCount
+                    self.priority = priority
+                    self.promotionIntent = promotionIntent
+                    self.referenceName = referenceName
+                    self.startDate = startDate
+                    self.targetSubscriptionPlanType = targetSubscriptionPlanType
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case customerEligibilityPaidSubscriptionDurationInMonths
+                    case customerEligibilityTimeSinceLastSubscribedInMonths
+                    case customerEligibilityWaitBetweenOffersInMonths
+                    case duration
+                    case endDate
+                    case offerId
+                    case offerMode
+                    case periodCount
+                    case priority
+                    case promotionIntent
+                    case referenceName
+                    case startDate
+                    case targetSubscriptionPlanType
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/WinBackOffer/attributes`.
+            package var attributes: Components.Schemas.WinBackOffer.attributesPayload?
+            /// - Remark: Generated from `#/components/schemas/WinBackOffer/id`.
+            package var id: Swift.String
+            /// - Remark: Generated from `#/components/schemas/WinBackOffer/links`.
+            package var links: Components.Schemas.ResourceLinks?
+            /// - Remark: Generated from `#/components/schemas/WinBackOffer/relationships`.
+            package struct relationshipsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/WinBackOffer/relationships/prices`.
+                package struct pricesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/WinBackOffer/relationships/prices/dataPayload`.
+                    package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/WinBackOffer/relationships/prices/dataPayload/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/WinBackOffer/relationships/prices/dataPayload/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case winBackOfferPrices = "winBackOfferPrices"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/WinBackOffer/relationships/prices/dataPayload/type`.
+                        package var _type: Components.Schemas.WinBackOffer.relationshipsPayload.pricesPayload.dataPayloadPayload._typePayload
+                        /// Creates a new `dataPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.WinBackOffer.relationshipsPayload.pricesPayload.dataPayloadPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/WinBackOffer/relationships/prices/data`.
+                    package typealias dataPayload = [Components.Schemas.WinBackOffer.relationshipsPayload.pricesPayload.dataPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/WinBackOffer/relationships/prices/data`.
+                    package var data: Components.Schemas.WinBackOffer.relationshipsPayload.pricesPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/WinBackOffer/relationships/prices/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// - Remark: Generated from `#/components/schemas/WinBackOffer/relationships/prices/meta`.
+                    package var meta: Components.Schemas.PagingInformation?
+                    /// Creates a new `pricesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    ///   - meta:
+                    package init(
+                        data: Components.Schemas.WinBackOffer.relationshipsPayload.pricesPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil,
+                        meta: Components.Schemas.PagingInformation? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                        self.meta = meta
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                        case meta
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/WinBackOffer/relationships/prices`.
+                package var prices: Components.Schemas.WinBackOffer.relationshipsPayload.pricesPayload?
+                /// Creates a new `relationshipsPayload`.
+                ///
+                /// - Parameters:
+                ///   - prices:
+                package init(prices: Components.Schemas.WinBackOffer.relationshipsPayload.pricesPayload? = nil) {
+                    self.prices = prices
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case prices
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/WinBackOffer/relationships`.
+            package var relationships: Components.Schemas.WinBackOffer.relationshipsPayload?
+            /// - Remark: Generated from `#/components/schemas/WinBackOffer/type`.
+            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case winBackOffers = "winBackOffers"
+            }
+            /// - Remark: Generated from `#/components/schemas/WinBackOffer/type`.
+            package var _type: Components.Schemas.WinBackOffer._typePayload
+            /// Creates a new `WinBackOffer`.
+            ///
+            /// - Parameters:
+            ///   - attributes:
+            ///   - id:
+            ///   - links:
+            ///   - relationships:
+            ///   - _type:
+            package init(
+                attributes: Components.Schemas.WinBackOffer.attributesPayload? = nil,
+                id: Swift.String,
+                links: Components.Schemas.ResourceLinks? = nil,
+                relationships: Components.Schemas.WinBackOffer.relationshipsPayload? = nil,
+                _type: Components.Schemas.WinBackOffer._typePayload
+            ) {
+                self.attributes = attributes
+                self.id = id
+                self.links = links
+                self.relationships = relationships
+                self._type = _type
+            }
+            package enum CodingKeys: String, CodingKey {
+                case attributes
+                case id
+                case links
+                case relationships
+                case _type = "type"
             }
         }
     }
@@ -42962,6 +47246,575 @@ package enum Operations {
             /// - Throws: An error if `self` is not `.tooManyRequests`.
             /// - SeeAlso: `.tooManyRequests`.
             package var tooManyRequests: Operations.apps_betaFeedbackScreenshotSubmissions_getToManyRelated.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// - Remark: HTTP `GET /v1/apps/{id}/subscriptionGroups`.
+    /// - Remark: Generated from `#/paths//v1/apps/{id}/subscriptionGroups/get(apps_subscriptionGroups_getToManyRelated)`.
+    package enum apps_subscriptionGroups_getToManyRelated {
+        package static let id: Swift.String = "apps_subscriptionGroups_getToManyRelated"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/path`.
+            package struct Path: Sendable, Hashable {
+                /// the id of the requested resource
+                ///
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/path/id`.
+                package var id: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - id: the id of the requested resource
+                package init(id: Swift.String) {
+                    self.id = id
+                }
+            }
+            package var path: Operations.apps_subscriptionGroups_getToManyRelated.Input.Path
+            /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query`.
+            package struct Query: Sendable, Hashable {
+                /// filter by attribute 'referenceName'
+                ///
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/filter[referenceName]`.
+                package var filter_lbrack_referenceName_rbrack_: [Swift.String]?
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/filter_lbrack_subscriptions_period_state_rbrack_Payload`.
+                @frozen package enum filter_lbrack_subscriptions_period_state_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case MISSING_METADATA = "MISSING_METADATA"
+                    case READY_TO_SUBMIT = "READY_TO_SUBMIT"
+                    case WAITING_FOR_REVIEW = "WAITING_FOR_REVIEW"
+                    case IN_REVIEW = "IN_REVIEW"
+                    case DEVELOPER_ACTION_NEEDED = "DEVELOPER_ACTION_NEEDED"
+                    case PENDING_BINARY_APPROVAL = "PENDING_BINARY_APPROVAL"
+                    case APPROVED = "APPROVED"
+                    case DEVELOPER_REMOVED_FROM_SALE = "DEVELOPER_REMOVED_FROM_SALE"
+                    case REMOVED_FROM_SALE = "REMOVED_FROM_SALE"
+                    case REJECTED = "REJECTED"
+                }
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/filter[subscriptions.state]`.
+                package typealias filter_lbrack_subscriptions_period_state_rbrack_Payload = [Operations.apps_subscriptionGroups_getToManyRelated.Input.Query.filter_lbrack_subscriptions_period_state_rbrack_PayloadPayload]
+                /// filter by attribute 'subscriptions.state'
+                ///
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/filter[subscriptions.state]`.
+                package var filter_lbrack_subscriptions_period_state_rbrack_: Operations.apps_subscriptionGroups_getToManyRelated.Input.Query.filter_lbrack_subscriptions_period_state_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/sortPayload`.
+                @frozen package enum sortPayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case referenceName = "referenceName"
+                    case _hyphen_referenceName = "-referenceName"
+                }
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/sort`.
+                package typealias sortPayload = [Operations.apps_subscriptionGroups_getToManyRelated.Input.Query.sortPayloadPayload]
+                /// comma-separated list of sort expressions; resources will be sorted as specified
+                ///
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/sort`.
+                package var sort: Operations.apps_subscriptionGroups_getToManyRelated.Input.Query.sortPayload?
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/fields_lbrack_subscriptionGroups_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionGroups_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case referenceName = "referenceName"
+                    case subscriptions = "subscriptions"
+                    case subscriptionGroupLocalizations = "subscriptionGroupLocalizations"
+                    case versions = "versions"
+                }
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/fields[subscriptionGroups]`.
+                package typealias fields_lbrack_subscriptionGroups_rbrack_Payload = [Operations.apps_subscriptionGroups_getToManyRelated.Input.Query.fields_lbrack_subscriptionGroups_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionGroups
+                ///
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/fields[subscriptionGroups]`.
+                package var fields_lbrack_subscriptionGroups_rbrack_: Operations.apps_subscriptionGroups_getToManyRelated.Input.Query.fields_lbrack_subscriptionGroups_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/fields_lbrack_subscriptions_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptions_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case name = "name"
+                    case productId = "productId"
+                    case familySharable = "familySharable"
+                    case state = "state"
+                    case subscriptionPeriod = "subscriptionPeriod"
+                    case reviewNote = "reviewNote"
+                    case groupLevel = "groupLevel"
+                    case multiSeatStatus = "multiSeatStatus"
+                    case marketSettings = "marketSettings"
+                    case subscriptionLocalizations = "subscriptionLocalizations"
+                    case appStoreReviewScreenshot = "appStoreReviewScreenshot"
+                    case group = "group"
+                    case introductoryOffers = "introductoryOffers"
+                    case promotionalOffers = "promotionalOffers"
+                    case offerCodes = "offerCodes"
+                    case prices = "prices"
+                    case pricePoints = "pricePoints"
+                    case promotedPurchase = "promotedPurchase"
+                    case subscriptionAvailability = "subscriptionAvailability"
+                    case winBackOffers = "winBackOffers"
+                    case images = "images"
+                    case planAvailabilities = "planAvailabilities"
+                    case versions = "versions"
+                    case retentionOffers = "retentionOffers"
+                    case retentionMessage = "retentionMessage"
+                    case retentionMessageOffers = "retentionMessageOffers"
+                }
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/fields[subscriptions]`.
+                package typealias fields_lbrack_subscriptions_rbrack_Payload = [Operations.apps_subscriptionGroups_getToManyRelated.Input.Query.fields_lbrack_subscriptions_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptions
+                ///
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/fields[subscriptions]`.
+                package var fields_lbrack_subscriptions_rbrack_: Operations.apps_subscriptionGroups_getToManyRelated.Input.Query.fields_lbrack_subscriptions_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/fields_lbrack_subscriptionGroupLocalizations_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionGroupLocalizations_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case name = "name"
+                    case customAppName = "customAppName"
+                    case locale = "locale"
+                    case state = "state"
+                    case subscriptionGroup = "subscriptionGroup"
+                }
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/fields[subscriptionGroupLocalizations]`.
+                package typealias fields_lbrack_subscriptionGroupLocalizations_rbrack_Payload = [Operations.apps_subscriptionGroups_getToManyRelated.Input.Query.fields_lbrack_subscriptionGroupLocalizations_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionGroupLocalizations
+                ///
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/fields[subscriptionGroupLocalizations]`.
+                package var fields_lbrack_subscriptionGroupLocalizations_rbrack_: Operations.apps_subscriptionGroups_getToManyRelated.Input.Query.fields_lbrack_subscriptionGroupLocalizations_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/fields_lbrack_subscriptionGroupVersions_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionGroupVersions_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case version = "version"
+                    case state = "state"
+                    case subscriptionGroup = "subscriptionGroup"
+                    case localizations = "localizations"
+                }
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/fields[subscriptionGroupVersions]`.
+                package typealias fields_lbrack_subscriptionGroupVersions_rbrack_Payload = [Operations.apps_subscriptionGroups_getToManyRelated.Input.Query.fields_lbrack_subscriptionGroupVersions_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionGroupVersions
+                ///
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/fields[subscriptionGroupVersions]`.
+                package var fields_lbrack_subscriptionGroupVersions_rbrack_: Operations.apps_subscriptionGroups_getToManyRelated.Input.Query.fields_lbrack_subscriptionGroupVersions_rbrack_Payload?
+                /// maximum resources per page
+                ///
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/limit`.
+                package var limit: Swift.Int?
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/includePayload`.
+                @frozen package enum includePayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case subscriptions = "subscriptions"
+                    case subscriptionGroupLocalizations = "subscriptionGroupLocalizations"
+                    case versions = "versions"
+                }
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/include`.
+                package typealias includePayload = [Operations.apps_subscriptionGroups_getToManyRelated.Input.Query.includePayloadPayload]
+                /// comma-separated list of relationships to include
+                ///
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/include`.
+                package var include: Operations.apps_subscriptionGroups_getToManyRelated.Input.Query.includePayload?
+                /// maximum number of related subscriptions returned (when they are included)
+                ///
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/limit[subscriptions]`.
+                package var limit_lbrack_subscriptions_rbrack_: Swift.Int?
+                /// maximum number of related subscriptionGroupLocalizations returned (when they are included)
+                ///
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/limit[subscriptionGroupLocalizations]`.
+                package var limit_lbrack_subscriptionGroupLocalizations_rbrack_: Swift.Int?
+                /// maximum number of related versions returned (when they are included)
+                ///
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/query/limit[versions]`.
+                package var limit_lbrack_versions_rbrack_: Swift.Int?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - filter_lbrack_referenceName_rbrack_: filter by attribute 'referenceName'
+                ///   - filter_lbrack_subscriptions_period_state_rbrack_: filter by attribute 'subscriptions.state'
+                ///   - sort: comma-separated list of sort expressions; resources will be sorted as specified
+                ///   - fields_lbrack_subscriptionGroups_rbrack_: the fields to include for returned resources of type subscriptionGroups
+                ///   - fields_lbrack_subscriptions_rbrack_: the fields to include for returned resources of type subscriptions
+                ///   - fields_lbrack_subscriptionGroupLocalizations_rbrack_: the fields to include for returned resources of type subscriptionGroupLocalizations
+                ///   - fields_lbrack_subscriptionGroupVersions_rbrack_: the fields to include for returned resources of type subscriptionGroupVersions
+                ///   - limit: maximum resources per page
+                ///   - include: comma-separated list of relationships to include
+                ///   - limit_lbrack_subscriptions_rbrack_: maximum number of related subscriptions returned (when they are included)
+                ///   - limit_lbrack_subscriptionGroupLocalizations_rbrack_: maximum number of related subscriptionGroupLocalizations returned (when they are included)
+                ///   - limit_lbrack_versions_rbrack_: maximum number of related versions returned (when they are included)
+                package init(
+                    filter_lbrack_referenceName_rbrack_: [Swift.String]? = nil,
+                    filter_lbrack_subscriptions_period_state_rbrack_: Operations.apps_subscriptionGroups_getToManyRelated.Input.Query.filter_lbrack_subscriptions_period_state_rbrack_Payload? = nil,
+                    sort: Operations.apps_subscriptionGroups_getToManyRelated.Input.Query.sortPayload? = nil,
+                    fields_lbrack_subscriptionGroups_rbrack_: Operations.apps_subscriptionGroups_getToManyRelated.Input.Query.fields_lbrack_subscriptionGroups_rbrack_Payload? = nil,
+                    fields_lbrack_subscriptions_rbrack_: Operations.apps_subscriptionGroups_getToManyRelated.Input.Query.fields_lbrack_subscriptions_rbrack_Payload? = nil,
+                    fields_lbrack_subscriptionGroupLocalizations_rbrack_: Operations.apps_subscriptionGroups_getToManyRelated.Input.Query.fields_lbrack_subscriptionGroupLocalizations_rbrack_Payload? = nil,
+                    fields_lbrack_subscriptionGroupVersions_rbrack_: Operations.apps_subscriptionGroups_getToManyRelated.Input.Query.fields_lbrack_subscriptionGroupVersions_rbrack_Payload? = nil,
+                    limit: Swift.Int? = nil,
+                    include: Operations.apps_subscriptionGroups_getToManyRelated.Input.Query.includePayload? = nil,
+                    limit_lbrack_subscriptions_rbrack_: Swift.Int? = nil,
+                    limit_lbrack_subscriptionGroupLocalizations_rbrack_: Swift.Int? = nil,
+                    limit_lbrack_versions_rbrack_: Swift.Int? = nil
+                ) {
+                    self.filter_lbrack_referenceName_rbrack_ = filter_lbrack_referenceName_rbrack_
+                    self.filter_lbrack_subscriptions_period_state_rbrack_ = filter_lbrack_subscriptions_period_state_rbrack_
+                    self.sort = sort
+                    self.fields_lbrack_subscriptionGroups_rbrack_ = fields_lbrack_subscriptionGroups_rbrack_
+                    self.fields_lbrack_subscriptions_rbrack_ = fields_lbrack_subscriptions_rbrack_
+                    self.fields_lbrack_subscriptionGroupLocalizations_rbrack_ = fields_lbrack_subscriptionGroupLocalizations_rbrack_
+                    self.fields_lbrack_subscriptionGroupVersions_rbrack_ = fields_lbrack_subscriptionGroupVersions_rbrack_
+                    self.limit = limit
+                    self.include = include
+                    self.limit_lbrack_subscriptions_rbrack_ = limit_lbrack_subscriptions_rbrack_
+                    self.limit_lbrack_subscriptionGroupLocalizations_rbrack_ = limit_lbrack_subscriptionGroupLocalizations_rbrack_
+                    self.limit_lbrack_versions_rbrack_ = limit_lbrack_versions_rbrack_
+                }
+            }
+            package var query: Operations.apps_subscriptionGroups_getToManyRelated.Input.Query
+            /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.apps_subscriptionGroups_getToManyRelated.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.apps_subscriptionGroups_getToManyRelated.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.apps_subscriptionGroups_getToManyRelated.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            package init(
+                path: Operations.apps_subscriptionGroups_getToManyRelated.Input.Path,
+                query: Operations.apps_subscriptionGroups_getToManyRelated.Input.Query = .init(),
+                headers: Operations.apps_subscriptionGroups_getToManyRelated.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/responses/200/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/responses/200/content/application\/json`.
+                    case json(Components.Schemas.SubscriptionGroupsResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.SubscriptionGroupsResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.apps_subscriptionGroups_getToManyRelated.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.apps_subscriptionGroups_getToManyRelated.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// List of SubscriptionGroups
+            ///
+            /// - Remark: Generated from `#/paths//v1/apps/{id}/subscriptionGroups/get(apps_subscriptionGroups_getToManyRelated)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.apps_subscriptionGroups_getToManyRelated.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            package var ok: Operations.apps_subscriptionGroups_getToManyRelated.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.apps_subscriptionGroups_getToManyRelated.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.apps_subscriptionGroups_getToManyRelated.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/apps/{id}/subscriptionGroups/get(apps_subscriptionGroups_getToManyRelated)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.apps_subscriptionGroups_getToManyRelated.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.apps_subscriptionGroups_getToManyRelated.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.apps_subscriptionGroups_getToManyRelated.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.apps_subscriptionGroups_getToManyRelated.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/apps/{id}/subscriptionGroups/get(apps_subscriptionGroups_getToManyRelated)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.apps_subscriptionGroups_getToManyRelated.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.apps_subscriptionGroups_getToManyRelated.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.apps_subscriptionGroups_getToManyRelated.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.apps_subscriptionGroups_getToManyRelated.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/apps/{id}/subscriptionGroups/get(apps_subscriptionGroups_getToManyRelated)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.apps_subscriptionGroups_getToManyRelated.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.apps_subscriptionGroups_getToManyRelated.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/responses/404/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.apps_subscriptionGroups_getToManyRelated.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.apps_subscriptionGroups_getToManyRelated.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Not found error
+            ///
+            /// - Remark: Generated from `#/paths//v1/apps/{id}/subscriptionGroups/get(apps_subscriptionGroups_getToManyRelated)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.apps_subscriptionGroups_getToManyRelated.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            package var notFound: Operations.apps_subscriptionGroups_getToManyRelated.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/apps/{id}/subscriptionGroups/GET/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.apps_subscriptionGroups_getToManyRelated.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.apps_subscriptionGroups_getToManyRelated.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/apps/{id}/subscriptionGroups/get(apps_subscriptionGroups_getToManyRelated)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.apps_subscriptionGroups_getToManyRelated.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.apps_subscriptionGroups_getToManyRelated.Output.TooManyRequests {
                 get throws {
                     switch self {
                     case let .tooManyRequests(response):
@@ -55697,6 +60550,3161 @@ package enum Operations {
             /// - Throws: An error if `self` is not `.tooManyRequests`.
             /// - SeeAlso: `.tooManyRequests`.
             package var tooManyRequests: Operations.reviewSubmissions_updateInstance.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// - Remark: HTTP `GET /v1/subscriptionAvailabilities/{id}/availableTerritories`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionAvailabilities/{id}/availableTerritories/get(subscriptionAvailabilities_availableTerritories_getToManyRelated)`.
+    package enum subscriptionAvailabilities_availableTerritories_getToManyRelated {
+        package static let id: Swift.String = "subscriptionAvailabilities_availableTerritories_getToManyRelated"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/subscriptionAvailabilities/{id}/availableTerritories/GET/path`.
+            package struct Path: Sendable, Hashable {
+                /// the id of the requested resource
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionAvailabilities/{id}/availableTerritories/GET/path/id`.
+                package var id: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - id: the id of the requested resource
+                package init(id: Swift.String) {
+                    self.id = id
+                }
+            }
+            package var path: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Input.Path
+            /// - Remark: Generated from `#/paths/v1/subscriptionAvailabilities/{id}/availableTerritories/GET/query`.
+            package struct Query: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionAvailabilities/{id}/availableTerritories/GET/query/fields_lbrack_territories_rbrack_Payload`.
+                @frozen package enum fields_lbrack_territories_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case currency = "currency"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionAvailabilities/{id}/availableTerritories/GET/query/fields[territories]`.
+                package typealias fields_lbrack_territories_rbrack_Payload = [Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type territories
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionAvailabilities/{id}/availableTerritories/GET/query/fields[territories]`.
+                package var fields_lbrack_territories_rbrack_: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_Payload?
+                /// maximum resources per page
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionAvailabilities/{id}/availableTerritories/GET/query/limit`.
+                package var limit: Swift.Int?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - fields_lbrack_territories_rbrack_: the fields to include for returned resources of type territories
+                ///   - limit: maximum resources per page
+                package init(
+                    fields_lbrack_territories_rbrack_: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_Payload? = nil,
+                    limit: Swift.Int? = nil
+                ) {
+                    self.fields_lbrack_territories_rbrack_ = fields_lbrack_territories_rbrack_
+                    self.limit = limit
+                }
+            }
+            package var query: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Input.Query
+            /// - Remark: Generated from `#/paths/v1/subscriptionAvailabilities/{id}/availableTerritories/GET/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            package init(
+                path: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Input.Path,
+                query: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Input.Query = .init(),
+                headers: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionAvailabilities/{id}/availableTerritories/GET/responses/200/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionAvailabilities/{id}/availableTerritories/GET/responses/200/content/application\/json`.
+                    case json(Components.Schemas.TerritoriesResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.TerritoriesResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// List of Territories
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionAvailabilities/{id}/availableTerritories/get(subscriptionAvailabilities_availableTerritories_getToManyRelated)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            package var ok: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionAvailabilities/{id}/availableTerritories/GET/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionAvailabilities/{id}/availableTerritories/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionAvailabilities/{id}/availableTerritories/get(subscriptionAvailabilities_availableTerritories_getToManyRelated)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionAvailabilities/{id}/availableTerritories/GET/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionAvailabilities/{id}/availableTerritories/GET/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionAvailabilities/{id}/availableTerritories/get(subscriptionAvailabilities_availableTerritories_getToManyRelated)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionAvailabilities/{id}/availableTerritories/GET/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionAvailabilities/{id}/availableTerritories/GET/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionAvailabilities/{id}/availableTerritories/get(subscriptionAvailabilities_availableTerritories_getToManyRelated)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionAvailabilities/{id}/availableTerritories/GET/responses/404/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionAvailabilities/{id}/availableTerritories/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Not found error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionAvailabilities/{id}/availableTerritories/get(subscriptionAvailabilities_availableTerritories_getToManyRelated)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            package var notFound: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionAvailabilities/{id}/availableTerritories/GET/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionAvailabilities/{id}/availableTerritories/GET/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionAvailabilities/{id}/availableTerritories/get(subscriptionAvailabilities_availableTerritories_getToManyRelated)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// - Remark: HTTP `GET /v1/subscriptionGroups/{id}/subscriptionGroupLocalizations`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/get(subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated)`.
+    package enum subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated {
+        package static let id: Swift.String = "subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/path`.
+            package struct Path: Sendable, Hashable {
+                /// the id of the requested resource
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/path/id`.
+                package var id: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - id: the id of the requested resource
+                package init(id: Swift.String) {
+                    self.id = id
+                }
+            }
+            package var path: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Input.Path
+            /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/query`.
+            package struct Query: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/query/fields_lbrack_subscriptionGroupLocalizations_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionGroupLocalizations_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case name = "name"
+                    case customAppName = "customAppName"
+                    case locale = "locale"
+                    case state = "state"
+                    case subscriptionGroup = "subscriptionGroup"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/query/fields[subscriptionGroupLocalizations]`.
+                package typealias fields_lbrack_subscriptionGroupLocalizations_rbrack_Payload = [Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Input.Query.fields_lbrack_subscriptionGroupLocalizations_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionGroupLocalizations
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/query/fields[subscriptionGroupLocalizations]`.
+                package var fields_lbrack_subscriptionGroupLocalizations_rbrack_: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Input.Query.fields_lbrack_subscriptionGroupLocalizations_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/query/fields_lbrack_subscriptionGroups_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionGroups_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case referenceName = "referenceName"
+                    case subscriptions = "subscriptions"
+                    case subscriptionGroupLocalizations = "subscriptionGroupLocalizations"
+                    case versions = "versions"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/query/fields[subscriptionGroups]`.
+                package typealias fields_lbrack_subscriptionGroups_rbrack_Payload = [Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Input.Query.fields_lbrack_subscriptionGroups_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionGroups
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/query/fields[subscriptionGroups]`.
+                package var fields_lbrack_subscriptionGroups_rbrack_: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Input.Query.fields_lbrack_subscriptionGroups_rbrack_Payload?
+                /// maximum resources per page
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/query/limit`.
+                package var limit: Swift.Int?
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/query/includePayload`.
+                @frozen package enum includePayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case subscriptionGroup = "subscriptionGroup"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/query/include`.
+                package typealias includePayload = [Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Input.Query.includePayloadPayload]
+                /// comma-separated list of relationships to include
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/query/include`.
+                package var include: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Input.Query.includePayload?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - fields_lbrack_subscriptionGroupLocalizations_rbrack_: the fields to include for returned resources of type subscriptionGroupLocalizations
+                ///   - fields_lbrack_subscriptionGroups_rbrack_: the fields to include for returned resources of type subscriptionGroups
+                ///   - limit: maximum resources per page
+                ///   - include: comma-separated list of relationships to include
+                package init(
+                    fields_lbrack_subscriptionGroupLocalizations_rbrack_: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Input.Query.fields_lbrack_subscriptionGroupLocalizations_rbrack_Payload? = nil,
+                    fields_lbrack_subscriptionGroups_rbrack_: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Input.Query.fields_lbrack_subscriptionGroups_rbrack_Payload? = nil,
+                    limit: Swift.Int? = nil,
+                    include: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Input.Query.includePayload? = nil
+                ) {
+                    self.fields_lbrack_subscriptionGroupLocalizations_rbrack_ = fields_lbrack_subscriptionGroupLocalizations_rbrack_
+                    self.fields_lbrack_subscriptionGroups_rbrack_ = fields_lbrack_subscriptionGroups_rbrack_
+                    self.limit = limit
+                    self.include = include
+                }
+            }
+            package var query: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Input.Query
+            /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            package init(
+                path: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Input.Path,
+                query: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Input.Query = .init(),
+                headers: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/responses/200/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/responses/200/content/application\/json`.
+                    case json(Components.Schemas.SubscriptionGroupLocalizationsResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.SubscriptionGroupLocalizationsResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// List of SubscriptionGroupLocalizations
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/get(subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            package var ok: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/get(subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/get(subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/get(subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/responses/404/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Not found error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/get(subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            package var notFound: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/GET/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/get(subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// - Remark: HTTP `GET /v1/subscriptionGroups/{id}/subscriptions`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptions/get(subscriptionGroups_subscriptions_getToManyRelated)`.
+    package enum subscriptionGroups_subscriptions_getToManyRelated {
+        package static let id: Swift.String = "subscriptionGroups_subscriptions_getToManyRelated"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/path`.
+            package struct Path: Sendable, Hashable {
+                /// the id of the requested resource
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/path/id`.
+                package var id: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - id: the id of the requested resource
+                package init(id: Swift.String) {
+                    self.id = id
+                }
+            }
+            package var path: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Path
+            /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query`.
+            package struct Query: Sendable, Hashable {
+                /// filter by attribute 'productId'
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/filter[productId]`.
+                package var filter_lbrack_productId_rbrack_: [Swift.String]?
+                /// filter by attribute 'name'
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/filter[name]`.
+                package var filter_lbrack_name_rbrack_: [Swift.String]?
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/filter_lbrack_state_rbrack_Payload`.
+                @frozen package enum filter_lbrack_state_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case MISSING_METADATA = "MISSING_METADATA"
+                    case READY_TO_SUBMIT = "READY_TO_SUBMIT"
+                    case WAITING_FOR_REVIEW = "WAITING_FOR_REVIEW"
+                    case IN_REVIEW = "IN_REVIEW"
+                    case DEVELOPER_ACTION_NEEDED = "DEVELOPER_ACTION_NEEDED"
+                    case PENDING_BINARY_APPROVAL = "PENDING_BINARY_APPROVAL"
+                    case APPROVED = "APPROVED"
+                    case DEVELOPER_REMOVED_FROM_SALE = "DEVELOPER_REMOVED_FROM_SALE"
+                    case REMOVED_FROM_SALE = "REMOVED_FROM_SALE"
+                    case REJECTED = "REJECTED"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/filter[state]`.
+                package typealias filter_lbrack_state_rbrack_Payload = [Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.filter_lbrack_state_rbrack_PayloadPayload]
+                /// filter by attribute 'state'
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/filter[state]`.
+                package var filter_lbrack_state_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.filter_lbrack_state_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/sortPayload`.
+                @frozen package enum sortPayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case name = "name"
+                    case _hyphen_name = "-name"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/sort`.
+                package typealias sortPayload = [Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.sortPayloadPayload]
+                /// comma-separated list of sort expressions; resources will be sorted as specified
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/sort`.
+                package var sort: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.sortPayload?
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields_lbrack_subscriptions_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptions_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case name = "name"
+                    case productId = "productId"
+                    case familySharable = "familySharable"
+                    case state = "state"
+                    case subscriptionPeriod = "subscriptionPeriod"
+                    case reviewNote = "reviewNote"
+                    case groupLevel = "groupLevel"
+                    case multiSeatStatus = "multiSeatStatus"
+                    case marketSettings = "marketSettings"
+                    case subscriptionLocalizations = "subscriptionLocalizations"
+                    case appStoreReviewScreenshot = "appStoreReviewScreenshot"
+                    case group = "group"
+                    case introductoryOffers = "introductoryOffers"
+                    case promotionalOffers = "promotionalOffers"
+                    case offerCodes = "offerCodes"
+                    case prices = "prices"
+                    case pricePoints = "pricePoints"
+                    case promotedPurchase = "promotedPurchase"
+                    case subscriptionAvailability = "subscriptionAvailability"
+                    case winBackOffers = "winBackOffers"
+                    case images = "images"
+                    case planAvailabilities = "planAvailabilities"
+                    case versions = "versions"
+                    case retentionOffers = "retentionOffers"
+                    case retentionMessage = "retentionMessage"
+                    case retentionMessageOffers = "retentionMessageOffers"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptions]`.
+                package typealias fields_lbrack_subscriptions_rbrack_Payload = [Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptions_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptions
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptions]`.
+                package var fields_lbrack_subscriptions_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptions_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields_lbrack_subscriptionLocalizations_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionLocalizations_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case name = "name"
+                    case locale = "locale"
+                    case description = "description"
+                    case state = "state"
+                    case subscription = "subscription"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionLocalizations]`.
+                package typealias fields_lbrack_subscriptionLocalizations_rbrack_Payload = [Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionLocalizations_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionLocalizations
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionLocalizations]`.
+                package var fields_lbrack_subscriptionLocalizations_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionLocalizations_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields_lbrack_subscriptionAppStoreReviewScreenshots_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionAppStoreReviewScreenshots_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case fileSize = "fileSize"
+                    case fileName = "fileName"
+                    case sourceFileChecksum = "sourceFileChecksum"
+                    case imageAsset = "imageAsset"
+                    case assetToken = "assetToken"
+                    case assetType = "assetType"
+                    case uploadOperations = "uploadOperations"
+                    case assetDeliveryState = "assetDeliveryState"
+                    case subscription = "subscription"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionAppStoreReviewScreenshots]`.
+                package typealias fields_lbrack_subscriptionAppStoreReviewScreenshots_rbrack_Payload = [Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionAppStoreReviewScreenshots_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionAppStoreReviewScreenshots
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionAppStoreReviewScreenshots]`.
+                package var fields_lbrack_subscriptionAppStoreReviewScreenshots_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionAppStoreReviewScreenshots_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields_lbrack_subscriptionGroups_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionGroups_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case referenceName = "referenceName"
+                    case subscriptions = "subscriptions"
+                    case subscriptionGroupLocalizations = "subscriptionGroupLocalizations"
+                    case versions = "versions"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionGroups]`.
+                package typealias fields_lbrack_subscriptionGroups_rbrack_Payload = [Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionGroups_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionGroups
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionGroups]`.
+                package var fields_lbrack_subscriptionGroups_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionGroups_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields_lbrack_subscriptionIntroductoryOffers_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionIntroductoryOffers_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case startDate = "startDate"
+                    case endDate = "endDate"
+                    case duration = "duration"
+                    case offerMode = "offerMode"
+                    case numberOfPeriods = "numberOfPeriods"
+                    case targetSubscriptionPlanType = "targetSubscriptionPlanType"
+                    case subscription = "subscription"
+                    case territory = "territory"
+                    case subscriptionPricePoint = "subscriptionPricePoint"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionIntroductoryOffers]`.
+                package typealias fields_lbrack_subscriptionIntroductoryOffers_rbrack_Payload = [Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionIntroductoryOffers_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionIntroductoryOffers
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionIntroductoryOffers]`.
+                package var fields_lbrack_subscriptionIntroductoryOffers_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionIntroductoryOffers_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields_lbrack_subscriptionPromotionalOffers_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionPromotionalOffers_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case duration = "duration"
+                    case name = "name"
+                    case numberOfPeriods = "numberOfPeriods"
+                    case offerCode = "offerCode"
+                    case offerMode = "offerMode"
+                    case targetSubscriptionPlanType = "targetSubscriptionPlanType"
+                    case subscription = "subscription"
+                    case prices = "prices"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionPromotionalOffers]`.
+                package typealias fields_lbrack_subscriptionPromotionalOffers_rbrack_Payload = [Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionPromotionalOffers_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionPromotionalOffers
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionPromotionalOffers]`.
+                package var fields_lbrack_subscriptionPromotionalOffers_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionPromotionalOffers_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields_lbrack_subscriptionOfferCodes_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionOfferCodes_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case name = "name"
+                    case customerEligibilities = "customerEligibilities"
+                    case offerEligibility = "offerEligibility"
+                    case duration = "duration"
+                    case offerMode = "offerMode"
+                    case numberOfPeriods = "numberOfPeriods"
+                    case totalNumberOfCodes = "totalNumberOfCodes"
+                    case productionCodeCount = "productionCodeCount"
+                    case sandboxCodeCount = "sandboxCodeCount"
+                    case active = "active"
+                    case autoRenewEnabled = "autoRenewEnabled"
+                    case targetSubscriptionPlanType = "targetSubscriptionPlanType"
+                    case subscription = "subscription"
+                    case oneTimeUseCodes = "oneTimeUseCodes"
+                    case customCodes = "customCodes"
+                    case prices = "prices"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionOfferCodes]`.
+                package typealias fields_lbrack_subscriptionOfferCodes_rbrack_Payload = [Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionOfferCodes_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionOfferCodes
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionOfferCodes]`.
+                package var fields_lbrack_subscriptionOfferCodes_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionOfferCodes_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields_lbrack_subscriptionPrices_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionPrices_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case startDate = "startDate"
+                    case preserved = "preserved"
+                    case planType = "planType"
+                    case territory = "territory"
+                    case subscriptionPricePoint = "subscriptionPricePoint"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionPrices]`.
+                package typealias fields_lbrack_subscriptionPrices_rbrack_Payload = [Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionPrices_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionPrices
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionPrices]`.
+                package var fields_lbrack_subscriptionPrices_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionPrices_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields_lbrack_promotedPurchases_rbrack_Payload`.
+                @frozen package enum fields_lbrack_promotedPurchases_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case visibleForAllUsers = "visibleForAllUsers"
+                    case enabled = "enabled"
+                    case state = "state"
+                    case inAppPurchaseV2 = "inAppPurchaseV2"
+                    case subscription = "subscription"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[promotedPurchases]`.
+                package typealias fields_lbrack_promotedPurchases_rbrack_Payload = [Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_promotedPurchases_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type promotedPurchases
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[promotedPurchases]`.
+                package var fields_lbrack_promotedPurchases_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_promotedPurchases_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields_lbrack_subscriptionAvailabilities_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionAvailabilities_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case availableInNewTerritories = "availableInNewTerritories"
+                    case availableTerritories = "availableTerritories"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionAvailabilities]`.
+                package typealias fields_lbrack_subscriptionAvailabilities_rbrack_Payload = [Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionAvailabilities_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionAvailabilities
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionAvailabilities]`.
+                package var fields_lbrack_subscriptionAvailabilities_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionAvailabilities_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields_lbrack_winBackOffers_rbrack_Payload`.
+                @frozen package enum fields_lbrack_winBackOffers_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case referenceName = "referenceName"
+                    case offerId = "offerId"
+                    case duration = "duration"
+                    case offerMode = "offerMode"
+                    case periodCount = "periodCount"
+                    case customerEligibilityPaidSubscriptionDurationInMonths = "customerEligibilityPaidSubscriptionDurationInMonths"
+                    case customerEligibilityTimeSinceLastSubscribedInMonths = "customerEligibilityTimeSinceLastSubscribedInMonths"
+                    case customerEligibilityWaitBetweenOffersInMonths = "customerEligibilityWaitBetweenOffersInMonths"
+                    case startDate = "startDate"
+                    case endDate = "endDate"
+                    case priority = "priority"
+                    case promotionIntent = "promotionIntent"
+                    case targetSubscriptionPlanType = "targetSubscriptionPlanType"
+                    case prices = "prices"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[winBackOffers]`.
+                package typealias fields_lbrack_winBackOffers_rbrack_Payload = [Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_winBackOffers_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type winBackOffers
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[winBackOffers]`.
+                package var fields_lbrack_winBackOffers_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_winBackOffers_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields_lbrack_subscriptionImages_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionImages_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case fileSize = "fileSize"
+                    case fileName = "fileName"
+                    case sourceFileChecksum = "sourceFileChecksum"
+                    case assetToken = "assetToken"
+                    case imageAsset = "imageAsset"
+                    case uploadOperations = "uploadOperations"
+                    case state = "state"
+                    case subscription = "subscription"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionImages]`.
+                package typealias fields_lbrack_subscriptionImages_rbrack_Payload = [Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionImages_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionImages
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionImages]`.
+                package var fields_lbrack_subscriptionImages_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionImages_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields_lbrack_subscriptionPlanAvailabilities_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionPlanAvailabilities_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case availableInNewTerritories = "availableInNewTerritories"
+                    case planType = "planType"
+                    case availableTerritories = "availableTerritories"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionPlanAvailabilities]`.
+                package typealias fields_lbrack_subscriptionPlanAvailabilities_rbrack_Payload = [Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionPlanAvailabilities_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionPlanAvailabilities
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionPlanAvailabilities]`.
+                package var fields_lbrack_subscriptionPlanAvailabilities_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionPlanAvailabilities_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields_lbrack_subscriptionVersions_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionVersions_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case version = "version"
+                    case state = "state"
+                    case subscription = "subscription"
+                    case image = "image"
+                    case images = "images"
+                    case localizations = "localizations"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionVersions]`.
+                package typealias fields_lbrack_subscriptionVersions_rbrack_Payload = [Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionVersions_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionVersions
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionVersions]`.
+                package var fields_lbrack_subscriptionVersions_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionVersions_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields_lbrack_retentionOffers_rbrack_Payload`.
+                @frozen package enum fields_lbrack_retentionOffers_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case referenceName = "referenceName"
+                    case offerId = "offerId"
+                    case duration = "duration"
+                    case offerMode = "offerMode"
+                    case periodCount = "periodCount"
+                    case customerEligibilityPaidSubscriptionDurationInMonths = "customerEligibilityPaidSubscriptionDurationInMonths"
+                    case customerEligibilityWaitBetweenOffersInMonths = "customerEligibilityWaitBetweenOffersInMonths"
+                    case targetSubscriptionPlanType = "targetSubscriptionPlanType"
+                    case subscription = "subscription"
+                    case prices = "prices"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[retentionOffers]`.
+                package typealias fields_lbrack_retentionOffers_rbrack_Payload = [Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_retentionOffers_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type retentionOffers
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[retentionOffers]`.
+                package var fields_lbrack_retentionOffers_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_retentionOffers_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields_lbrack_retentionMessages_rbrack_Payload`.
+                @frozen package enum fields_lbrack_retentionMessages_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case referenceName = "referenceName"
+                    case versions = "versions"
+                    case subscriptions = "subscriptions"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[retentionMessages]`.
+                package typealias fields_lbrack_retentionMessages_rbrack_Payload = [Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_retentionMessages_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type retentionMessages
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[retentionMessages]`.
+                package var fields_lbrack_retentionMessages_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_retentionMessages_rbrack_Payload?
+                /// maximum resources per page
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/limit`.
+                package var limit: Swift.Int?
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/includePayload`.
+                @frozen package enum includePayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case subscriptionLocalizations = "subscriptionLocalizations"
+                    case appStoreReviewScreenshot = "appStoreReviewScreenshot"
+                    case group = "group"
+                    case introductoryOffers = "introductoryOffers"
+                    case promotionalOffers = "promotionalOffers"
+                    case offerCodes = "offerCodes"
+                    case prices = "prices"
+                    case promotedPurchase = "promotedPurchase"
+                    case subscriptionAvailability = "subscriptionAvailability"
+                    case winBackOffers = "winBackOffers"
+                    case images = "images"
+                    case planAvailabilities = "planAvailabilities"
+                    case versions = "versions"
+                    case retentionOffers = "retentionOffers"
+                    case retentionMessage = "retentionMessage"
+                    case retentionMessageOffers = "retentionMessageOffers"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/include`.
+                package typealias includePayload = [Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.includePayloadPayload]
+                /// comma-separated list of relationships to include
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/include`.
+                package var include: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.includePayload?
+                /// maximum number of related subscriptionLocalizations returned (when they are included)
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/limit[subscriptionLocalizations]`.
+                package var limit_lbrack_subscriptionLocalizations_rbrack_: Swift.Int?
+                /// maximum number of related introductoryOffers returned (when they are included)
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/limit[introductoryOffers]`.
+                package var limit_lbrack_introductoryOffers_rbrack_: Swift.Int?
+                /// maximum number of related promotionalOffers returned (when they are included)
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/limit[promotionalOffers]`.
+                package var limit_lbrack_promotionalOffers_rbrack_: Swift.Int?
+                /// maximum number of related offerCodes returned (when they are included)
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/limit[offerCodes]`.
+                package var limit_lbrack_offerCodes_rbrack_: Swift.Int?
+                /// maximum number of related prices returned (when they are included)
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/limit[prices]`.
+                package var limit_lbrack_prices_rbrack_: Swift.Int?
+                /// maximum number of related winBackOffers returned (when they are included)
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/limit[winBackOffers]`.
+                package var limit_lbrack_winBackOffers_rbrack_: Swift.Int?
+                /// maximum number of related images returned (when they are included)
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/limit[images]`.
+                package var limit_lbrack_images_rbrack_: Swift.Int?
+                /// maximum number of related planAvailabilities returned (when they are included)
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/limit[planAvailabilities]`.
+                package var limit_lbrack_planAvailabilities_rbrack_: Swift.Int?
+                /// maximum number of related versions returned (when they are included)
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/limit[versions]`.
+                package var limit_lbrack_versions_rbrack_: Swift.Int?
+                /// maximum number of related retentionOffers returned (when they are included)
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/limit[retentionOffers]`.
+                package var limit_lbrack_retentionOffers_rbrack_: Swift.Int?
+                /// maximum number of related retentionMessageOffers returned (when they are included)
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/limit[retentionMessageOffers]`.
+                package var limit_lbrack_retentionMessageOffers_rbrack_: Swift.Int?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - filter_lbrack_productId_rbrack_: filter by attribute 'productId'
+                ///   - filter_lbrack_name_rbrack_: filter by attribute 'name'
+                ///   - filter_lbrack_state_rbrack_: filter by attribute 'state'
+                ///   - sort: comma-separated list of sort expressions; resources will be sorted as specified
+                ///   - fields_lbrack_subscriptions_rbrack_: the fields to include for returned resources of type subscriptions
+                ///   - fields_lbrack_subscriptionLocalizations_rbrack_: the fields to include for returned resources of type subscriptionLocalizations
+                ///   - fields_lbrack_subscriptionAppStoreReviewScreenshots_rbrack_: the fields to include for returned resources of type subscriptionAppStoreReviewScreenshots
+                ///   - fields_lbrack_subscriptionGroups_rbrack_: the fields to include for returned resources of type subscriptionGroups
+                ///   - fields_lbrack_subscriptionIntroductoryOffers_rbrack_: the fields to include for returned resources of type subscriptionIntroductoryOffers
+                ///   - fields_lbrack_subscriptionPromotionalOffers_rbrack_: the fields to include for returned resources of type subscriptionPromotionalOffers
+                ///   - fields_lbrack_subscriptionOfferCodes_rbrack_: the fields to include for returned resources of type subscriptionOfferCodes
+                ///   - fields_lbrack_subscriptionPrices_rbrack_: the fields to include for returned resources of type subscriptionPrices
+                ///   - fields_lbrack_promotedPurchases_rbrack_: the fields to include for returned resources of type promotedPurchases
+                ///   - fields_lbrack_subscriptionAvailabilities_rbrack_: the fields to include for returned resources of type subscriptionAvailabilities
+                ///   - fields_lbrack_winBackOffers_rbrack_: the fields to include for returned resources of type winBackOffers
+                ///   - fields_lbrack_subscriptionImages_rbrack_: the fields to include for returned resources of type subscriptionImages
+                ///   - fields_lbrack_subscriptionPlanAvailabilities_rbrack_: the fields to include for returned resources of type subscriptionPlanAvailabilities
+                ///   - fields_lbrack_subscriptionVersions_rbrack_: the fields to include for returned resources of type subscriptionVersions
+                ///   - fields_lbrack_retentionOffers_rbrack_: the fields to include for returned resources of type retentionOffers
+                ///   - fields_lbrack_retentionMessages_rbrack_: the fields to include for returned resources of type retentionMessages
+                ///   - limit: maximum resources per page
+                ///   - include: comma-separated list of relationships to include
+                ///   - limit_lbrack_subscriptionLocalizations_rbrack_: maximum number of related subscriptionLocalizations returned (when they are included)
+                ///   - limit_lbrack_introductoryOffers_rbrack_: maximum number of related introductoryOffers returned (when they are included)
+                ///   - limit_lbrack_promotionalOffers_rbrack_: maximum number of related promotionalOffers returned (when they are included)
+                ///   - limit_lbrack_offerCodes_rbrack_: maximum number of related offerCodes returned (when they are included)
+                ///   - limit_lbrack_prices_rbrack_: maximum number of related prices returned (when they are included)
+                ///   - limit_lbrack_winBackOffers_rbrack_: maximum number of related winBackOffers returned (when they are included)
+                ///   - limit_lbrack_images_rbrack_: maximum number of related images returned (when they are included)
+                ///   - limit_lbrack_planAvailabilities_rbrack_: maximum number of related planAvailabilities returned (when they are included)
+                ///   - limit_lbrack_versions_rbrack_: maximum number of related versions returned (when they are included)
+                ///   - limit_lbrack_retentionOffers_rbrack_: maximum number of related retentionOffers returned (when they are included)
+                ///   - limit_lbrack_retentionMessageOffers_rbrack_: maximum number of related retentionMessageOffers returned (when they are included)
+                package init(
+                    filter_lbrack_productId_rbrack_: [Swift.String]? = nil,
+                    filter_lbrack_name_rbrack_: [Swift.String]? = nil,
+                    filter_lbrack_state_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.filter_lbrack_state_rbrack_Payload? = nil,
+                    sort: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.sortPayload? = nil,
+                    fields_lbrack_subscriptions_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptions_rbrack_Payload? = nil,
+                    fields_lbrack_subscriptionLocalizations_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionLocalizations_rbrack_Payload? = nil,
+                    fields_lbrack_subscriptionAppStoreReviewScreenshots_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionAppStoreReviewScreenshots_rbrack_Payload? = nil,
+                    fields_lbrack_subscriptionGroups_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionGroups_rbrack_Payload? = nil,
+                    fields_lbrack_subscriptionIntroductoryOffers_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionIntroductoryOffers_rbrack_Payload? = nil,
+                    fields_lbrack_subscriptionPromotionalOffers_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionPromotionalOffers_rbrack_Payload? = nil,
+                    fields_lbrack_subscriptionOfferCodes_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionOfferCodes_rbrack_Payload? = nil,
+                    fields_lbrack_subscriptionPrices_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionPrices_rbrack_Payload? = nil,
+                    fields_lbrack_promotedPurchases_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_promotedPurchases_rbrack_Payload? = nil,
+                    fields_lbrack_subscriptionAvailabilities_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionAvailabilities_rbrack_Payload? = nil,
+                    fields_lbrack_winBackOffers_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_winBackOffers_rbrack_Payload? = nil,
+                    fields_lbrack_subscriptionImages_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionImages_rbrack_Payload? = nil,
+                    fields_lbrack_subscriptionPlanAvailabilities_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionPlanAvailabilities_rbrack_Payload? = nil,
+                    fields_lbrack_subscriptionVersions_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionVersions_rbrack_Payload? = nil,
+                    fields_lbrack_retentionOffers_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_retentionOffers_rbrack_Payload? = nil,
+                    fields_lbrack_retentionMessages_rbrack_: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_retentionMessages_rbrack_Payload? = nil,
+                    limit: Swift.Int? = nil,
+                    include: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.includePayload? = nil,
+                    limit_lbrack_subscriptionLocalizations_rbrack_: Swift.Int? = nil,
+                    limit_lbrack_introductoryOffers_rbrack_: Swift.Int? = nil,
+                    limit_lbrack_promotionalOffers_rbrack_: Swift.Int? = nil,
+                    limit_lbrack_offerCodes_rbrack_: Swift.Int? = nil,
+                    limit_lbrack_prices_rbrack_: Swift.Int? = nil,
+                    limit_lbrack_winBackOffers_rbrack_: Swift.Int? = nil,
+                    limit_lbrack_images_rbrack_: Swift.Int? = nil,
+                    limit_lbrack_planAvailabilities_rbrack_: Swift.Int? = nil,
+                    limit_lbrack_versions_rbrack_: Swift.Int? = nil,
+                    limit_lbrack_retentionOffers_rbrack_: Swift.Int? = nil,
+                    limit_lbrack_retentionMessageOffers_rbrack_: Swift.Int? = nil
+                ) {
+                    self.filter_lbrack_productId_rbrack_ = filter_lbrack_productId_rbrack_
+                    self.filter_lbrack_name_rbrack_ = filter_lbrack_name_rbrack_
+                    self.filter_lbrack_state_rbrack_ = filter_lbrack_state_rbrack_
+                    self.sort = sort
+                    self.fields_lbrack_subscriptions_rbrack_ = fields_lbrack_subscriptions_rbrack_
+                    self.fields_lbrack_subscriptionLocalizations_rbrack_ = fields_lbrack_subscriptionLocalizations_rbrack_
+                    self.fields_lbrack_subscriptionAppStoreReviewScreenshots_rbrack_ = fields_lbrack_subscriptionAppStoreReviewScreenshots_rbrack_
+                    self.fields_lbrack_subscriptionGroups_rbrack_ = fields_lbrack_subscriptionGroups_rbrack_
+                    self.fields_lbrack_subscriptionIntroductoryOffers_rbrack_ = fields_lbrack_subscriptionIntroductoryOffers_rbrack_
+                    self.fields_lbrack_subscriptionPromotionalOffers_rbrack_ = fields_lbrack_subscriptionPromotionalOffers_rbrack_
+                    self.fields_lbrack_subscriptionOfferCodes_rbrack_ = fields_lbrack_subscriptionOfferCodes_rbrack_
+                    self.fields_lbrack_subscriptionPrices_rbrack_ = fields_lbrack_subscriptionPrices_rbrack_
+                    self.fields_lbrack_promotedPurchases_rbrack_ = fields_lbrack_promotedPurchases_rbrack_
+                    self.fields_lbrack_subscriptionAvailabilities_rbrack_ = fields_lbrack_subscriptionAvailabilities_rbrack_
+                    self.fields_lbrack_winBackOffers_rbrack_ = fields_lbrack_winBackOffers_rbrack_
+                    self.fields_lbrack_subscriptionImages_rbrack_ = fields_lbrack_subscriptionImages_rbrack_
+                    self.fields_lbrack_subscriptionPlanAvailabilities_rbrack_ = fields_lbrack_subscriptionPlanAvailabilities_rbrack_
+                    self.fields_lbrack_subscriptionVersions_rbrack_ = fields_lbrack_subscriptionVersions_rbrack_
+                    self.fields_lbrack_retentionOffers_rbrack_ = fields_lbrack_retentionOffers_rbrack_
+                    self.fields_lbrack_retentionMessages_rbrack_ = fields_lbrack_retentionMessages_rbrack_
+                    self.limit = limit
+                    self.include = include
+                    self.limit_lbrack_subscriptionLocalizations_rbrack_ = limit_lbrack_subscriptionLocalizations_rbrack_
+                    self.limit_lbrack_introductoryOffers_rbrack_ = limit_lbrack_introductoryOffers_rbrack_
+                    self.limit_lbrack_promotionalOffers_rbrack_ = limit_lbrack_promotionalOffers_rbrack_
+                    self.limit_lbrack_offerCodes_rbrack_ = limit_lbrack_offerCodes_rbrack_
+                    self.limit_lbrack_prices_rbrack_ = limit_lbrack_prices_rbrack_
+                    self.limit_lbrack_winBackOffers_rbrack_ = limit_lbrack_winBackOffers_rbrack_
+                    self.limit_lbrack_images_rbrack_ = limit_lbrack_images_rbrack_
+                    self.limit_lbrack_planAvailabilities_rbrack_ = limit_lbrack_planAvailabilities_rbrack_
+                    self.limit_lbrack_versions_rbrack_ = limit_lbrack_versions_rbrack_
+                    self.limit_lbrack_retentionOffers_rbrack_ = limit_lbrack_retentionOffers_rbrack_
+                    self.limit_lbrack_retentionMessageOffers_rbrack_ = limit_lbrack_retentionMessageOffers_rbrack_
+                }
+            }
+            package var query: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query
+            /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionGroups_subscriptions_getToManyRelated.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionGroups_subscriptions_getToManyRelated.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            package init(
+                path: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Path,
+                query: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query = .init(),
+                headers: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/responses/200/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/responses/200/content/application\/json`.
+                    case json(Components.Schemas.SubscriptionsResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.SubscriptionsResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// List of Subscriptions
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptions/get(subscriptionGroups_subscriptions_getToManyRelated)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            package var ok: Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptions/get(subscriptionGroups_subscriptions_getToManyRelated)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptions/get(subscriptionGroups_subscriptions_getToManyRelated)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptions/get(subscriptionGroups_subscriptions_getToManyRelated)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/responses/404/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Not found error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptions/get(subscriptionGroups_subscriptions_getToManyRelated)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            package var notFound: Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptions/get(subscriptionGroups_subscriptions_getToManyRelated)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.subscriptionGroups_subscriptions_getToManyRelated.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// - Remark: HTTP `GET /v1/subscriptions/{id}/prices`.
+    /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/prices/get(subscriptions_prices_getToManyRelated)`.
+    package enum subscriptions_prices_getToManyRelated {
+        package static let id: Swift.String = "subscriptions_prices_getToManyRelated"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/path`.
+            package struct Path: Sendable, Hashable {
+                /// the id of the requested resource
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/path/id`.
+                package var id: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - id: the id of the requested resource
+                package init(id: Swift.String) {
+                    self.id = id
+                }
+            }
+            package var path: Operations.subscriptions_prices_getToManyRelated.Input.Path
+            /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query`.
+            package struct Query: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/filter_lbrack_planType_rbrack_Payload`.
+                @frozen package enum filter_lbrack_planType_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case MONTHLY = "MONTHLY"
+                    case UPFRONT = "UPFRONT"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/filter[planType]`.
+                package typealias filter_lbrack_planType_rbrack_Payload = [Operations.subscriptions_prices_getToManyRelated.Input.Query.filter_lbrack_planType_rbrack_PayloadPayload]
+                /// filter by attribute 'planType'
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/filter[planType]`.
+                package var filter_lbrack_planType_rbrack_: Operations.subscriptions_prices_getToManyRelated.Input.Query.filter_lbrack_planType_rbrack_Payload?
+                /// filter by id(s) of related 'subscriptionPricePoint'
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/filter[subscriptionPricePoint]`.
+                package var filter_lbrack_subscriptionPricePoint_rbrack_: [Swift.String]?
+                /// filter by id(s) of related 'territory'
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/filter[territory]`.
+                package var filter_lbrack_territory_rbrack_: [Swift.String]?
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/fields_lbrack_subscriptionPrices_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionPrices_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case startDate = "startDate"
+                    case preserved = "preserved"
+                    case planType = "planType"
+                    case territory = "territory"
+                    case subscriptionPricePoint = "subscriptionPricePoint"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/fields[subscriptionPrices]`.
+                package typealias fields_lbrack_subscriptionPrices_rbrack_Payload = [Operations.subscriptions_prices_getToManyRelated.Input.Query.fields_lbrack_subscriptionPrices_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionPrices
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/fields[subscriptionPrices]`.
+                package var fields_lbrack_subscriptionPrices_rbrack_: Operations.subscriptions_prices_getToManyRelated.Input.Query.fields_lbrack_subscriptionPrices_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/fields_lbrack_territories_rbrack_Payload`.
+                @frozen package enum fields_lbrack_territories_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case currency = "currency"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/fields[territories]`.
+                package typealias fields_lbrack_territories_rbrack_Payload = [Operations.subscriptions_prices_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type territories
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/fields[territories]`.
+                package var fields_lbrack_territories_rbrack_: Operations.subscriptions_prices_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/fields_lbrack_subscriptionPricePoints_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionPricePoints_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case customerPrice = "customerPrice"
+                    case proceeds = "proceeds"
+                    case proceedsYear2 = "proceedsYear2"
+                    case territory = "territory"
+                    case equalizations = "equalizations"
+                    case adjustedEqualizations = "adjustedEqualizations"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/fields[subscriptionPricePoints]`.
+                package typealias fields_lbrack_subscriptionPricePoints_rbrack_Payload = [Operations.subscriptions_prices_getToManyRelated.Input.Query.fields_lbrack_subscriptionPricePoints_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionPricePoints
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/fields[subscriptionPricePoints]`.
+                package var fields_lbrack_subscriptionPricePoints_rbrack_: Operations.subscriptions_prices_getToManyRelated.Input.Query.fields_lbrack_subscriptionPricePoints_rbrack_Payload?
+                /// maximum resources per page
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/limit`.
+                package var limit: Swift.Int?
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/includePayload`.
+                @frozen package enum includePayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case territory = "territory"
+                    case subscriptionPricePoint = "subscriptionPricePoint"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/include`.
+                package typealias includePayload = [Operations.subscriptions_prices_getToManyRelated.Input.Query.includePayloadPayload]
+                /// comma-separated list of relationships to include
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/include`.
+                package var include: Operations.subscriptions_prices_getToManyRelated.Input.Query.includePayload?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - filter_lbrack_planType_rbrack_: filter by attribute 'planType'
+                ///   - filter_lbrack_subscriptionPricePoint_rbrack_: filter by id(s) of related 'subscriptionPricePoint'
+                ///   - filter_lbrack_territory_rbrack_: filter by id(s) of related 'territory'
+                ///   - fields_lbrack_subscriptionPrices_rbrack_: the fields to include for returned resources of type subscriptionPrices
+                ///   - fields_lbrack_territories_rbrack_: the fields to include for returned resources of type territories
+                ///   - fields_lbrack_subscriptionPricePoints_rbrack_: the fields to include for returned resources of type subscriptionPricePoints
+                ///   - limit: maximum resources per page
+                ///   - include: comma-separated list of relationships to include
+                package init(
+                    filter_lbrack_planType_rbrack_: Operations.subscriptions_prices_getToManyRelated.Input.Query.filter_lbrack_planType_rbrack_Payload? = nil,
+                    filter_lbrack_subscriptionPricePoint_rbrack_: [Swift.String]? = nil,
+                    filter_lbrack_territory_rbrack_: [Swift.String]? = nil,
+                    fields_lbrack_subscriptionPrices_rbrack_: Operations.subscriptions_prices_getToManyRelated.Input.Query.fields_lbrack_subscriptionPrices_rbrack_Payload? = nil,
+                    fields_lbrack_territories_rbrack_: Operations.subscriptions_prices_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_Payload? = nil,
+                    fields_lbrack_subscriptionPricePoints_rbrack_: Operations.subscriptions_prices_getToManyRelated.Input.Query.fields_lbrack_subscriptionPricePoints_rbrack_Payload? = nil,
+                    limit: Swift.Int? = nil,
+                    include: Operations.subscriptions_prices_getToManyRelated.Input.Query.includePayload? = nil
+                ) {
+                    self.filter_lbrack_planType_rbrack_ = filter_lbrack_planType_rbrack_
+                    self.filter_lbrack_subscriptionPricePoint_rbrack_ = filter_lbrack_subscriptionPricePoint_rbrack_
+                    self.filter_lbrack_territory_rbrack_ = filter_lbrack_territory_rbrack_
+                    self.fields_lbrack_subscriptionPrices_rbrack_ = fields_lbrack_subscriptionPrices_rbrack_
+                    self.fields_lbrack_territories_rbrack_ = fields_lbrack_territories_rbrack_
+                    self.fields_lbrack_subscriptionPricePoints_rbrack_ = fields_lbrack_subscriptionPricePoints_rbrack_
+                    self.limit = limit
+                    self.include = include
+                }
+            }
+            package var query: Operations.subscriptions_prices_getToManyRelated.Input.Query
+            /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptions_prices_getToManyRelated.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptions_prices_getToManyRelated.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.subscriptions_prices_getToManyRelated.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            package init(
+                path: Operations.subscriptions_prices_getToManyRelated.Input.Path,
+                query: Operations.subscriptions_prices_getToManyRelated.Input.Query = .init(),
+                headers: Operations.subscriptions_prices_getToManyRelated.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/responses/200/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/responses/200/content/application\/json`.
+                    case json(Components.Schemas.SubscriptionPricesResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.SubscriptionPricesResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_prices_getToManyRelated.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_prices_getToManyRelated.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// List of SubscriptionPrices
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/prices/get(subscriptions_prices_getToManyRelated)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.subscriptions_prices_getToManyRelated.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            package var ok: Operations.subscriptions_prices_getToManyRelated.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_prices_getToManyRelated.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_prices_getToManyRelated.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/prices/get(subscriptions_prices_getToManyRelated)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.subscriptions_prices_getToManyRelated.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.subscriptions_prices_getToManyRelated.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_prices_getToManyRelated.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_prices_getToManyRelated.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/prices/get(subscriptions_prices_getToManyRelated)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.subscriptions_prices_getToManyRelated.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.subscriptions_prices_getToManyRelated.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_prices_getToManyRelated.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_prices_getToManyRelated.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/prices/get(subscriptions_prices_getToManyRelated)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.subscriptions_prices_getToManyRelated.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.subscriptions_prices_getToManyRelated.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/responses/404/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_prices_getToManyRelated.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_prices_getToManyRelated.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Not found error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/prices/get(subscriptions_prices_getToManyRelated)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.subscriptions_prices_getToManyRelated.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            package var notFound: Operations.subscriptions_prices_getToManyRelated.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_prices_getToManyRelated.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_prices_getToManyRelated.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/prices/get(subscriptions_prices_getToManyRelated)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.subscriptions_prices_getToManyRelated.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.subscriptions_prices_getToManyRelated.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// - Remark: HTTP `GET /v1/subscriptions/{id}/subscriptionAvailability`.
+    /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/subscriptionAvailability/get(subscriptions_subscriptionAvailability_getToOneRelated)`.
+    package enum subscriptions_subscriptionAvailability_getToOneRelated {
+        package static let id: Swift.String = "subscriptions_subscriptionAvailability_getToOneRelated"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/path`.
+            package struct Path: Sendable, Hashable {
+                /// the id of the requested resource
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/path/id`.
+                package var id: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - id: the id of the requested resource
+                package init(id: Swift.String) {
+                    self.id = id
+                }
+            }
+            package var path: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Input.Path
+            /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/query`.
+            package struct Query: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/query/fields_lbrack_subscriptionAvailabilities_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionAvailabilities_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case availableInNewTerritories = "availableInNewTerritories"
+                    case availableTerritories = "availableTerritories"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/query/fields[subscriptionAvailabilities]`.
+                package typealias fields_lbrack_subscriptionAvailabilities_rbrack_Payload = [Operations.subscriptions_subscriptionAvailability_getToOneRelated.Input.Query.fields_lbrack_subscriptionAvailabilities_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionAvailabilities
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/query/fields[subscriptionAvailabilities]`.
+                package var fields_lbrack_subscriptionAvailabilities_rbrack_: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Input.Query.fields_lbrack_subscriptionAvailabilities_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/query/fields_lbrack_territories_rbrack_Payload`.
+                @frozen package enum fields_lbrack_territories_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case currency = "currency"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/query/fields[territories]`.
+                package typealias fields_lbrack_territories_rbrack_Payload = [Operations.subscriptions_subscriptionAvailability_getToOneRelated.Input.Query.fields_lbrack_territories_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type territories
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/query/fields[territories]`.
+                package var fields_lbrack_territories_rbrack_: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Input.Query.fields_lbrack_territories_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/query/includePayload`.
+                @frozen package enum includePayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case availableTerritories = "availableTerritories"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/query/include`.
+                package typealias includePayload = [Operations.subscriptions_subscriptionAvailability_getToOneRelated.Input.Query.includePayloadPayload]
+                /// comma-separated list of relationships to include
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/query/include`.
+                package var include: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Input.Query.includePayload?
+                /// maximum number of related availableTerritories returned (when they are included)
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/query/limit[availableTerritories]`.
+                package var limit_lbrack_availableTerritories_rbrack_: Swift.Int?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - fields_lbrack_subscriptionAvailabilities_rbrack_: the fields to include for returned resources of type subscriptionAvailabilities
+                ///   - fields_lbrack_territories_rbrack_: the fields to include for returned resources of type territories
+                ///   - include: comma-separated list of relationships to include
+                ///   - limit_lbrack_availableTerritories_rbrack_: maximum number of related availableTerritories returned (when they are included)
+                package init(
+                    fields_lbrack_subscriptionAvailabilities_rbrack_: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Input.Query.fields_lbrack_subscriptionAvailabilities_rbrack_Payload? = nil,
+                    fields_lbrack_territories_rbrack_: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Input.Query.fields_lbrack_territories_rbrack_Payload? = nil,
+                    include: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Input.Query.includePayload? = nil,
+                    limit_lbrack_availableTerritories_rbrack_: Swift.Int? = nil
+                ) {
+                    self.fields_lbrack_subscriptionAvailabilities_rbrack_ = fields_lbrack_subscriptionAvailabilities_rbrack_
+                    self.fields_lbrack_territories_rbrack_ = fields_lbrack_territories_rbrack_
+                    self.include = include
+                    self.limit_lbrack_availableTerritories_rbrack_ = limit_lbrack_availableTerritories_rbrack_
+                }
+            }
+            package var query: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Input.Query
+            /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptions_subscriptionAvailability_getToOneRelated.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptions_subscriptionAvailability_getToOneRelated.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            package init(
+                path: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Input.Path,
+                query: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Input.Query = .init(),
+                headers: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/responses/200/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/responses/200/content/application\/json`.
+                    case json(Components.Schemas.SubscriptionAvailabilityResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.SubscriptionAvailabilityResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Single SubscriptionAvailability
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/subscriptionAvailability/get(subscriptions_subscriptionAvailability_getToOneRelated)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            package var ok: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/subscriptionAvailability/get(subscriptions_subscriptionAvailability_getToOneRelated)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/subscriptionAvailability/get(subscriptions_subscriptionAvailability_getToOneRelated)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/subscriptionAvailability/get(subscriptions_subscriptionAvailability_getToOneRelated)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/responses/404/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Not found error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/subscriptionAvailability/get(subscriptions_subscriptionAvailability_getToOneRelated)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            package var notFound: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionAvailability/GET/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/subscriptionAvailability/get(subscriptions_subscriptionAvailability_getToOneRelated)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.subscriptions_subscriptionAvailability_getToOneRelated.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// - Remark: HTTP `GET /v1/subscriptions/{id}/subscriptionLocalizations`.
+    /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/subscriptionLocalizations/get(subscriptions_subscriptionLocalizations_getToManyRelated)`.
+    package enum subscriptions_subscriptionLocalizations_getToManyRelated {
+        package static let id: Swift.String = "subscriptions_subscriptionLocalizations_getToManyRelated"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/path`.
+            package struct Path: Sendable, Hashable {
+                /// the id of the requested resource
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/path/id`.
+                package var id: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - id: the id of the requested resource
+                package init(id: Swift.String) {
+                    self.id = id
+                }
+            }
+            package var path: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Input.Path
+            /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/query`.
+            package struct Query: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/query/fields_lbrack_subscriptionLocalizations_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionLocalizations_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case name = "name"
+                    case locale = "locale"
+                    case description = "description"
+                    case state = "state"
+                    case subscription = "subscription"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/query/fields[subscriptionLocalizations]`.
+                package typealias fields_lbrack_subscriptionLocalizations_rbrack_Payload = [Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Input.Query.fields_lbrack_subscriptionLocalizations_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionLocalizations
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/query/fields[subscriptionLocalizations]`.
+                package var fields_lbrack_subscriptionLocalizations_rbrack_: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Input.Query.fields_lbrack_subscriptionLocalizations_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/query/fields_lbrack_subscriptions_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptions_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case name = "name"
+                    case productId = "productId"
+                    case familySharable = "familySharable"
+                    case state = "state"
+                    case subscriptionPeriod = "subscriptionPeriod"
+                    case reviewNote = "reviewNote"
+                    case groupLevel = "groupLevel"
+                    case multiSeatStatus = "multiSeatStatus"
+                    case marketSettings = "marketSettings"
+                    case subscriptionLocalizations = "subscriptionLocalizations"
+                    case appStoreReviewScreenshot = "appStoreReviewScreenshot"
+                    case group = "group"
+                    case introductoryOffers = "introductoryOffers"
+                    case promotionalOffers = "promotionalOffers"
+                    case offerCodes = "offerCodes"
+                    case prices = "prices"
+                    case pricePoints = "pricePoints"
+                    case promotedPurchase = "promotedPurchase"
+                    case subscriptionAvailability = "subscriptionAvailability"
+                    case winBackOffers = "winBackOffers"
+                    case images = "images"
+                    case planAvailabilities = "planAvailabilities"
+                    case versions = "versions"
+                    case retentionOffers = "retentionOffers"
+                    case retentionMessage = "retentionMessage"
+                    case retentionMessageOffers = "retentionMessageOffers"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/query/fields[subscriptions]`.
+                package typealias fields_lbrack_subscriptions_rbrack_Payload = [Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Input.Query.fields_lbrack_subscriptions_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptions
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/query/fields[subscriptions]`.
+                package var fields_lbrack_subscriptions_rbrack_: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Input.Query.fields_lbrack_subscriptions_rbrack_Payload?
+                /// maximum resources per page
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/query/limit`.
+                package var limit: Swift.Int?
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/query/includePayload`.
+                @frozen package enum includePayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case subscription = "subscription"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/query/include`.
+                package typealias includePayload = [Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Input.Query.includePayloadPayload]
+                /// comma-separated list of relationships to include
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/query/include`.
+                package var include: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Input.Query.includePayload?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - fields_lbrack_subscriptionLocalizations_rbrack_: the fields to include for returned resources of type subscriptionLocalizations
+                ///   - fields_lbrack_subscriptions_rbrack_: the fields to include for returned resources of type subscriptions
+                ///   - limit: maximum resources per page
+                ///   - include: comma-separated list of relationships to include
+                package init(
+                    fields_lbrack_subscriptionLocalizations_rbrack_: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Input.Query.fields_lbrack_subscriptionLocalizations_rbrack_Payload? = nil,
+                    fields_lbrack_subscriptions_rbrack_: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Input.Query.fields_lbrack_subscriptions_rbrack_Payload? = nil,
+                    limit: Swift.Int? = nil,
+                    include: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Input.Query.includePayload? = nil
+                ) {
+                    self.fields_lbrack_subscriptionLocalizations_rbrack_ = fields_lbrack_subscriptionLocalizations_rbrack_
+                    self.fields_lbrack_subscriptions_rbrack_ = fields_lbrack_subscriptions_rbrack_
+                    self.limit = limit
+                    self.include = include
+                }
+            }
+            package var query: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Input.Query
+            /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptions_subscriptionLocalizations_getToManyRelated.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptions_subscriptionLocalizations_getToManyRelated.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            package init(
+                path: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Input.Path,
+                query: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Input.Query = .init(),
+                headers: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/responses/200/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/responses/200/content/application\/json`.
+                    case json(Components.Schemas.SubscriptionLocalizationsResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.SubscriptionLocalizationsResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// List of SubscriptionLocalizations
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/subscriptionLocalizations/get(subscriptions_subscriptionLocalizations_getToManyRelated)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            package var ok: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/subscriptionLocalizations/get(subscriptions_subscriptionLocalizations_getToManyRelated)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/subscriptionLocalizations/get(subscriptions_subscriptionLocalizations_getToManyRelated)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/subscriptionLocalizations/get(subscriptions_subscriptionLocalizations_getToManyRelated)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/responses/404/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Not found error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/subscriptionLocalizations/get(subscriptions_subscriptionLocalizations_getToManyRelated)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            package var notFound: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/subscriptionLocalizations/GET/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/subscriptionLocalizations/get(subscriptions_subscriptionLocalizations_getToManyRelated)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.subscriptions_subscriptionLocalizations_getToManyRelated.Output.TooManyRequests {
                 get throws {
                     switch self {
                     case let .tooManyRequests(response):

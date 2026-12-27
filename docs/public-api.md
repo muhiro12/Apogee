@@ -21,6 +21,8 @@ server acceptance. Synthesized Codable/Hashable behavior belongs to its type.
 | `OperationMode` | Supported | Dry-run or apply |
 | `Platform` | Supported | API platform values |
 | `AppLookup` | Supported | Unique app selection |
+| `SubscriptionStatus` | Supported | Read-only product, localization, availability and price records |
+| `SubscriptionStatusError` | Supported | Invalid selection, unavailable adapter or inconsistent subscription data |
 | `AppAvailability` | Supported | Verified app distribution settings across every returned territory page |
 | `AppAvailabilityError` | Supported | Unverified app territory coverage and sanitized HTTP failure details |
 | `ReleaseStatus` | Supported | Observed release snapshot |
@@ -154,6 +156,11 @@ inventory. The new `AppStoreConnectAPI.appAvailability(app:)` requirement
 defaults to `AppAvailabilityError.unsupportedAdapter`. An adapter must
 reject incomplete, ambiguous or unlinked territory records.
 
+`ReleaseAutomation.subscriptionStatus(appLookup:productID:)` uses the generated
+adapter. Other adapters receive `SubscriptionStatusError.unsupportedAdapter`.
+A missing or ambiguous product fails the lookup. Collection failures and
+missing price relationships cannot produce a partial result.
+
 Direct `AppStoreConnectAPI` mutation methods write immediately. They do not
 apply the CLI's dry-run or confirmation gates. Custom adapters must return every
 page, preserve unknown optional state and complete-or-nil review item linkage,
@@ -231,6 +238,7 @@ hashing, human rendering, or confirmation tokens.
 | `doctor` | Lookup, `--version`, `--metadata-path`, `--check-remote`, `--output` | Local diagnostics with an optional remote app read |
 | `validate-metadata` | `--version`, `--metadata-path`, `--release-notes-only` | Local-only validation |
 | `build-feedback` | Lookup, `--version`, `--build-version`, `--platform`, `--output`, `--export-path` | Remote feedback reads; artifacts download only into an explicit private destination |
+| `subscription-status` | Lookup, `--product-id` | Read one existing subscription across the selected app's groups |
 | `app-availability` | Lookup | Read app distribution territories without selecting a platform or version |
 | `release-status` | Lookup, `--version`, `--platform` or `--all-platforms` | Remote read only |
 | `read-metadata` | Lookup, `--version`, `--platform`, `--save-to` | Remote read only; JSON snapshot with optional new-file export |

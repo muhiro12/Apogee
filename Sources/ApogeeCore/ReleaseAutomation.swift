@@ -255,6 +255,20 @@ public struct ReleaseAutomation: Sendable {
         )
     }
 
+    /// Inspects one product by exact ID across the selected app's subscription groups.
+    public func subscriptionStatus(appLookup: AppLookup, productID: String) async throws -> SubscriptionStatus {
+        guard productID.wholeMatch(of: #/[a-zA-Z0-9._-]+/#) != nil else {
+            throw SubscriptionStatusError.invalidProductID
+        }
+        guard let reader = api as? any SubscriptionStatusAPI else {
+            throw SubscriptionStatusError.unsupportedAdapter
+        }
+        let app = try await resolveApp(appLookup)
+        let report = try await reader.subscriptionStatus(app: app, productID: productID)
+        try Task.checkCancellation()
+        return report
+    }
+
     /// Reads the selected app's distribution settings. Failed reads never produce partial territory lists.
     public func appAvailability(appLookup: AppLookup) async throws -> AppAvailability {
         var reader = api

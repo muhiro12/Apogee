@@ -11,6 +11,13 @@ package struct OpenAPITrimmer {
     private let selectedOperationIDs: Set<String> = [
         "apps_appAvailabilityV2_getToOneRelated",
         "appAvailabilitiesV2_territoryAvailabilities_getToManyRelated",
+        "apps_subscriptionGroups_getToManyRelated",
+        "subscriptionGroups_subscriptions_getToManyRelated",
+        "subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated",
+        "subscriptions_subscriptionLocalizations_getToManyRelated",
+        "subscriptions_subscriptionAvailability_getToOneRelated",
+        "subscriptionAvailabilities_availableTerritories_getToManyRelated",
+        "subscriptions_prices_getToManyRelated",
         "apps_assetLibrary_getToOneRelated",
         "appAssetLibraryRefData_getCollection",
         "appAssetLibraryImages_createInstance",

@@ -27,11 +27,7 @@ struct AppStoreConnectPageMiddleware: ClientMiddleware {
             target.port == origin.port,
             target.user == nil, target.password == nil, target.fragment == nil,
             target.percentEncodedPath == original.percentEncodedPath,
-            (original.queryItems ?? []).filter({ item in
-                item.name.hasPrefix("filter[") || item.name == "include" || item.name == "sort"
-            }).allSatisfy({ item in
-                target.queryItems?.contains(item) == true
-            })
+            scope(of: target) == scope(of: original)
         else {
             throw ApogeeError.unexpectedAPIResponse("An unsafe or out-of-scope pagination link was returned.")
         }
@@ -39,5 +35,16 @@ struct AppStoreConnectPageMiddleware: ClientMiddleware {
         var request = request
         request.path = target.percentEncodedPath + (target.percentEncodedQuery.map { "?\($0)" } ?? "")
         return try await next(request, body, baseURL)
+    }
+
+    private func scope(of url: URLComponents) -> [URLQueryItem] {
+        (url.queryItems ?? []).filter { item in
+            item.name.hasPrefix("filter[") || item.name == "include" || item.name == "sort"
+        }.map { item in
+            // Apple may reorder included relationships on later pages. Sort priority must stay intact.
+            guard item.name == "include", let value = item.value else { return item }
+            let relationships = value.split(separator: ",", omittingEmptySubsequences: false)
+            return URLQueryItem(name: item.name, value: relationships.sorted().joined(separator: ","))
+        }.sorted { $0.name < $1.name }
     }
 }

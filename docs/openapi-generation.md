@@ -58,6 +58,11 @@ relationship and its paginated `territoryAvailabilities` collection. It
 requests territory linkage and the explicit availability flag, independently
 of release status or subscription availability.
 
+The subscription reader uses seven GET operations. It follows the app's
+groups, filtered subscriptions, group and product localizations, subscription
+availability, available territories and prices. Price requests include
+territories and subscription price points. No subscription writes are generated.
+
 The two app-scoped beta feedback collection operations support read-only
 candidate-build inspection; feedback deletion is not generated. Screenshot feedback
 carries its image locations in those collection responses, so exporting screenshots

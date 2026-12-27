@@ -337,6 +337,23 @@ are separate checks. A verified empty set has zero returned territories.
 An inaccessible or missing resource (including HTTP 404) leaves coverage
 unverified and fails the call. No distribution settings are changed.
 
+## Subscription status
+
+Run `apogee subscription-status --product-id example.monthly --output json`
+with a configured app or an explicit `--app-id` or `--bundle-id`. The MCP
+tool is `subscription-status` with `product_id` and the same app selection.
+The lookup requires one exact match across all subscription groups.
+JSON includes localized values, available territories and all price records
+returned by Apple, including any scheduled prices. Keep this output private.
+
+The subscription period and each price's payment plan are separate.
+For example, an ordinary monthly subscription can have a `ONE_MONTH`
+period and `UPFRONT` payment. Apple uses `MONTHLY` for monthly installments
+on a 12-month commitment. See
+[Apple's subscription pricing guide](https://developer.apple.com/documentation/appstoreconnectapi/configuring-subscription-prices-across-territories).
+The report neither changes prices nor predicts future currency adjustments.
+Product state alone cannot establish review readiness or purchase and restore behavior.
+
 ## CLI Examples
 
 The examples below use the direct `apogee` executable. When using the SwiftPM

@@ -11,6 +11,7 @@ struct ApogeeCommand: AsyncParsableCommand {
         subcommands: [
             ReleaseStatusCommand.self,
             AppAvailabilityCommand.self,
+            SubscriptionStatusCommand.self,
             BuildFeedbackCommand.self,
             ReadMetadata.self,
             CreateVersion.self,

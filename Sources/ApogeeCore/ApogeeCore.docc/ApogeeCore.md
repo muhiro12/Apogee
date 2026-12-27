@@ -24,6 +24,8 @@ See <doc:UsingReleaseAutomation> for execution, errors, and transport boundaries
 - ``Platform``
 - ``AppAvailability``
 - ``AppAvailabilityError``
+- ``SubscriptionStatus``
+- ``SubscriptionStatusError``
 - ``ReleaseStatus``
 - ``VersionReleasePolicy``
 - ``VersionSettingsPatch``

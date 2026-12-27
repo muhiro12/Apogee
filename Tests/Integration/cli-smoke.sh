@@ -109,6 +109,8 @@ assert_json_failure validate-metadata --metadata-path "$temporary_directory/empt
 assert_json_failure validate-metadata --output invalid
 assert_json_failure release-status --version 1.0 --all-platforms --platform IOS --output json
 assert_json_failure doctor --apply
+assert_json_failure subscription-status --app-id example --product-id example.monthly --apply
+grep -q "Unknown option '--apply'" "$temporary_directory/failure-stderr.txt"
 if env -i ASC_KEY_ID=example ASC_ISSUER_ID=example ASC_PRIVATE_KEY_PATH="$temporary_directory/private-sentinel.p8" \
     "$binary" doctor --check-remote --app-id example --output json \
     > "$temporary_directory/doctor-out.txt" 2> "$temporary_directory/doctor-error.txt"; then

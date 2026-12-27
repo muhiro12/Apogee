@@ -51,6 +51,9 @@ struct MCPReleaseTool: Sendable {
                                         allowApply: allowApply, automation: automation)
             },
             .init(AppAvailabilityCommand.self, lookup),
+            .init(SubscriptionStatusCommand.self, lookup + [
+                .init("product_id", "Exact subscription product ID.", required: true),
+            ]),
             .init(ReleaseStatusCommand.self, version + [
                 .flag("all_platforms", "Check all supported platforms. Omit platform when enabled."),
             ]),
@@ -204,6 +207,7 @@ extension MCPRemoteCommand {
 }
 
 extension AppAvailabilityCommand: MCPRemoteCommand {}
+extension SubscriptionStatusCommand: MCPRemoteCommand {}
 extension ReleaseStatusCommand: MCPRemoteCommand {}
 extension BuildFeedbackCommand: MCPRemoteCommand {}
 extension CreateVersion: MCPRemoteCommand {}

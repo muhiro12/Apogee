@@ -112,6 +112,8 @@ func webhookSyncVerifiesSuccessfulMutationsWithSparseResponses(updatesExisting: 
     "http://api.appstoreconnect.apple.com/v1/apps?filter%5BbundleId%5D=com.example.app",
     "https://api.appstoreconnect.apple.com/v1/webhooks",
     "https://api.appstoreconnect.apple.com/v1/apps?cursor=unfiltered",
+    "https://api.appstoreconnect.apple.com/v1/apps?filter%5BbundleId%5D=com.example.app&filter%5BbundleId%5D=other",
+    "https://api.appstoreconnect.apple.com/v1/apps?filter%5BbundleId%5D=com.example.app&sort=name",
 ])
 func paginationRejectsUnsafeLinksBeforeSending(next: String) async throws {
     let transport = StubTransport { _, _, _ in

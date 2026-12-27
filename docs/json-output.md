@@ -1,6 +1,7 @@
 # JSON command results
 
-Use `--output json` for `doctor`, `app-availability`, `release-status` and plan results without
+Use `--output json` for `doctor`, `app-availability`, `subscription-status`,
+`release-status` and plan results without
 parsing the human renderer. `--output text` remains the default for those commands.
 This includes `validate-metadata`, `create-version`, `update-release-notes`,
 `update-metadata`, `attach-build`, `update-screenshots`, `submit-for-review`, and
@@ -62,7 +63,7 @@ using the payload, and fail closed on unrecognized modes or action kinds.
 
 | Field | Meaning |
 | --- | --- |
-| `kind` | `app-availability`, `diagnostics`, `release-status`, `release-statuses`, or `release-plan` |
+| `kind` | `app-availability`, `subscription-status`, `diagnostics`, `release-status`, `release-statuses`, or `release-plan` |
 | `command` | The invoked command name |
 | `mode` | `read-only` for status; `local` for offline validation; `dry-run` or `apply` for remote plans |
 | `requestedTarget` | Effective lookup after CLI/configuration precedence: nullable `appID`, `bundleID`, `version`, and `platform`. Only the selected app lookup is populated. Null for local validation. |
@@ -84,6 +85,24 @@ explicitly observed territory identifiers. Both can be empty.
 Unverified coverage fails with no JSON output. For HTTP failures the
 diagnostic includes the status and bounded Apple error codes when available,
 without the response body, titles or details.
+
+### Subscription status
+
+`subscription-status` is read-only. `requestedTarget.productID` identifies
+one existing product within the selected app. The version is null.
+`group` contains `id`, `referenceName` and `localizations`. `subscription`
+contains `id`, `productID`, `name`, `state`, `subscriptionPeriod`,
+`localizations`, `availableInNewTerritories`, `availableTerritories` and `prices`.
+Each localization has `id`, `locale`, `name`, `state`, `customAppName`
+(group only) and `description` (product only). Missing optional values are null.
+
+Available territory codes are sorted independently of price records.
+Each price contains `id`, `territory`, `pricePointID`, `currency`,
+`customerPrice` (Apple's decimal string), `planType`, `startDate` and
+`preserved`. Records are sorted by territory, start date (null first) and ID.
+Multiple records may share a territory. No record is inferred to be current
+from its position. An inaccessible relationship, a missing price point or
+incomplete pagination fails the command without a partial report.
 
 ### Diagnostics
 
