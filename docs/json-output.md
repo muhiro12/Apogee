@@ -3,7 +3,7 @@
 Use `--output json` for `doctor`, `app-availability`, `subscription-status`,
 `release-status` and plan results without
 parsing the human renderer. `--output text` remains the default for those commands.
-This includes `validate-metadata`, `create-version`, `update-release-notes`,
+This includes `create-subscription`, `sync-subscription`, `validate-metadata`, `create-version`, `update-release-notes`,
 `update-metadata`, `attach-build`, `update-screenshots`, `submit-for-review`, and
 `sync-webhooks`. `read-metadata` keeps its existing JSON
 [snapshot format](metadata-snapshots.md) and `--save-to` behavior.

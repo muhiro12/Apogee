@@ -31,6 +31,7 @@ struct MCPReleaseTool: Sendable {
             .init("plan_token", "Confirmation token from the matching dry run."),
         ] : []
         let metadata = Field.path("metadata_path", "Directory of localized metadata.", required: configuration == nil)
+        let subscription = lookup + [.path("config", "Subscription JSON file.", required: true)] + apply
         let plan = version + apply
         let screenshots: [Field] = [
             .path("screenshots_path", "Directory of localized screenshots.", required: configuration == nil),
@@ -54,6 +55,10 @@ struct MCPReleaseTool: Sendable {
             .init(SubscriptionStatusCommand.self, lookup + [
                 .init("product_id", "Exact subscription product ID.", required: true),
             ]),
+            .init(CreateSubscription.self, subscription + (allowApply ? [
+                .init("plan_token", "Confirmation token from the matching dry run."),
+            ] : [])),
+            .init(SyncSubscription.self, subscription + destructive),
             .init(ReleaseStatusCommand.self, version + [
                 .flag("all_platforms", "Check all supported platforms. Omit platform when enabled."),
             ]),
@@ -208,6 +213,8 @@ extension MCPRemoteCommand {
 
 extension AppAvailabilityCommand: MCPRemoteCommand {}
 extension SubscriptionStatusCommand: MCPRemoteCommand {}
+extension CreateSubscription: MCPRemoteCommand {}
+extension SyncSubscription: MCPRemoteCommand {}
 extension ReleaseStatusCommand: MCPRemoteCommand {}
 extension BuildFeedbackCommand: MCPRemoteCommand {}
 extension CreateVersion: MCPRemoteCommand {}

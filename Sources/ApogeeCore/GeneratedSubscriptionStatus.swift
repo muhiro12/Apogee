@@ -4,7 +4,10 @@ import Foundation
 extension GeneratedAppStoreConnectAPI: SubscriptionStatusAPI {
     func subscriptionStatus(app: AppStoreConnectApp, productID: String) async throws -> SubscriptionStatus {
         try await perform(operation: "subscription status") {
-            let (group, product) = try await subscription(appID: app.id, productID: productID)
+            let groups = try await subscriptionGroups(appID: app.id)
+            guard let (group, product) = try await subscription(in: groups, productID: productID) else {
+                throw SubscriptionStatusError.notFound
+            }
             let groupLocales = try await groupLocalizations(groupID: group.id)
             let locales = try await subscriptionLocalizations(subscriptionID: product.id)
             let (future, territories) = try await subscriptionAvailability(product)
@@ -19,9 +22,7 @@ extension GeneratedAppStoreConnectAPI: SubscriptionStatusAPI {
         }
     }
 
-    private func subscription(
-        appID: String, productID: String
-    ) async throws -> (Components.Schemas.SubscriptionGroup, Components.Schemas.Subscription) {
+    func subscriptionGroups(appID: String) async throws -> [Components.Schemas.SubscriptionGroup] {
         let groups: [Components.Schemas.SubscriptionGroup] = try await allPages { client in
             let page = try await client.apps_subscriptionGroups_getToManyRelated(.init(
                 path: .init(id: appID), query: .init(limit: 200)
@@ -30,12 +31,24 @@ extension GeneratedAppStoreConnectAPI: SubscriptionStatusAPI {
             return (response.data, response.links.next, response.meta)
         }
         try validateIdentifiers(groups.map(\.id))
+        return groups
+    }
+
+    func subscription(
+        in groups: [Components.Schemas.SubscriptionGroup], productID: String
+    ) async throws -> (Components.Schemas.SubscriptionGroup, Components.Schemas.Subscription)? {
         var match: (Components.Schemas.SubscriptionGroup, Components.Schemas.Subscription)?
         for group in groups {
             let products: [Components.Schemas.Subscription] = try await allPages { client in
                 let page = try await client.subscriptionGroups_subscriptions_getToManyRelated(.init(
                     path: .init(id: group.id),
-                    query: .init(filter_lbrack_productId_rbrack_: [productID], limit: 200)
+                    query: .init(
+                        filter_lbrack_productId_rbrack_: [productID],
+                        fields_lbrack_subscriptions_rbrack_: [
+                            .name, .productId, .state, .subscriptionPeriod, .multiSeatStatus, .group, .subscriptionAvailability,
+                        ],
+                        limit: 200
+                    )
                 ))
                 let response = try page.ok.body.json
                 return (response.data, response.links.next, response.meta)
@@ -49,11 +62,10 @@ extension GeneratedAppStoreConnectAPI: SubscriptionStatusAPI {
                 match = (group, product)
             }
         }
-        guard let match else { throw SubscriptionStatusError.notFound }
         return match
     }
 
-    private func groupLocalizations(groupID: String) async throws -> [SubscriptionStatus.Localization] {
+    func groupLocalizations(groupID: String) async throws -> [SubscriptionStatus.Localization] {
         let rows: [Components.Schemas.SubscriptionGroupLocalization] = try await allPages { client in
             let page = try await client.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated(.init(
                 path: .init(id: groupID), query: .init(limit: 200)
@@ -69,7 +81,7 @@ extension GeneratedAppStoreConnectAPI: SubscriptionStatusAPI {
         })
     }
 
-    private func subscriptionLocalizations(subscriptionID: String) async throws -> [SubscriptionStatus.Localization] {
+    func subscriptionLocalizations(subscriptionID: String) async throws -> [SubscriptionStatus.Localization] {
         let rows: [Components.Schemas.SubscriptionLocalization] = try await allPages { client in
             let page = try await client.subscriptions_subscriptionLocalizations_getToManyRelated(.init(
                 path: .init(id: subscriptionID), query: .init(limit: 200)
@@ -114,10 +126,16 @@ extension GeneratedAppStoreConnectAPI: SubscriptionStatusAPI {
         return (availability.attributes?.availableInNewTerritories, territories.sorted())
     }
 
-    private func subscriptionPrices(subscriptionID: String) async throws -> [SubscriptionStatus.Price] {
+    func subscriptionPrices(
+        subscriptionID: String, territory: String? = nil, checkTiers: Bool = false
+    ) async throws -> [SubscriptionStatus.Price] {
         let prices: [SubscriptionStatus.Price] = try await allPages { client in
             let page = try await client.subscriptions_prices_getToManyRelated(.init(
-                path: .init(id: subscriptionID), query: .init(limit: 200, include: [.territory, .subscriptionPricePoint])
+                path: .init(id: subscriptionID),
+                query: .init(filter_lbrack_territory_rbrack_: territory.map { [$0] },
+                             limit: 200, include: checkTiers
+                                ? [.territory, .subscriptionPricePoint, .additionalPriceTiers]
+                                : [.territory, .subscriptionPricePoint])
             ))
             let response = try page.ok.body.json
             return (try priceRecords(response), response.links.next, response.meta)
@@ -133,6 +151,8 @@ extension GeneratedAppStoreConnectAPI: SubscriptionStatusAPI {
         var points: [String: (amount: String, territory: String?)] = [:]
         for included in page.included ?? [] {
             switch included {
+            case .subscriptionPriceTiers:
+                throw SubscriptionSyncFailure("Volume pricing tiers are not supported.")
             case .territories(let territory):
                 guard territory.id.wholeMatch(of: #/[A-Z]{3}/#) != nil,
                       let currency = territory.attributes?.currency, currency.wholeMatch(of: #/[A-Z]{3}/#) != nil,
@@ -149,6 +169,10 @@ extension GeneratedAppStoreConnectAPI: SubscriptionStatusAPI {
             }
         }
         return try page.data.map { row in
+            if let tiers = row.relationships?.additionalPriceTiers,
+               tiers.data?.isEmpty == false || (tiers.meta?.paging.total ?? 0) > 0 {
+                throw SubscriptionSyncFailure("Volume pricing tiers are not supported.")
+            }
             guard let territory = row.relationships?.territory?.data?.id, let currency = currencies[territory],
                   let pointID = row.relationships?.subscriptionPricePoint?.data?.id, let point = points[pointID] else {
                 throw SubscriptionStatusError.incompleteInventory

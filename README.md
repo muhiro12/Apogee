@@ -40,6 +40,7 @@ Supported operations include:
 - Description, keywords, promotional text, support URL, and marketing URL updates
 - Verified screenshot registration and replacement with private recovery originals
 - Explicit copyright and version release-policy updates
+- [Monthly subscription setup and regional price changes](docs/subscriptions.md)
 - Build attachment
 - Review submission with dry-run and read-back verification
 - Webhook create/update sync with read-back verification, with destructive
@@ -339,12 +340,19 @@ unverified and fails the call. No distribution settings are changed.
 
 ## Subscription status
 
+Use [monthly subscription setup](docs/subscriptions.md) to create a group
+and product, configure localized values and sales territories, or schedule
+price changes. Preview `create-subscription` and `sync-subscription` separately.
+A changing apply requires the matching dry-run token.
+
 Run `apogee subscription-status --product-id example.monthly --output json`
 with a configured app or an explicit `--app-id` or `--bundle-id`. The MCP
 tool is `subscription-status` with `product_id` and the same app selection.
 The lookup requires one exact match across all subscription groups.
 JSON includes localized values, available territories and all price records
-returned by Apple, including any scheduled prices. Keep this output private.
+returned by Apple, including any scheduled prices. If the response contains
+volume pricing tiers, the report fails because a single base price would
+omit those tiers. Keep this output private.
 
 The subscription period and each price's payment plan are separate.
 For example, an ordinary monthly subscription can have a `ONE_MONTH`

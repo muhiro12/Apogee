@@ -49,9 +49,13 @@ with tempfile.TemporaryDirectory() as directory:
             tools = exchange("tools/list", {}, 2)["result"]["tools"]
             version = subprocess.check_output([binary, "--version"], text=True, env={}).strip()
             assert version and hello["serverInfo"]["version"] == version
-            assert len(tools) == 15
+            assert len(tools) == 17
             subscription = next(tool for tool in tools if tool["name"] == "subscription-status")
             assert "product_id" in subscription["inputSchema"]["required"]
+            for name in ("create-subscription", "sync-subscription"):
+                schema = next(tool["inputSchema"] for tool in tools if tool["name"] == name)
+                assert "config" in schema["required"]
+                assert not {"apply", "plan_token", "allow_destructive"}.intersection(schema["properties"])
             report = exchange("tools/call", {"name": "doctor"}, 7)["result"]["structuredContent"]
             assert report["apogeeVersion"] == version
             assert report["configuration"] == "shared" and report["credentials"] == "missing"

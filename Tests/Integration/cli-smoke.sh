@@ -8,6 +8,11 @@ temporary_directory="$(mktemp -d)"
 trap 'rm -rf "$temporary_directory"' EXIT
 
 "$binary" --help > "$temporary_directory/help.txt"
+for command in create-subscription sync-subscription; do
+    "$binary" "$command" --help > "$temporary_directory/$command-help.txt"
+    grep -q -- '--config' "$temporary_directory/$command-help.txt"
+    grep -q -- '--plan-token' "$temporary_directory/$command-help.txt"
+done
 "$binary" release-status --help > "$temporary_directory/status-help.txt"
 "$binary" read-metadata --help > "$temporary_directory/metadata-help.txt"
 "$binary" update-screenshots --help > "$temporary_directory/screenshots-help.txt"
@@ -109,6 +114,8 @@ assert_json_failure validate-metadata --metadata-path "$temporary_directory/empt
 assert_json_failure validate-metadata --output invalid
 assert_json_failure release-status --version 1.0 --all-platforms --platform IOS --output json
 assert_json_failure doctor --apply
+assert_json_failure sync-subscription --config example.json --dry-run --apply
+assert_json_failure create-subscription --app-id example --apply
 assert_json_failure subscription-status --app-id example --product-id example.monthly --apply
 grep -q "Unknown option '--apply'" "$temporary_directory/failure-stderr.txt"
 if env -i ASC_KEY_ID=example ASC_ISSUER_ID=example ASC_PRIVATE_KEY_PATH="$temporary_directory/private-sentinel.p8" \

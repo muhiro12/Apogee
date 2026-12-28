@@ -161,6 +161,12 @@ adapter. Other adapters receive `SubscriptionStatusError.unsupportedAdapter`.
 A missing or ambiguous product fails the lookup. Collection failures and
 missing price relationships cannot produce a partial result.
 
+`ReleaseAutomation.createSubscription(appLookup:configuration:options:)` and
+`syncSubscription(appLookup:configuration:options:)` require the generated adapter.
+Pass the [subscription JSON](subscriptions.md) as `Data`. Changing applies
+require a matching dry-run token. Decreases and territory removals also
+require explicit destructive confirmation.
+
 Direct `AppStoreConnectAPI` mutation methods write immediately. They do not
 apply the CLI's dry-run or confirmation gates. Custom adapters must return every
 page, preserve unknown optional state and complete-or-nil review item linkage,
@@ -238,6 +244,8 @@ hashing, human rendering, or confirmation tokens.
 | `doctor` | Lookup, `--version`, `--metadata-path`, `--check-remote`, `--output` | Local diagnostics with an optional remote app read |
 | `validate-metadata` | `--version`, `--metadata-path`, `--release-notes-only` | Local-only validation |
 | `build-feedback` | Lookup, `--version`, `--build-version`, `--platform`, `--output`, `--export-path` | Remote feedback reads; artifacts download only into an explicit private destination |
+| `create-subscription` | Lookup, mode, `--config`, `--plan-token` | Create or reuse a monthly subscription group and product only |
+| `sync-subscription` | Lookup, mode, `--config`, `--plan-token`, `--allow-destructive` | Configure a monthly subscription and verify its regional prices |
 | `subscription-status` | Lookup, `--product-id` | Read one existing subscription across the selected app's groups |
 | `app-availability` | Lookup | Read app distribution territories without selecting a platform or version |
 | `release-status` | Lookup, `--version`, `--platform` or `--all-platforms` | Remote read only |

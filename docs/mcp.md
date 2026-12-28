@@ -72,6 +72,16 @@ For `release-status`, pass `all_platforms: true` and omit `platform` to check
 one version across all supported platforms. Inspect each result and the
 list of missing platforms separately.
 
+## Monthly subscriptions
+
+Call `create-subscription` or `sync-subscription` with the absolute path to
+the [subscription JSON](subscriptions.md) in `config` and the usual app
+selection. Preview each step separately. On a write-enabled server, pass
+`apply: true` with the corresponding `plan_token` after approval.
+A decrease requires `allowDecreases` in the file. For decreases and territory
+removals also supply `allow_destructive: true`. The server cannot override
+conflicting schedules or raise existing subscribers' prices.
+
 ## Plan and apply
 
 The [release operations](public-api.md#cli-and-configuration) use their

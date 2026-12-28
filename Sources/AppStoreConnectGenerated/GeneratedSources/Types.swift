@@ -131,12 +131,54 @@ package protocol APIProtocol: Sendable {
     /// - Remark: HTTP `GET /v1/subscriptionAvailabilities/{id}/availableTerritories`.
     /// - Remark: Generated from `#/paths//v1/subscriptionAvailabilities/{id}/availableTerritories/get(subscriptionAvailabilities_availableTerritories_getToManyRelated)`.
     func subscriptionAvailabilities_availableTerritories_getToManyRelated(_ input: Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Input) async throws -> Operations.subscriptionAvailabilities_availableTerritories_getToManyRelated.Output
+    /// - Remark: HTTP `POST /v1/subscriptionGroupLocalizations`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionGroupLocalizations/post(subscriptionGroupLocalizations_createInstance)`.
+    func subscriptionGroupLocalizations_createInstance(_ input: Operations.subscriptionGroupLocalizations_createInstance.Input) async throws -> Operations.subscriptionGroupLocalizations_createInstance.Output
+    /// - Remark: HTTP `PATCH /v1/subscriptionGroupLocalizations/{id}`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionGroupLocalizations/{id}/patch(subscriptionGroupLocalizations_updateInstance)`.
+    func subscriptionGroupLocalizations_updateInstance(_ input: Operations.subscriptionGroupLocalizations_updateInstance.Input) async throws -> Operations.subscriptionGroupLocalizations_updateInstance.Output
+    /// - Remark: HTTP `POST /v1/subscriptionGroups`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionGroups/post(subscriptionGroups_createInstance)`.
+    func subscriptionGroups_createInstance(_ input: Operations.subscriptionGroups_createInstance.Input) async throws -> Operations.subscriptionGroups_createInstance.Output
     /// - Remark: HTTP `GET /v1/subscriptionGroups/{id}/subscriptionGroupLocalizations`.
     /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/get(subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated)`.
     func subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated(_ input: Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Input) async throws -> Operations.subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated.Output
     /// - Remark: HTTP `GET /v1/subscriptionGroups/{id}/subscriptions`.
     /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptions/get(subscriptionGroups_subscriptions_getToManyRelated)`.
     func subscriptionGroups_subscriptions_getToManyRelated(_ input: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input) async throws -> Operations.subscriptionGroups_subscriptions_getToManyRelated.Output
+    /// - Remark: HTTP `POST /v1/subscriptionLocalizations`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionLocalizations/post(subscriptionLocalizations_createInstance)`.
+    func subscriptionLocalizations_createInstance(_ input: Operations.subscriptionLocalizations_createInstance.Input) async throws -> Operations.subscriptionLocalizations_createInstance.Output
+    /// - Remark: HTTP `PATCH /v1/subscriptionLocalizations/{id}`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionLocalizations/{id}/patch(subscriptionLocalizations_updateInstance)`.
+    func subscriptionLocalizations_updateInstance(_ input: Operations.subscriptionLocalizations_updateInstance.Input) async throws -> Operations.subscriptionLocalizations_updateInstance.Output
+    /// - Remark: HTTP `POST /v1/subscriptionPlanAvailabilities`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/post(subscriptionPlanAvailabilities_createInstance)`.
+    func subscriptionPlanAvailabilities_createInstance(_ input: Operations.subscriptionPlanAvailabilities_createInstance.Input) async throws -> Operations.subscriptionPlanAvailabilities_createInstance.Output
+    /// - Remark: HTTP `PATCH /v1/subscriptionPlanAvailabilities/{id}`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/{id}/patch(subscriptionPlanAvailabilities_updateInstance)`.
+    func subscriptionPlanAvailabilities_updateInstance(_ input: Operations.subscriptionPlanAvailabilities_updateInstance.Input) async throws -> Operations.subscriptionPlanAvailabilities_updateInstance.Output
+    /// - Remark: HTTP `GET /v1/subscriptionPlanAvailabilities/{id}/availableTerritories`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/{id}/availableTerritories/get(subscriptionPlanAvailabilities_availableTerritories_getToManyRelated)`.
+    func subscriptionPlanAvailabilities_availableTerritories_getToManyRelated(_ input: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Input) async throws -> Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output
+    /// - Remark: HTTP `POST /v1/subscriptionPriceChangePreviews`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionPriceChangePreviews/post(subscriptionPriceChangePreviews_createInstance)`.
+    func subscriptionPriceChangePreviews_createInstance(_ input: Operations.subscriptionPriceChangePreviews_createInstance.Input) async throws -> Operations.subscriptionPriceChangePreviews_createInstance.Output
+    /// - Remark: HTTP `GET /v1/subscriptionPricePoints/{id}/equalizations`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionPricePoints/{id}/equalizations/get(subscriptionPricePoints_equalizations_getToManyRelated)`.
+    func subscriptionPricePoints_equalizations_getToManyRelated(_ input: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Input) async throws -> Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output
+    /// - Remark: HTTP `POST /v1/subscriptionPrices`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionPrices/post(subscriptionPrices_createInstance)`.
+    func subscriptionPrices_createInstance(_ input: Operations.subscriptionPrices_createInstance.Input) async throws -> Operations.subscriptionPrices_createInstance.Output
+    /// - Remark: HTTP `POST /v1/subscriptions`.
+    /// - Remark: Generated from `#/paths//v1/subscriptions/post(subscriptions_createInstance)`.
+    func subscriptions_createInstance(_ input: Operations.subscriptions_createInstance.Input) async throws -> Operations.subscriptions_createInstance.Output
+    /// - Remark: HTTP `GET /v1/subscriptions/{id}/planAvailabilities`.
+    /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/planAvailabilities/get(subscriptions_planAvailabilities_getToManyRelated)`.
+    func subscriptions_planAvailabilities_getToManyRelated(_ input: Operations.subscriptions_planAvailabilities_getToManyRelated.Input) async throws -> Operations.subscriptions_planAvailabilities_getToManyRelated.Output
+    /// - Remark: HTTP `GET /v1/subscriptions/{id}/pricePoints`.
+    /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/pricePoints/get(subscriptions_pricePoints_getToManyRelated)`.
+    func subscriptions_pricePoints_getToManyRelated(_ input: Operations.subscriptions_pricePoints_getToManyRelated.Input) async throws -> Operations.subscriptions_pricePoints_getToManyRelated.Output
     /// - Remark: HTTP `GET /v1/subscriptions/{id}/prices`.
     /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/prices/get(subscriptions_prices_getToManyRelated)`.
     func subscriptions_prices_getToManyRelated(_ input: Operations.subscriptions_prices_getToManyRelated.Input) async throws -> Operations.subscriptions_prices_getToManyRelated.Output
@@ -656,6 +698,41 @@ extension APIProtocol {
             headers: headers
         ))
     }
+    /// - Remark: HTTP `POST /v1/subscriptionGroupLocalizations`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionGroupLocalizations/post(subscriptionGroupLocalizations_createInstance)`.
+    package func subscriptionGroupLocalizations_createInstance(
+        headers: Operations.subscriptionGroupLocalizations_createInstance.Input.Headers = .init(),
+        body: Operations.subscriptionGroupLocalizations_createInstance.Input.Body
+    ) async throws -> Operations.subscriptionGroupLocalizations_createInstance.Output {
+        try await subscriptionGroupLocalizations_createInstance(Operations.subscriptionGroupLocalizations_createInstance.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// - Remark: HTTP `PATCH /v1/subscriptionGroupLocalizations/{id}`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionGroupLocalizations/{id}/patch(subscriptionGroupLocalizations_updateInstance)`.
+    package func subscriptionGroupLocalizations_updateInstance(
+        path: Operations.subscriptionGroupLocalizations_updateInstance.Input.Path,
+        headers: Operations.subscriptionGroupLocalizations_updateInstance.Input.Headers = .init(),
+        body: Operations.subscriptionGroupLocalizations_updateInstance.Input.Body
+    ) async throws -> Operations.subscriptionGroupLocalizations_updateInstance.Output {
+        try await subscriptionGroupLocalizations_updateInstance(Operations.subscriptionGroupLocalizations_updateInstance.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// - Remark: HTTP `POST /v1/subscriptionGroups`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionGroups/post(subscriptionGroups_createInstance)`.
+    package func subscriptionGroups_createInstance(
+        headers: Operations.subscriptionGroups_createInstance.Input.Headers = .init(),
+        body: Operations.subscriptionGroups_createInstance.Input.Body
+    ) async throws -> Operations.subscriptionGroups_createInstance.Output {
+        try await subscriptionGroups_createInstance(Operations.subscriptionGroups_createInstance.Input(
+            headers: headers,
+            body: body
+        ))
+    }
     /// - Remark: HTTP `GET /v1/subscriptionGroups/{id}/subscriptionGroupLocalizations`.
     /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/get(subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated)`.
     package func subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated(
@@ -677,6 +754,139 @@ extension APIProtocol {
         headers: Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Headers = .init()
     ) async throws -> Operations.subscriptionGroups_subscriptions_getToManyRelated.Output {
         try await subscriptionGroups_subscriptions_getToManyRelated(Operations.subscriptionGroups_subscriptions_getToManyRelated.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// - Remark: HTTP `POST /v1/subscriptionLocalizations`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionLocalizations/post(subscriptionLocalizations_createInstance)`.
+    package func subscriptionLocalizations_createInstance(
+        headers: Operations.subscriptionLocalizations_createInstance.Input.Headers = .init(),
+        body: Operations.subscriptionLocalizations_createInstance.Input.Body
+    ) async throws -> Operations.subscriptionLocalizations_createInstance.Output {
+        try await subscriptionLocalizations_createInstance(Operations.subscriptionLocalizations_createInstance.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// - Remark: HTTP `PATCH /v1/subscriptionLocalizations/{id}`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionLocalizations/{id}/patch(subscriptionLocalizations_updateInstance)`.
+    package func subscriptionLocalizations_updateInstance(
+        path: Operations.subscriptionLocalizations_updateInstance.Input.Path,
+        headers: Operations.subscriptionLocalizations_updateInstance.Input.Headers = .init(),
+        body: Operations.subscriptionLocalizations_updateInstance.Input.Body
+    ) async throws -> Operations.subscriptionLocalizations_updateInstance.Output {
+        try await subscriptionLocalizations_updateInstance(Operations.subscriptionLocalizations_updateInstance.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// - Remark: HTTP `POST /v1/subscriptionPlanAvailabilities`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/post(subscriptionPlanAvailabilities_createInstance)`.
+    package func subscriptionPlanAvailabilities_createInstance(
+        headers: Operations.subscriptionPlanAvailabilities_createInstance.Input.Headers = .init(),
+        body: Operations.subscriptionPlanAvailabilities_createInstance.Input.Body
+    ) async throws -> Operations.subscriptionPlanAvailabilities_createInstance.Output {
+        try await subscriptionPlanAvailabilities_createInstance(Operations.subscriptionPlanAvailabilities_createInstance.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// - Remark: HTTP `PATCH /v1/subscriptionPlanAvailabilities/{id}`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/{id}/patch(subscriptionPlanAvailabilities_updateInstance)`.
+    package func subscriptionPlanAvailabilities_updateInstance(
+        path: Operations.subscriptionPlanAvailabilities_updateInstance.Input.Path,
+        headers: Operations.subscriptionPlanAvailabilities_updateInstance.Input.Headers = .init(),
+        body: Operations.subscriptionPlanAvailabilities_updateInstance.Input.Body
+    ) async throws -> Operations.subscriptionPlanAvailabilities_updateInstance.Output {
+        try await subscriptionPlanAvailabilities_updateInstance(Operations.subscriptionPlanAvailabilities_updateInstance.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// - Remark: HTTP `GET /v1/subscriptionPlanAvailabilities/{id}/availableTerritories`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/{id}/availableTerritories/get(subscriptionPlanAvailabilities_availableTerritories_getToManyRelated)`.
+    package func subscriptionPlanAvailabilities_availableTerritories_getToManyRelated(
+        path: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Input.Path,
+        query: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Input.Query = .init(),
+        headers: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Input.Headers = .init()
+    ) async throws -> Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output {
+        try await subscriptionPlanAvailabilities_availableTerritories_getToManyRelated(Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// - Remark: HTTP `POST /v1/subscriptionPriceChangePreviews`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionPriceChangePreviews/post(subscriptionPriceChangePreviews_createInstance)`.
+    package func subscriptionPriceChangePreviews_createInstance(
+        headers: Operations.subscriptionPriceChangePreviews_createInstance.Input.Headers = .init(),
+        body: Operations.subscriptionPriceChangePreviews_createInstance.Input.Body
+    ) async throws -> Operations.subscriptionPriceChangePreviews_createInstance.Output {
+        try await subscriptionPriceChangePreviews_createInstance(Operations.subscriptionPriceChangePreviews_createInstance.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// - Remark: HTTP `GET /v1/subscriptionPricePoints/{id}/equalizations`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionPricePoints/{id}/equalizations/get(subscriptionPricePoints_equalizations_getToManyRelated)`.
+    package func subscriptionPricePoints_equalizations_getToManyRelated(
+        path: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Input.Path,
+        query: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Input.Query = .init(),
+        headers: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Input.Headers = .init()
+    ) async throws -> Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output {
+        try await subscriptionPricePoints_equalizations_getToManyRelated(Operations.subscriptionPricePoints_equalizations_getToManyRelated.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// - Remark: HTTP `POST /v1/subscriptionPrices`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionPrices/post(subscriptionPrices_createInstance)`.
+    package func subscriptionPrices_createInstance(
+        headers: Operations.subscriptionPrices_createInstance.Input.Headers = .init(),
+        body: Operations.subscriptionPrices_createInstance.Input.Body
+    ) async throws -> Operations.subscriptionPrices_createInstance.Output {
+        try await subscriptionPrices_createInstance(Operations.subscriptionPrices_createInstance.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// - Remark: HTTP `POST /v1/subscriptions`.
+    /// - Remark: Generated from `#/paths//v1/subscriptions/post(subscriptions_createInstance)`.
+    package func subscriptions_createInstance(
+        headers: Operations.subscriptions_createInstance.Input.Headers = .init(),
+        body: Operations.subscriptions_createInstance.Input.Body
+    ) async throws -> Operations.subscriptions_createInstance.Output {
+        try await subscriptions_createInstance(Operations.subscriptions_createInstance.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// - Remark: HTTP `GET /v1/subscriptions/{id}/planAvailabilities`.
+    /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/planAvailabilities/get(subscriptions_planAvailabilities_getToManyRelated)`.
+    package func subscriptions_planAvailabilities_getToManyRelated(
+        path: Operations.subscriptions_planAvailabilities_getToManyRelated.Input.Path,
+        query: Operations.subscriptions_planAvailabilities_getToManyRelated.Input.Query = .init(),
+        headers: Operations.subscriptions_planAvailabilities_getToManyRelated.Input.Headers = .init()
+    ) async throws -> Operations.subscriptions_planAvailabilities_getToManyRelated.Output {
+        try await subscriptions_planAvailabilities_getToManyRelated(Operations.subscriptions_planAvailabilities_getToManyRelated.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// - Remark: HTTP `GET /v1/subscriptions/{id}/pricePoints`.
+    /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/pricePoints/get(subscriptions_pricePoints_getToManyRelated)`.
+    package func subscriptions_pricePoints_getToManyRelated(
+        path: Operations.subscriptions_pricePoints_getToManyRelated.Input.Path,
+        query: Operations.subscriptions_pricePoints_getToManyRelated.Input.Query = .init(),
+        headers: Operations.subscriptions_pricePoints_getToManyRelated.Input.Headers = .init()
+    ) async throws -> Operations.subscriptions_pricePoints_getToManyRelated.Output {
+        try await subscriptions_pricePoints_getToManyRelated(Operations.subscriptions_pricePoints_getToManyRelated.Input(
             path: path,
             query: query,
             headers: headers
@@ -1091,6 +1301,13 @@ package enum Components {
                 }
                 /// - Remark: Generated from `#/components/schemas/App/attributes/contentRightsDeclaration`.
                 package var contentRightsDeclaration: Components.Schemas.App.attributesPayload.contentRightsDeclarationPayload?
+                /// - Remark: Generated from `#/components/schemas/App/attributes/groupPurchaseInvitationMode`.
+                @frozen package enum groupPurchaseInvitationModePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case APPLE_HOSTED = "APPLE_HOSTED"
+                    case DEVELOPER_HOSTED = "DEVELOPER_HOSTED"
+                }
+                /// - Remark: Generated from `#/components/schemas/App/attributes/groupPurchaseInvitationMode`.
+                package var groupPurchaseInvitationMode: Components.Schemas.App.attributesPayload.groupPurchaseInvitationModePayload?
                 /// - Remark: Generated from `#/components/schemas/App/attributes/isOrEverWasMadeForKids`.
                 package var isOrEverWasMadeForKids: Swift.Bool?
                 /// - Remark: Generated from `#/components/schemas/App/attributes/name`.
@@ -1115,6 +1332,7 @@ package enum Components {
                 ///   - accessibilityUrl:
                 ///   - bundleId:
                 ///   - contentRightsDeclaration:
+                ///   - groupPurchaseInvitationMode:
                 ///   - isOrEverWasMadeForKids:
                 ///   - name:
                 ///   - primaryLocale:
@@ -1128,6 +1346,7 @@ package enum Components {
                     accessibilityUrl: Swift.String? = nil,
                     bundleId: Swift.String? = nil,
                     contentRightsDeclaration: Components.Schemas.App.attributesPayload.contentRightsDeclarationPayload? = nil,
+                    groupPurchaseInvitationMode: Components.Schemas.App.attributesPayload.groupPurchaseInvitationModePayload? = nil,
                     isOrEverWasMadeForKids: Swift.Bool? = nil,
                     name: Swift.String? = nil,
                     primaryLocale: Swift.String? = nil,
@@ -1141,6 +1360,7 @@ package enum Components {
                     self.accessibilityUrl = accessibilityUrl
                     self.bundleId = bundleId
                     self.contentRightsDeclaration = contentRightsDeclaration
+                    self.groupPurchaseInvitationMode = groupPurchaseInvitationMode
                     self.isOrEverWasMadeForKids = isOrEverWasMadeForKids
                     self.name = name
                     self.primaryLocale = primaryLocale
@@ -1155,6 +1375,7 @@ package enum Components {
                     case accessibilityUrl
                     case bundleId
                     case contentRightsDeclaration
+                    case groupPurchaseInvitationMode
                     case isOrEverWasMadeForKids
                     case name
                     case primaryLocale
@@ -25136,6 +25357,8 @@ package enum Components {
                 case _type = "type"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/csv`.
+        package typealias csv = Swift.String
         /// - Remark: Generated from `#/components/schemas/DeviceConnectionType`.
         @frozen package enum DeviceConnectionType: String, Codable, Hashable, Sendable, CaseIterable {
             case WIFI = "WIFI"
@@ -29676,6 +29899,29 @@ package enum Components {
                 case links
                 case relationships
                 case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ProposedSubscriptionPriceTier`.
+        package struct ProposedSubscriptionPriceTier: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ProposedSubscriptionPriceTier/minQuantity`.
+            package var minQuantity: Swift.Int
+            /// - Remark: Generated from `#/components/schemas/ProposedSubscriptionPriceTier/subscriptionPricePointId`.
+            package var subscriptionPricePointId: Swift.String
+            /// Creates a new `ProposedSubscriptionPriceTier`.
+            ///
+            /// - Parameters:
+            ///   - minQuantity:
+            ///   - subscriptionPricePointId:
+            package init(
+                minQuantity: Swift.Int,
+                subscriptionPricePointId: Swift.String
+            ) {
+                self.minQuantity = minQuantity
+                self.subscriptionPricePointId = subscriptionPricePointId
+            }
+            package enum CodingKeys: String, CodingKey {
+                case minQuantity
+                case subscriptionPricePointId
             }
         }
         /// - Remark: Generated from `#/components/schemas/RelationshipLinks`.
@@ -34748,6 +34994,167 @@ package enum Components {
                 case links
             }
         }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest`.
+        package struct SubscriptionCreateRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data`.
+            package struct dataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data/attributes`.
+                package struct attributesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data/attributes/familySharable`.
+                    package var familySharable: Swift.Bool?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data/attributes/groupLevel`.
+                    package var groupLevel: Swift.Int?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data/attributes/name`.
+                    package var name: Swift.String
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data/attributes/productId`.
+                    package var productId: Swift.String
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data/attributes/reviewNote`.
+                    package var reviewNote: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data/attributes/subscriptionPeriod`.
+                    @frozen package enum subscriptionPeriodPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                        case ONE_WEEK = "ONE_WEEK"
+                        case ONE_MONTH = "ONE_MONTH"
+                        case TWO_MONTHS = "TWO_MONTHS"
+                        case THREE_MONTHS = "THREE_MONTHS"
+                        case SIX_MONTHS = "SIX_MONTHS"
+                        case ONE_YEAR = "ONE_YEAR"
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data/attributes/subscriptionPeriod`.
+                    package var subscriptionPeriod: Components.Schemas.SubscriptionCreateRequest.dataPayload.attributesPayload.subscriptionPeriodPayload?
+                    /// Creates a new `attributesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - familySharable:
+                    ///   - groupLevel:
+                    ///   - name:
+                    ///   - productId:
+                    ///   - reviewNote:
+                    ///   - subscriptionPeriod:
+                    package init(
+                        familySharable: Swift.Bool? = nil,
+                        groupLevel: Swift.Int? = nil,
+                        name: Swift.String,
+                        productId: Swift.String,
+                        reviewNote: Swift.String? = nil,
+                        subscriptionPeriod: Components.Schemas.SubscriptionCreateRequest.dataPayload.attributesPayload.subscriptionPeriodPayload? = nil
+                    ) {
+                        self.familySharable = familySharable
+                        self.groupLevel = groupLevel
+                        self.name = name
+                        self.productId = productId
+                        self.reviewNote = reviewNote
+                        self.subscriptionPeriod = subscriptionPeriod
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case familySharable
+                        case groupLevel
+                        case name
+                        case productId
+                        case reviewNote
+                        case subscriptionPeriod
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data/attributes`.
+                package var attributes: Components.Schemas.SubscriptionCreateRequest.dataPayload.attributesPayload
+                /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data/relationships`.
+                package struct relationshipsPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data/relationships/group`.
+                    package struct groupPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data/relationships/group/data`.
+                        package struct dataPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data/relationships/group/data/id`.
+                            package var id: Swift.String
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data/relationships/group/data/type`.
+                            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                                case subscriptionGroups = "subscriptionGroups"
+                            }
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data/relationships/group/data/type`.
+                            package var _type: Components.Schemas.SubscriptionCreateRequest.dataPayload.relationshipsPayload.groupPayload.dataPayload._typePayload
+                            /// Creates a new `dataPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - id:
+                            ///   - _type:
+                            package init(
+                                id: Swift.String,
+                                _type: Components.Schemas.SubscriptionCreateRequest.dataPayload.relationshipsPayload.groupPayload.dataPayload._typePayload
+                            ) {
+                                self.id = id
+                                self._type = _type
+                            }
+                            package enum CodingKeys: String, CodingKey {
+                                case id
+                                case _type = "type"
+                            }
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data/relationships/group/data`.
+                        package var data: Components.Schemas.SubscriptionCreateRequest.dataPayload.relationshipsPayload.groupPayload.dataPayload
+                        /// Creates a new `groupPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - data:
+                        package init(data: Components.Schemas.SubscriptionCreateRequest.dataPayload.relationshipsPayload.groupPayload.dataPayload) {
+                            self.data = data
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case data
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data/relationships/group`.
+                    package var group: Components.Schemas.SubscriptionCreateRequest.dataPayload.relationshipsPayload.groupPayload
+                    /// Creates a new `relationshipsPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - group:
+                    package init(group: Components.Schemas.SubscriptionCreateRequest.dataPayload.relationshipsPayload.groupPayload) {
+                        self.group = group
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case group
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data/relationships`.
+                package var relationships: Components.Schemas.SubscriptionCreateRequest.dataPayload.relationshipsPayload
+                /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data/type`.
+                @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case subscriptions = "subscriptions"
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data/type`.
+                package var _type: Components.Schemas.SubscriptionCreateRequest.dataPayload._typePayload
+                /// Creates a new `dataPayload`.
+                ///
+                /// - Parameters:
+                ///   - attributes:
+                ///   - relationships:
+                ///   - _type:
+                package init(
+                    attributes: Components.Schemas.SubscriptionCreateRequest.dataPayload.attributesPayload,
+                    relationships: Components.Schemas.SubscriptionCreateRequest.dataPayload.relationshipsPayload,
+                    _type: Components.Schemas.SubscriptionCreateRequest.dataPayload._typePayload
+                ) {
+                    self.attributes = attributes
+                    self.relationships = relationships
+                    self._type = _type
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case attributes
+                    case relationships
+                    case _type = "type"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionCreateRequest/data`.
+            package var data: Components.Schemas.SubscriptionCreateRequest.dataPayload
+            /// Creates a new `SubscriptionCreateRequest`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            package init(data: Components.Schemas.SubscriptionCreateRequest.dataPayload) {
+                self.data = data
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/SubscriptionCustomerEligibility`.
         @frozen package enum SubscriptionCustomerEligibility: String, Codable, Hashable, Sendable, CaseIterable {
             case NEW = "NEW"
@@ -35102,6 +35509,126 @@ package enum Components {
                 case _type = "type"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionGroupCreateRequest`.
+        package struct SubscriptionGroupCreateRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupCreateRequest/data`.
+            package struct dataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupCreateRequest/data/attributes`.
+                package struct attributesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionGroupCreateRequest/data/attributes/referenceName`.
+                    package var referenceName: Swift.String
+                    /// Creates a new `attributesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - referenceName:
+                    package init(referenceName: Swift.String) {
+                        self.referenceName = referenceName
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case referenceName
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupCreateRequest/data/attributes`.
+                package var attributes: Components.Schemas.SubscriptionGroupCreateRequest.dataPayload.attributesPayload
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupCreateRequest/data/relationships`.
+                package struct relationshipsPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionGroupCreateRequest/data/relationships/app`.
+                    package struct appPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionGroupCreateRequest/data/relationships/app/data`.
+                        package struct dataPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupCreateRequest/data/relationships/app/data/id`.
+                            package var id: Swift.String
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupCreateRequest/data/relationships/app/data/type`.
+                            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                                case apps = "apps"
+                            }
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupCreateRequest/data/relationships/app/data/type`.
+                            package var _type: Components.Schemas.SubscriptionGroupCreateRequest.dataPayload.relationshipsPayload.appPayload.dataPayload._typePayload
+                            /// Creates a new `dataPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - id:
+                            ///   - _type:
+                            package init(
+                                id: Swift.String,
+                                _type: Components.Schemas.SubscriptionGroupCreateRequest.dataPayload.relationshipsPayload.appPayload.dataPayload._typePayload
+                            ) {
+                                self.id = id
+                                self._type = _type
+                            }
+                            package enum CodingKeys: String, CodingKey {
+                                case id
+                                case _type = "type"
+                            }
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionGroupCreateRequest/data/relationships/app/data`.
+                        package var data: Components.Schemas.SubscriptionGroupCreateRequest.dataPayload.relationshipsPayload.appPayload.dataPayload
+                        /// Creates a new `appPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - data:
+                        package init(data: Components.Schemas.SubscriptionGroupCreateRequest.dataPayload.relationshipsPayload.appPayload.dataPayload) {
+                            self.data = data
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case data
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionGroupCreateRequest/data/relationships/app`.
+                    package var app: Components.Schemas.SubscriptionGroupCreateRequest.dataPayload.relationshipsPayload.appPayload
+                    /// Creates a new `relationshipsPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - app:
+                    package init(app: Components.Schemas.SubscriptionGroupCreateRequest.dataPayload.relationshipsPayload.appPayload) {
+                        self.app = app
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case app
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupCreateRequest/data/relationships`.
+                package var relationships: Components.Schemas.SubscriptionGroupCreateRequest.dataPayload.relationshipsPayload
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupCreateRequest/data/type`.
+                @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case subscriptionGroups = "subscriptionGroups"
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupCreateRequest/data/type`.
+                package var _type: Components.Schemas.SubscriptionGroupCreateRequest.dataPayload._typePayload
+                /// Creates a new `dataPayload`.
+                ///
+                /// - Parameters:
+                ///   - attributes:
+                ///   - relationships:
+                ///   - _type:
+                package init(
+                    attributes: Components.Schemas.SubscriptionGroupCreateRequest.dataPayload.attributesPayload,
+                    relationships: Components.Schemas.SubscriptionGroupCreateRequest.dataPayload.relationshipsPayload,
+                    _type: Components.Schemas.SubscriptionGroupCreateRequest.dataPayload._typePayload
+                ) {
+                    self.attributes = attributes
+                    self.relationships = relationships
+                    self._type = _type
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case attributes
+                    case relationships
+                    case _type = "type"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupCreateRequest/data`.
+            package var data: Components.Schemas.SubscriptionGroupCreateRequest.dataPayload
+            /// Creates a new `SubscriptionGroupCreateRequest`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            package init(data: Components.Schemas.SubscriptionGroupCreateRequest.dataPayload) {
+                self.data = data
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization`.
         package struct SubscriptionGroupLocalization: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalization/attributes`.
@@ -35246,6 +35773,169 @@ package enum Components {
                 case _type = "type"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationCreateRequest`.
+        package struct SubscriptionGroupLocalizationCreateRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationCreateRequest/data`.
+            package struct dataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationCreateRequest/data/attributes`.
+                package struct attributesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationCreateRequest/data/attributes/customAppName`.
+                    package var customAppName: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationCreateRequest/data/attributes/locale`.
+                    package var locale: Swift.String
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationCreateRequest/data/attributes/name`.
+                    package var name: Swift.String
+                    /// Creates a new `attributesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - customAppName:
+                    ///   - locale:
+                    ///   - name:
+                    package init(
+                        customAppName: Swift.String? = nil,
+                        locale: Swift.String,
+                        name: Swift.String
+                    ) {
+                        self.customAppName = customAppName
+                        self.locale = locale
+                        self.name = name
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case customAppName
+                        case locale
+                        case name
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationCreateRequest/data/attributes`.
+                package var attributes: Components.Schemas.SubscriptionGroupLocalizationCreateRequest.dataPayload.attributesPayload
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationCreateRequest/data/relationships`.
+                package struct relationshipsPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationCreateRequest/data/relationships/subscriptionGroup`.
+                    package struct subscriptionGroupPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationCreateRequest/data/relationships/subscriptionGroup/data`.
+                        package struct dataPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationCreateRequest/data/relationships/subscriptionGroup/data/id`.
+                            package var id: Swift.String
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationCreateRequest/data/relationships/subscriptionGroup/data/type`.
+                            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                                case subscriptionGroups = "subscriptionGroups"
+                            }
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationCreateRequest/data/relationships/subscriptionGroup/data/type`.
+                            package var _type: Components.Schemas.SubscriptionGroupLocalizationCreateRequest.dataPayload.relationshipsPayload.subscriptionGroupPayload.dataPayload._typePayload
+                            /// Creates a new `dataPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - id:
+                            ///   - _type:
+                            package init(
+                                id: Swift.String,
+                                _type: Components.Schemas.SubscriptionGroupLocalizationCreateRequest.dataPayload.relationshipsPayload.subscriptionGroupPayload.dataPayload._typePayload
+                            ) {
+                                self.id = id
+                                self._type = _type
+                            }
+                            package enum CodingKeys: String, CodingKey {
+                                case id
+                                case _type = "type"
+                            }
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationCreateRequest/data/relationships/subscriptionGroup/data`.
+                        package var data: Components.Schemas.SubscriptionGroupLocalizationCreateRequest.dataPayload.relationshipsPayload.subscriptionGroupPayload.dataPayload
+                        /// Creates a new `subscriptionGroupPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - data:
+                        package init(data: Components.Schemas.SubscriptionGroupLocalizationCreateRequest.dataPayload.relationshipsPayload.subscriptionGroupPayload.dataPayload) {
+                            self.data = data
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case data
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationCreateRequest/data/relationships/subscriptionGroup`.
+                    package var subscriptionGroup: Components.Schemas.SubscriptionGroupLocalizationCreateRequest.dataPayload.relationshipsPayload.subscriptionGroupPayload
+                    /// Creates a new `relationshipsPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - subscriptionGroup:
+                    package init(subscriptionGroup: Components.Schemas.SubscriptionGroupLocalizationCreateRequest.dataPayload.relationshipsPayload.subscriptionGroupPayload) {
+                        self.subscriptionGroup = subscriptionGroup
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case subscriptionGroup
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationCreateRequest/data/relationships`.
+                package var relationships: Components.Schemas.SubscriptionGroupLocalizationCreateRequest.dataPayload.relationshipsPayload
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationCreateRequest/data/type`.
+                @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case subscriptionGroupLocalizations = "subscriptionGroupLocalizations"
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationCreateRequest/data/type`.
+                package var _type: Components.Schemas.SubscriptionGroupLocalizationCreateRequest.dataPayload._typePayload
+                /// Creates a new `dataPayload`.
+                ///
+                /// - Parameters:
+                ///   - attributes:
+                ///   - relationships:
+                ///   - _type:
+                package init(
+                    attributes: Components.Schemas.SubscriptionGroupLocalizationCreateRequest.dataPayload.attributesPayload,
+                    relationships: Components.Schemas.SubscriptionGroupLocalizationCreateRequest.dataPayload.relationshipsPayload,
+                    _type: Components.Schemas.SubscriptionGroupLocalizationCreateRequest.dataPayload._typePayload
+                ) {
+                    self.attributes = attributes
+                    self.relationships = relationships
+                    self._type = _type
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case attributes
+                    case relationships
+                    case _type = "type"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationCreateRequest/data`.
+            package var data: Components.Schemas.SubscriptionGroupLocalizationCreateRequest.dataPayload
+            /// Creates a new `SubscriptionGroupLocalizationCreateRequest`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            package init(data: Components.Schemas.SubscriptionGroupLocalizationCreateRequest.dataPayload) {
+                self.data = data
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationResponse`.
+        package struct SubscriptionGroupLocalizationResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationResponse/data`.
+            package var data: Components.Schemas.SubscriptionGroupLocalization
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationResponse/included`.
+            package var included: [Components.Schemas.SubscriptionGroup]?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationResponse/links`.
+            package var links: Components.Schemas.DocumentLinks
+            /// Creates a new `SubscriptionGroupLocalizationResponse`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            ///   - included:
+            ///   - links:
+            package init(
+                data: Components.Schemas.SubscriptionGroupLocalization,
+                included: [Components.Schemas.SubscriptionGroup]? = nil,
+                links: Components.Schemas.DocumentLinks
+            ) {
+                self.data = data
+                self.included = included
+                self.links = links
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+                case included
+                case links
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationsResponse`.
         package struct SubscriptionGroupLocalizationsResponse: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationsResponse/data`.
@@ -35279,6 +35969,151 @@ package enum Components {
                 case included
                 case links
                 case meta
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationUpdateRequest`.
+        package struct SubscriptionGroupLocalizationUpdateRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationUpdateRequest/data`.
+            package struct dataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationUpdateRequest/data/attributes`.
+                package struct attributesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationUpdateRequest/data/attributes/customAppName`.
+                    package var customAppName: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationUpdateRequest/data/attributes/name`.
+                    package var name: Swift.String?
+                    /// Creates a new `attributesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - customAppName:
+                    ///   - name:
+                    package init(
+                        customAppName: Swift.String? = nil,
+                        name: Swift.String? = nil
+                    ) {
+                        self.customAppName = customAppName
+                        self.name = name
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case customAppName
+                        case name
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationUpdateRequest/data/attributes`.
+                package var attributes: Components.Schemas.SubscriptionGroupLocalizationUpdateRequest.dataPayload.attributesPayload?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationUpdateRequest/data/id`.
+                package var id: Swift.String
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationUpdateRequest/data/type`.
+                @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case subscriptionGroupLocalizations = "subscriptionGroupLocalizations"
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationUpdateRequest/data/type`.
+                package var _type: Components.Schemas.SubscriptionGroupLocalizationUpdateRequest.dataPayload._typePayload
+                /// Creates a new `dataPayload`.
+                ///
+                /// - Parameters:
+                ///   - attributes:
+                ///   - id:
+                ///   - _type:
+                package init(
+                    attributes: Components.Schemas.SubscriptionGroupLocalizationUpdateRequest.dataPayload.attributesPayload? = nil,
+                    id: Swift.String,
+                    _type: Components.Schemas.SubscriptionGroupLocalizationUpdateRequest.dataPayload._typePayload
+                ) {
+                    self.attributes = attributes
+                    self.id = id
+                    self._type = _type
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case attributes
+                    case id
+                    case _type = "type"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupLocalizationUpdateRequest/data`.
+            package var data: Components.Schemas.SubscriptionGroupLocalizationUpdateRequest.dataPayload
+            /// Creates a new `SubscriptionGroupLocalizationUpdateRequest`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            package init(data: Components.Schemas.SubscriptionGroupLocalizationUpdateRequest.dataPayload) {
+                self.data = data
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionGroupResponse`.
+        package struct SubscriptionGroupResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupResponse/data`.
+            package var data: Components.Schemas.SubscriptionGroup
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupResponse/includedPayload`.
+            @frozen package enum includedPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupResponse/includedPayload/SubscriptionGroupLocalization`.
+                case subscriptionGroupLocalizations(Components.Schemas.SubscriptionGroupLocalization)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupResponse/includedPayload/SubscriptionGroupVersion`.
+                case subscriptionGroupVersions(Components.Schemas.SubscriptionGroupVersion)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionGroupResponse/includedPayload/Subscription`.
+                case subscriptions(Components.Schemas.Subscription)
+                package enum CodingKeys: String, CodingKey {
+                    case _type = "type"
+                }
+                package init(from decoder: any Swift.Decoder) throws {
+                    let container = try decoder.container(keyedBy: CodingKeys.self)
+                    let discriminator = try container.decode(
+                        Swift.String.self,
+                        forKey: ._type
+                    )
+                    switch discriminator {
+                    case "subscriptionGroupLocalizations":
+                        self = .subscriptionGroupLocalizations(try .init(from: decoder))
+                    case "subscriptionGroupVersions":
+                        self = .subscriptionGroupVersions(try .init(from: decoder))
+                    case "subscriptions":
+                        self = .subscriptions(try .init(from: decoder))
+                    default:
+                        throw Swift.DecodingError.unknownOneOfDiscriminator(
+                            discriminatorKey: CodingKeys._type,
+                            discriminatorValue: discriminator,
+                            codingPath: decoder.codingPath
+                        )
+                    }
+                }
+                package func encode(to encoder: any Swift.Encoder) throws {
+                    switch self {
+                    case let .subscriptionGroupLocalizations(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionGroupVersions(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptions(value):
+                        try value.encode(to: encoder)
+                    }
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupResponse/included`.
+            package typealias includedPayload = [Components.Schemas.SubscriptionGroupResponse.includedPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupResponse/included`.
+            package var included: Components.Schemas.SubscriptionGroupResponse.includedPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionGroupResponse/links`.
+            package var links: Components.Schemas.DocumentLinks
+            /// Creates a new `SubscriptionGroupResponse`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            ///   - included:
+            ///   - links:
+            package init(
+                data: Components.Schemas.SubscriptionGroup,
+                included: Components.Schemas.SubscriptionGroupResponse.includedPayload? = nil,
+                links: Components.Schemas.DocumentLinks
+            ) {
+                self.data = data
+                self.included = included
+                self.links = links
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+                case included
+                case links
             }
         }
         /// - Remark: Generated from `#/components/schemas/SubscriptionGroupsResponse`.
@@ -36120,6 +36955,169 @@ package enum Components {
                 case _type = "type"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationCreateRequest`.
+        package struct SubscriptionLocalizationCreateRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationCreateRequest/data`.
+            package struct dataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationCreateRequest/data/attributes`.
+                package struct attributesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationCreateRequest/data/attributes/description`.
+                    package var description: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationCreateRequest/data/attributes/locale`.
+                    package var locale: Swift.String
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationCreateRequest/data/attributes/name`.
+                    package var name: Swift.String
+                    /// Creates a new `attributesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - description:
+                    ///   - locale:
+                    ///   - name:
+                    package init(
+                        description: Swift.String? = nil,
+                        locale: Swift.String,
+                        name: Swift.String
+                    ) {
+                        self.description = description
+                        self.locale = locale
+                        self.name = name
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case description
+                        case locale
+                        case name
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationCreateRequest/data/attributes`.
+                package var attributes: Components.Schemas.SubscriptionLocalizationCreateRequest.dataPayload.attributesPayload
+                /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationCreateRequest/data/relationships`.
+                package struct relationshipsPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationCreateRequest/data/relationships/subscription`.
+                    package struct subscriptionPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationCreateRequest/data/relationships/subscription/data`.
+                        package struct dataPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationCreateRequest/data/relationships/subscription/data/id`.
+                            package var id: Swift.String
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationCreateRequest/data/relationships/subscription/data/type`.
+                            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                                case subscriptions = "subscriptions"
+                            }
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationCreateRequest/data/relationships/subscription/data/type`.
+                            package var _type: Components.Schemas.SubscriptionLocalizationCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                            /// Creates a new `dataPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - id:
+                            ///   - _type:
+                            package init(
+                                id: Swift.String,
+                                _type: Components.Schemas.SubscriptionLocalizationCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                            ) {
+                                self.id = id
+                                self._type = _type
+                            }
+                            package enum CodingKeys: String, CodingKey {
+                                case id
+                                case _type = "type"
+                            }
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationCreateRequest/data/relationships/subscription/data`.
+                        package var data: Components.Schemas.SubscriptionLocalizationCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload.dataPayload
+                        /// Creates a new `subscriptionPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - data:
+                        package init(data: Components.Schemas.SubscriptionLocalizationCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload.dataPayload) {
+                            self.data = data
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case data
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationCreateRequest/data/relationships/subscription`.
+                    package var subscription: Components.Schemas.SubscriptionLocalizationCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload
+                    /// Creates a new `relationshipsPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - subscription:
+                    package init(subscription: Components.Schemas.SubscriptionLocalizationCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload) {
+                        self.subscription = subscription
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case subscription
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationCreateRequest/data/relationships`.
+                package var relationships: Components.Schemas.SubscriptionLocalizationCreateRequest.dataPayload.relationshipsPayload
+                /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationCreateRequest/data/type`.
+                @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case subscriptionLocalizations = "subscriptionLocalizations"
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationCreateRequest/data/type`.
+                package var _type: Components.Schemas.SubscriptionLocalizationCreateRequest.dataPayload._typePayload
+                /// Creates a new `dataPayload`.
+                ///
+                /// - Parameters:
+                ///   - attributes:
+                ///   - relationships:
+                ///   - _type:
+                package init(
+                    attributes: Components.Schemas.SubscriptionLocalizationCreateRequest.dataPayload.attributesPayload,
+                    relationships: Components.Schemas.SubscriptionLocalizationCreateRequest.dataPayload.relationshipsPayload,
+                    _type: Components.Schemas.SubscriptionLocalizationCreateRequest.dataPayload._typePayload
+                ) {
+                    self.attributes = attributes
+                    self.relationships = relationships
+                    self._type = _type
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case attributes
+                    case relationships
+                    case _type = "type"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationCreateRequest/data`.
+            package var data: Components.Schemas.SubscriptionLocalizationCreateRequest.dataPayload
+            /// Creates a new `SubscriptionLocalizationCreateRequest`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            package init(data: Components.Schemas.SubscriptionLocalizationCreateRequest.dataPayload) {
+                self.data = data
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationResponse`.
+        package struct SubscriptionLocalizationResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationResponse/data`.
+            package var data: Components.Schemas.SubscriptionLocalization
+            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationResponse/included`.
+            package var included: [Components.Schemas.Subscription]?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationResponse/links`.
+            package var links: Components.Schemas.DocumentLinks
+            /// Creates a new `SubscriptionLocalizationResponse`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            ///   - included:
+            ///   - links:
+            package init(
+                data: Components.Schemas.SubscriptionLocalization,
+                included: [Components.Schemas.Subscription]? = nil,
+                links: Components.Schemas.DocumentLinks
+            ) {
+                self.data = data
+                self.included = included
+                self.links = links
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+                case included
+                case links
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationsResponse`.
         package struct SubscriptionLocalizationsResponse: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationsResponse/data`.
@@ -36153,6 +37151,77 @@ package enum Components {
                 case included
                 case links
                 case meta
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationUpdateRequest`.
+        package struct SubscriptionLocalizationUpdateRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationUpdateRequest/data`.
+            package struct dataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationUpdateRequest/data/attributes`.
+                package struct attributesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationUpdateRequest/data/attributes/description`.
+                    package var description: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationUpdateRequest/data/attributes/name`.
+                    package var name: Swift.String?
+                    /// Creates a new `attributesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - description:
+                    ///   - name:
+                    package init(
+                        description: Swift.String? = nil,
+                        name: Swift.String? = nil
+                    ) {
+                        self.description = description
+                        self.name = name
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case description
+                        case name
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationUpdateRequest/data/attributes`.
+                package var attributes: Components.Schemas.SubscriptionLocalizationUpdateRequest.dataPayload.attributesPayload?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationUpdateRequest/data/id`.
+                package var id: Swift.String
+                /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationUpdateRequest/data/type`.
+                @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case subscriptionLocalizations = "subscriptionLocalizations"
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationUpdateRequest/data/type`.
+                package var _type: Components.Schemas.SubscriptionLocalizationUpdateRequest.dataPayload._typePayload
+                /// Creates a new `dataPayload`.
+                ///
+                /// - Parameters:
+                ///   - attributes:
+                ///   - id:
+                ///   - _type:
+                package init(
+                    attributes: Components.Schemas.SubscriptionLocalizationUpdateRequest.dataPayload.attributesPayload? = nil,
+                    id: Swift.String,
+                    _type: Components.Schemas.SubscriptionLocalizationUpdateRequest.dataPayload._typePayload
+                ) {
+                    self.attributes = attributes
+                    self.id = id
+                    self._type = _type
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case attributes
+                    case id
+                    case _type = "type"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionLocalizationUpdateRequest/data`.
+            package var data: Components.Schemas.SubscriptionLocalizationUpdateRequest.dataPayload
+            /// Creates a new `SubscriptionLocalizationUpdateRequest`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            package init(data: Components.Schemas.SubscriptionLocalizationUpdateRequest.dataPayload) {
+                self.data = data
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
             }
         }
         /// - Remark: Generated from `#/components/schemas/SubscriptionOfferCode`.
@@ -36556,6 +37625,41 @@ package enum Components {
             case PAY_UP_FRONT = "PAY_UP_FRONT"
             case FREE_TRIAL = "FREE_TRIAL"
         }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilitiesResponse`.
+        package struct SubscriptionPlanAvailabilitiesResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilitiesResponse/data`.
+            package var data: [Components.Schemas.SubscriptionPlanAvailability]
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilitiesResponse/included`.
+            package var included: [Components.Schemas.Territory]?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilitiesResponse/links`.
+            package var links: Components.Schemas.PagedDocumentLinks
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilitiesResponse/meta`.
+            package var meta: Components.Schemas.PagingInformation?
+            /// Creates a new `SubscriptionPlanAvailabilitiesResponse`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            ///   - included:
+            ///   - links:
+            ///   - meta:
+            package init(
+                data: [Components.Schemas.SubscriptionPlanAvailability],
+                included: [Components.Schemas.Territory]? = nil,
+                links: Components.Schemas.PagedDocumentLinks,
+                meta: Components.Schemas.PagingInformation? = nil
+            ) {
+                self.data = data
+                self.included = included
+                self.links = links
+                self.meta = meta
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+                case included
+                case links
+                case meta
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability`.
         package struct SubscriptionPlanAvailability: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailability/attributes`.
@@ -36697,6 +37801,343 @@ package enum Components {
                 case _type = "type"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest`.
+        package struct SubscriptionPlanAvailabilityCreateRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data`.
+            package struct dataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/attributes`.
+                package struct attributesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/attributes/availableInNewTerritories`.
+                    package var availableInNewTerritories: Swift.Bool?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/attributes/planType`.
+                    package var planType: Components.Schemas.SubscriptionPlanType
+                    /// Creates a new `attributesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - availableInNewTerritories:
+                    ///   - planType:
+                    package init(
+                        availableInNewTerritories: Swift.Bool? = nil,
+                        planType: Components.Schemas.SubscriptionPlanType
+                    ) {
+                        self.availableInNewTerritories = availableInNewTerritories
+                        self.planType = planType
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case availableInNewTerritories
+                        case planType
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/attributes`.
+                package var attributes: Components.Schemas.SubscriptionPlanAvailabilityCreateRequest.dataPayload.attributesPayload
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/relationships`.
+                package struct relationshipsPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/relationships/availableTerritories`.
+                    package struct availableTerritoriesPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/relationships/availableTerritories/dataPayload`.
+                        package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/relationships/availableTerritories/dataPayload/id`.
+                            package var id: Swift.String
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/relationships/availableTerritories/dataPayload/type`.
+                            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                                case territories = "territories"
+                            }
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/relationships/availableTerritories/dataPayload/type`.
+                            package var _type: Components.Schemas.SubscriptionPlanAvailabilityCreateRequest.dataPayload.relationshipsPayload.availableTerritoriesPayload.dataPayloadPayload._typePayload
+                            /// Creates a new `dataPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - id:
+                            ///   - _type:
+                            package init(
+                                id: Swift.String,
+                                _type: Components.Schemas.SubscriptionPlanAvailabilityCreateRequest.dataPayload.relationshipsPayload.availableTerritoriesPayload.dataPayloadPayload._typePayload
+                            ) {
+                                self.id = id
+                                self._type = _type
+                            }
+                            package enum CodingKeys: String, CodingKey {
+                                case id
+                                case _type = "type"
+                            }
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/relationships/availableTerritories/data`.
+                        package typealias dataPayload = [Components.Schemas.SubscriptionPlanAvailabilityCreateRequest.dataPayload.relationshipsPayload.availableTerritoriesPayload.dataPayloadPayload]
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/relationships/availableTerritories/data`.
+                        package var data: Components.Schemas.SubscriptionPlanAvailabilityCreateRequest.dataPayload.relationshipsPayload.availableTerritoriesPayload.dataPayload
+                        /// Creates a new `availableTerritoriesPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - data:
+                        package init(data: Components.Schemas.SubscriptionPlanAvailabilityCreateRequest.dataPayload.relationshipsPayload.availableTerritoriesPayload.dataPayload) {
+                            self.data = data
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case data
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/relationships/availableTerritories`.
+                    package var availableTerritories: Components.Schemas.SubscriptionPlanAvailabilityCreateRequest.dataPayload.relationshipsPayload.availableTerritoriesPayload
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/relationships/subscription`.
+                    package struct subscriptionPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/relationships/subscription/data`.
+                        package struct dataPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/relationships/subscription/data/id`.
+                            package var id: Swift.String
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/relationships/subscription/data/type`.
+                            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                                case subscriptions = "subscriptions"
+                            }
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/relationships/subscription/data/type`.
+                            package var _type: Components.Schemas.SubscriptionPlanAvailabilityCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                            /// Creates a new `dataPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - id:
+                            ///   - _type:
+                            package init(
+                                id: Swift.String,
+                                _type: Components.Schemas.SubscriptionPlanAvailabilityCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                            ) {
+                                self.id = id
+                                self._type = _type
+                            }
+                            package enum CodingKeys: String, CodingKey {
+                                case id
+                                case _type = "type"
+                            }
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/relationships/subscription/data`.
+                        package var data: Components.Schemas.SubscriptionPlanAvailabilityCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload.dataPayload
+                        /// Creates a new `subscriptionPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - data:
+                        package init(data: Components.Schemas.SubscriptionPlanAvailabilityCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload.dataPayload) {
+                            self.data = data
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case data
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/relationships/subscription`.
+                    package var subscription: Components.Schemas.SubscriptionPlanAvailabilityCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload
+                    /// Creates a new `relationshipsPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - availableTerritories:
+                    ///   - subscription:
+                    package init(
+                        availableTerritories: Components.Schemas.SubscriptionPlanAvailabilityCreateRequest.dataPayload.relationshipsPayload.availableTerritoriesPayload,
+                        subscription: Components.Schemas.SubscriptionPlanAvailabilityCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload
+                    ) {
+                        self.availableTerritories = availableTerritories
+                        self.subscription = subscription
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case availableTerritories
+                        case subscription
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/relationships`.
+                package var relationships: Components.Schemas.SubscriptionPlanAvailabilityCreateRequest.dataPayload.relationshipsPayload
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/type`.
+                @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case subscriptionPlanAvailabilities = "subscriptionPlanAvailabilities"
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data/type`.
+                package var _type: Components.Schemas.SubscriptionPlanAvailabilityCreateRequest.dataPayload._typePayload
+                /// Creates a new `dataPayload`.
+                ///
+                /// - Parameters:
+                ///   - attributes:
+                ///   - relationships:
+                ///   - _type:
+                package init(
+                    attributes: Components.Schemas.SubscriptionPlanAvailabilityCreateRequest.dataPayload.attributesPayload,
+                    relationships: Components.Schemas.SubscriptionPlanAvailabilityCreateRequest.dataPayload.relationshipsPayload,
+                    _type: Components.Schemas.SubscriptionPlanAvailabilityCreateRequest.dataPayload._typePayload
+                ) {
+                    self.attributes = attributes
+                    self.relationships = relationships
+                    self._type = _type
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case attributes
+                    case relationships
+                    case _type = "type"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityCreateRequest/data`.
+            package var data: Components.Schemas.SubscriptionPlanAvailabilityCreateRequest.dataPayload
+            /// Creates a new `SubscriptionPlanAvailabilityCreateRequest`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            package init(data: Components.Schemas.SubscriptionPlanAvailabilityCreateRequest.dataPayload) {
+                self.data = data
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityResponse`.
+        package struct SubscriptionPlanAvailabilityResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityResponse/data`.
+            package var data: Components.Schemas.SubscriptionPlanAvailability
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityResponse/included`.
+            package var included: [Components.Schemas.Territory]?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityResponse/links`.
+            package var links: Components.Schemas.DocumentLinks
+            /// Creates a new `SubscriptionPlanAvailabilityResponse`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            ///   - included:
+            ///   - links:
+            package init(
+                data: Components.Schemas.SubscriptionPlanAvailability,
+                included: [Components.Schemas.Territory]? = nil,
+                links: Components.Schemas.DocumentLinks
+            ) {
+                self.data = data
+                self.included = included
+                self.links = links
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+                case included
+                case links
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityUpdateRequest`.
+        package struct SubscriptionPlanAvailabilityUpdateRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityUpdateRequest/data`.
+            package struct dataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityUpdateRequest/data/attributes`.
+                package struct attributesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityUpdateRequest/data/attributes/availableInNewTerritories`.
+                    package var availableInNewTerritories: Swift.Bool?
+                    /// Creates a new `attributesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - availableInNewTerritories:
+                    package init(availableInNewTerritories: Swift.Bool? = nil) {
+                        self.availableInNewTerritories = availableInNewTerritories
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case availableInNewTerritories
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityUpdateRequest/data/attributes`.
+                package var attributes: Components.Schemas.SubscriptionPlanAvailabilityUpdateRequest.dataPayload.attributesPayload?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityUpdateRequest/data/id`.
+                package var id: Swift.String
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityUpdateRequest/data/relationships`.
+                package struct relationshipsPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityUpdateRequest/data/relationships/availableTerritories`.
+                    package struct availableTerritoriesPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityUpdateRequest/data/relationships/availableTerritories/dataPayload`.
+                        package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityUpdateRequest/data/relationships/availableTerritories/dataPayload/id`.
+                            package var id: Swift.String
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityUpdateRequest/data/relationships/availableTerritories/dataPayload/type`.
+                            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                                case territories = "territories"
+                            }
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityUpdateRequest/data/relationships/availableTerritories/dataPayload/type`.
+                            package var _type: Components.Schemas.SubscriptionPlanAvailabilityUpdateRequest.dataPayload.relationshipsPayload.availableTerritoriesPayload.dataPayloadPayload._typePayload
+                            /// Creates a new `dataPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - id:
+                            ///   - _type:
+                            package init(
+                                id: Swift.String,
+                                _type: Components.Schemas.SubscriptionPlanAvailabilityUpdateRequest.dataPayload.relationshipsPayload.availableTerritoriesPayload.dataPayloadPayload._typePayload
+                            ) {
+                                self.id = id
+                                self._type = _type
+                            }
+                            package enum CodingKeys: String, CodingKey {
+                                case id
+                                case _type = "type"
+                            }
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityUpdateRequest/data/relationships/availableTerritories/data`.
+                        package typealias dataPayload = [Components.Schemas.SubscriptionPlanAvailabilityUpdateRequest.dataPayload.relationshipsPayload.availableTerritoriesPayload.dataPayloadPayload]
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityUpdateRequest/data/relationships/availableTerritories/data`.
+                        package var data: Components.Schemas.SubscriptionPlanAvailabilityUpdateRequest.dataPayload.relationshipsPayload.availableTerritoriesPayload.dataPayload?
+                        /// Creates a new `availableTerritoriesPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - data:
+                        package init(data: Components.Schemas.SubscriptionPlanAvailabilityUpdateRequest.dataPayload.relationshipsPayload.availableTerritoriesPayload.dataPayload? = nil) {
+                            self.data = data
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case data
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityUpdateRequest/data/relationships/availableTerritories`.
+                    package var availableTerritories: Components.Schemas.SubscriptionPlanAvailabilityUpdateRequest.dataPayload.relationshipsPayload.availableTerritoriesPayload?
+                    /// Creates a new `relationshipsPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - availableTerritories:
+                    package init(availableTerritories: Components.Schemas.SubscriptionPlanAvailabilityUpdateRequest.dataPayload.relationshipsPayload.availableTerritoriesPayload? = nil) {
+                        self.availableTerritories = availableTerritories
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case availableTerritories
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityUpdateRequest/data/relationships`.
+                package var relationships: Components.Schemas.SubscriptionPlanAvailabilityUpdateRequest.dataPayload.relationshipsPayload?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityUpdateRequest/data/type`.
+                @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case subscriptionPlanAvailabilities = "subscriptionPlanAvailabilities"
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityUpdateRequest/data/type`.
+                package var _type: Components.Schemas.SubscriptionPlanAvailabilityUpdateRequest.dataPayload._typePayload
+                /// Creates a new `dataPayload`.
+                ///
+                /// - Parameters:
+                ///   - attributes:
+                ///   - id:
+                ///   - relationships:
+                ///   - _type:
+                package init(
+                    attributes: Components.Schemas.SubscriptionPlanAvailabilityUpdateRequest.dataPayload.attributesPayload? = nil,
+                    id: Swift.String,
+                    relationships: Components.Schemas.SubscriptionPlanAvailabilityUpdateRequest.dataPayload.relationshipsPayload? = nil,
+                    _type: Components.Schemas.SubscriptionPlanAvailabilityUpdateRequest.dataPayload._typePayload
+                ) {
+                    self.attributes = attributes
+                    self.id = id
+                    self.relationships = relationships
+                    self._type = _type
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case attributes
+                    case id
+                    case relationships
+                    case _type = "type"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPlanAvailabilityUpdateRequest/data`.
+            package var data: Components.Schemas.SubscriptionPlanAvailabilityUpdateRequest.dataPayload
+            /// Creates a new `SubscriptionPlanAvailabilityUpdateRequest`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            package init(data: Components.Schemas.SubscriptionPlanAvailabilityUpdateRequest.dataPayload) {
+                self.data = data
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/SubscriptionPlanType`.
         @frozen package enum SubscriptionPlanType: String, Codable, Hashable, Sendable, CaseIterable {
             case MONTHLY = "MONTHLY"
@@ -36741,6 +38182,66 @@ package enum Components {
             package var links: Components.Schemas.ResourceLinks?
             /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships`.
             package struct relationshipsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/additionalPriceTiers`.
+                package struct additionalPriceTiersPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/additionalPriceTiers/dataPayload`.
+                    package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/additionalPriceTiers/dataPayload/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/additionalPriceTiers/dataPayload/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptionPriceTiers = "subscriptionPriceTiers"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/additionalPriceTiers/dataPayload/type`.
+                        package var _type: Components.Schemas.SubscriptionPrice.relationshipsPayload.additionalPriceTiersPayload.dataPayloadPayload._typePayload
+                        /// Creates a new `dataPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.SubscriptionPrice.relationshipsPayload.additionalPriceTiersPayload.dataPayloadPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/additionalPriceTiers/data`.
+                    package typealias dataPayload = [Components.Schemas.SubscriptionPrice.relationshipsPayload.additionalPriceTiersPayload.dataPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/additionalPriceTiers/data`.
+                    package var data: Components.Schemas.SubscriptionPrice.relationshipsPayload.additionalPriceTiersPayload.dataPayload?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/additionalPriceTiers/links`.
+                    package var links: Components.Schemas.RelationshipLinks?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/additionalPriceTiers/meta`.
+                    package var meta: Components.Schemas.PagingInformation?
+                    /// Creates a new `additionalPriceTiersPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    ///   - links:
+                    ///   - meta:
+                    package init(
+                        data: Components.Schemas.SubscriptionPrice.relationshipsPayload.additionalPriceTiersPayload.dataPayload? = nil,
+                        links: Components.Schemas.RelationshipLinks? = nil,
+                        meta: Components.Schemas.PagingInformation? = nil
+                    ) {
+                        self.data = data
+                        self.links = links
+                        self.meta = meta
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                        case links
+                        case meta
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/additionalPriceTiers`.
+                package var additionalPriceTiers: Components.Schemas.SubscriptionPrice.relationshipsPayload.additionalPriceTiersPayload?
                 /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/subscriptionPricePoint`.
                 package struct subscriptionPricePointPayload: Codable, Hashable, Sendable {
                     /// - Remark: Generated from `#/components/schemas/SubscriptionPrice/relationships/subscriptionPricePoint/data`.
@@ -36832,16 +38333,20 @@ package enum Components {
                 /// Creates a new `relationshipsPayload`.
                 ///
                 /// - Parameters:
+                ///   - additionalPriceTiers:
                 ///   - subscriptionPricePoint:
                 ///   - territory:
                 package init(
+                    additionalPriceTiers: Components.Schemas.SubscriptionPrice.relationshipsPayload.additionalPriceTiersPayload? = nil,
                     subscriptionPricePoint: Components.Schemas.SubscriptionPrice.relationshipsPayload.subscriptionPricePointPayload? = nil,
                     territory: Components.Schemas.SubscriptionPrice.relationshipsPayload.territoryPayload? = nil
                 ) {
+                    self.additionalPriceTiers = additionalPriceTiers
                     self.subscriptionPricePoint = subscriptionPricePoint
                     self.territory = territory
                 }
                 package enum CodingKeys: String, CodingKey {
+                    case additionalPriceTiers
                     case subscriptionPricePoint
                     case territory
                 }
@@ -36881,6 +38386,562 @@ package enum Components {
                 case links
                 case relationships
                 case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreview`.
+        package struct SubscriptionPriceChangePreview: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreview/attributes`.
+            package struct attributesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreview/attributes/changeResultsPayload`.
+                package struct changeResultsPayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreview/attributes/changeResultsPayload/changeType`.
+                    @frozen package enum changeTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                        case INCREASE_PRESERVABLE = "INCREASE_PRESERVABLE"
+                        case DECREASE_NOT_PRESERVABLE = "DECREASE_NOT_PRESERVABLE"
+                        case MIXED_NOT_PRESERVABLE = "MIXED_NOT_PRESERVABLE"
+                        case NO_CHANGE = "NO_CHANGE"
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreview/attributes/changeResultsPayload/changeType`.
+                    package var changeType: Components.Schemas.SubscriptionPriceChangePreview.attributesPayload.changeResultsPayloadPayload.changeTypePayload?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreview/attributes/changeResultsPayload/territoryId`.
+                    package var territoryId: Swift.String?
+                    /// Creates a new `changeResultsPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - changeType:
+                    ///   - territoryId:
+                    package init(
+                        changeType: Components.Schemas.SubscriptionPriceChangePreview.attributesPayload.changeResultsPayloadPayload.changeTypePayload? = nil,
+                        territoryId: Swift.String? = nil
+                    ) {
+                        self.changeType = changeType
+                        self.territoryId = territoryId
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case changeType
+                        case territoryId
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreview/attributes/changeResults`.
+                package typealias changeResultsPayload = [Components.Schemas.SubscriptionPriceChangePreview.attributesPayload.changeResultsPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreview/attributes/changeResults`.
+                package var changeResults: Components.Schemas.SubscriptionPriceChangePreview.attributesPayload.changeResultsPayload?
+                /// Creates a new `attributesPayload`.
+                ///
+                /// - Parameters:
+                ///   - changeResults:
+                package init(changeResults: Components.Schemas.SubscriptionPriceChangePreview.attributesPayload.changeResultsPayload? = nil) {
+                    self.changeResults = changeResults
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case changeResults
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreview/attributes`.
+            package var attributes: Components.Schemas.SubscriptionPriceChangePreview.attributesPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreview/id`.
+            package var id: Swift.String
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreview/links`.
+            package var links: Components.Schemas.ResourceLinks?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreview/type`.
+            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case subscriptionPriceChangePreviews = "subscriptionPriceChangePreviews"
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreview/type`.
+            package var _type: Components.Schemas.SubscriptionPriceChangePreview._typePayload
+            /// Creates a new `SubscriptionPriceChangePreview`.
+            ///
+            /// - Parameters:
+            ///   - attributes:
+            ///   - id:
+            ///   - links:
+            ///   - _type:
+            package init(
+                attributes: Components.Schemas.SubscriptionPriceChangePreview.attributesPayload? = nil,
+                id: Swift.String,
+                links: Components.Schemas.ResourceLinks? = nil,
+                _type: Components.Schemas.SubscriptionPriceChangePreview._typePayload
+            ) {
+                self.attributes = attributes
+                self.id = id
+                self.links = links
+                self._type = _type
+            }
+            package enum CodingKeys: String, CodingKey {
+                case attributes
+                case id
+                case links
+                case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest`.
+        package struct SubscriptionPriceChangePreviewCreateRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data`.
+            package struct dataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data/attributes`.
+                package struct attributesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data/attributes/proposedChangesPayload`.
+                    package struct proposedChangesPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data/attributes/proposedChangesPayload/additionalPriceTiers`.
+                        package var additionalPriceTiers: [Components.Schemas.ProposedSubscriptionPriceTier]?
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data/attributes/proposedChangesPayload/basePricePointId`.
+                        package var basePricePointId: Swift.String?
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data/attributes/proposedChangesPayload/startDate`.
+                        package var startDate: Swift.String?
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data/attributes/proposedChangesPayload/territoryId`.
+                        package var territoryId: Swift.String?
+                        /// Creates a new `proposedChangesPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - additionalPriceTiers:
+                        ///   - basePricePointId:
+                        ///   - startDate:
+                        ///   - territoryId:
+                        package init(
+                            additionalPriceTiers: [Components.Schemas.ProposedSubscriptionPriceTier]? = nil,
+                            basePricePointId: Swift.String? = nil,
+                            startDate: Swift.String? = nil,
+                            territoryId: Swift.String? = nil
+                        ) {
+                            self.additionalPriceTiers = additionalPriceTiers
+                            self.basePricePointId = basePricePointId
+                            self.startDate = startDate
+                            self.territoryId = territoryId
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case additionalPriceTiers
+                            case basePricePointId
+                            case startDate
+                            case territoryId
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data/attributes/proposedChanges`.
+                    package typealias proposedChangesPayload = [Components.Schemas.SubscriptionPriceChangePreviewCreateRequest.dataPayload.attributesPayload.proposedChangesPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data/attributes/proposedChanges`.
+                    package var proposedChanges: Components.Schemas.SubscriptionPriceChangePreviewCreateRequest.dataPayload.attributesPayload.proposedChangesPayload?
+                    /// Creates a new `attributesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - proposedChanges:
+                    package init(proposedChanges: Components.Schemas.SubscriptionPriceChangePreviewCreateRequest.dataPayload.attributesPayload.proposedChangesPayload? = nil) {
+                        self.proposedChanges = proposedChanges
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case proposedChanges
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data/attributes`.
+                package var attributes: Components.Schemas.SubscriptionPriceChangePreviewCreateRequest.dataPayload.attributesPayload?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data/relationships`.
+                package struct relationshipsPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data/relationships/subscription`.
+                    package struct subscriptionPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data/relationships/subscription/data`.
+                        package struct dataPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data/relationships/subscription/data/id`.
+                            package var id: Swift.String
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data/relationships/subscription/data/type`.
+                            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                                case subscriptions = "subscriptions"
+                            }
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data/relationships/subscription/data/type`.
+                            package var _type: Components.Schemas.SubscriptionPriceChangePreviewCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                            /// Creates a new `dataPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - id:
+                            ///   - _type:
+                            package init(
+                                id: Swift.String,
+                                _type: Components.Schemas.SubscriptionPriceChangePreviewCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                            ) {
+                                self.id = id
+                                self._type = _type
+                            }
+                            package enum CodingKeys: String, CodingKey {
+                                case id
+                                case _type = "type"
+                            }
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data/relationships/subscription/data`.
+                        package var data: Components.Schemas.SubscriptionPriceChangePreviewCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload.dataPayload
+                        /// Creates a new `subscriptionPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - data:
+                        package init(data: Components.Schemas.SubscriptionPriceChangePreviewCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload.dataPayload) {
+                            self.data = data
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case data
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data/relationships/subscription`.
+                    package var subscription: Components.Schemas.SubscriptionPriceChangePreviewCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload
+                    /// Creates a new `relationshipsPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - subscription:
+                    package init(subscription: Components.Schemas.SubscriptionPriceChangePreviewCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload) {
+                        self.subscription = subscription
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case subscription
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data/relationships`.
+                package var relationships: Components.Schemas.SubscriptionPriceChangePreviewCreateRequest.dataPayload.relationshipsPayload
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data/type`.
+                @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case subscriptionPriceChangePreviews = "subscriptionPriceChangePreviews"
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data/type`.
+                package var _type: Components.Schemas.SubscriptionPriceChangePreviewCreateRequest.dataPayload._typePayload
+                /// Creates a new `dataPayload`.
+                ///
+                /// - Parameters:
+                ///   - attributes:
+                ///   - relationships:
+                ///   - _type:
+                package init(
+                    attributes: Components.Schemas.SubscriptionPriceChangePreviewCreateRequest.dataPayload.attributesPayload? = nil,
+                    relationships: Components.Schemas.SubscriptionPriceChangePreviewCreateRequest.dataPayload.relationshipsPayload,
+                    _type: Components.Schemas.SubscriptionPriceChangePreviewCreateRequest.dataPayload._typePayload
+                ) {
+                    self.attributes = attributes
+                    self.relationships = relationships
+                    self._type = _type
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case attributes
+                    case relationships
+                    case _type = "type"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewCreateRequest/data`.
+            package var data: Components.Schemas.SubscriptionPriceChangePreviewCreateRequest.dataPayload
+            /// Creates a new `SubscriptionPriceChangePreviewCreateRequest`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            package init(data: Components.Schemas.SubscriptionPriceChangePreviewCreateRequest.dataPayload) {
+                self.data = data
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewResponse`.
+        package struct SubscriptionPriceChangePreviewResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewResponse/data`.
+            package var data: Components.Schemas.SubscriptionPriceChangePreview
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceChangePreviewResponse/links`.
+            package var links: Components.Schemas.DocumentLinks
+            /// Creates a new `SubscriptionPriceChangePreviewResponse`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            ///   - links:
+            package init(
+                data: Components.Schemas.SubscriptionPriceChangePreview,
+                links: Components.Schemas.DocumentLinks
+            ) {
+                self.data = data
+                self.links = links
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+                case links
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest`.
+        package struct SubscriptionPriceCreateRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data`.
+            package struct dataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/attributes`.
+                package struct attributesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/attributes/planType`.
+                    package var planType: Components.Schemas.SubscriptionPlanType?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/attributes/preserveCurrentPrice`.
+                    package var preserveCurrentPrice: Swift.Bool?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/attributes/startDate`.
+                    package var startDate: Swift.String?
+                    /// Creates a new `attributesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - planType:
+                    ///   - preserveCurrentPrice:
+                    ///   - startDate:
+                    package init(
+                        planType: Components.Schemas.SubscriptionPlanType? = nil,
+                        preserveCurrentPrice: Swift.Bool? = nil,
+                        startDate: Swift.String? = nil
+                    ) {
+                        self.planType = planType
+                        self.preserveCurrentPrice = preserveCurrentPrice
+                        self.startDate = startDate
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case planType
+                        case preserveCurrentPrice
+                        case startDate
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/attributes`.
+                package var attributes: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.attributesPayload?
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships`.
+                package struct relationshipsPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/additionalPriceTiers`.
+                    package struct additionalPriceTiersPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/additionalPriceTiers/dataPayload`.
+                        package struct dataPayloadPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/additionalPriceTiers/dataPayload/id`.
+                            package var id: Swift.String
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/additionalPriceTiers/dataPayload/type`.
+                            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                                case subscriptionPriceTiers = "subscriptionPriceTiers"
+                            }
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/additionalPriceTiers/dataPayload/type`.
+                            package var _type: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.additionalPriceTiersPayload.dataPayloadPayload._typePayload
+                            /// Creates a new `dataPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - id:
+                            ///   - _type:
+                            package init(
+                                id: Swift.String,
+                                _type: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.additionalPriceTiersPayload.dataPayloadPayload._typePayload
+                            ) {
+                                self.id = id
+                                self._type = _type
+                            }
+                            package enum CodingKeys: String, CodingKey {
+                                case id
+                                case _type = "type"
+                            }
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/additionalPriceTiers/data`.
+                        package typealias dataPayload = [Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.additionalPriceTiersPayload.dataPayloadPayload]
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/additionalPriceTiers/data`.
+                        package var data: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.additionalPriceTiersPayload.dataPayload?
+                        /// Creates a new `additionalPriceTiersPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - data:
+                        package init(data: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.additionalPriceTiersPayload.dataPayload? = nil) {
+                            self.data = data
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case data
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/additionalPriceTiers`.
+                    package var additionalPriceTiers: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.additionalPriceTiersPayload?
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/subscription`.
+                    package struct subscriptionPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/subscription/data`.
+                        package struct dataPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/subscription/data/id`.
+                            package var id: Swift.String
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/subscription/data/type`.
+                            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                                case subscriptions = "subscriptions"
+                            }
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/subscription/data/type`.
+                            package var _type: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                            /// Creates a new `dataPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - id:
+                            ///   - _type:
+                            package init(
+                                id: Swift.String,
+                                _type: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload.dataPayload._typePayload
+                            ) {
+                                self.id = id
+                                self._type = _type
+                            }
+                            package enum CodingKeys: String, CodingKey {
+                                case id
+                                case _type = "type"
+                            }
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/subscription/data`.
+                        package var data: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload.dataPayload
+                        /// Creates a new `subscriptionPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - data:
+                        package init(data: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload.dataPayload) {
+                            self.data = data
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case data
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/subscription`.
+                    package var subscription: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/subscriptionPricePoint`.
+                    package struct subscriptionPricePointPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/subscriptionPricePoint/data`.
+                        package struct dataPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/subscriptionPricePoint/data/id`.
+                            package var id: Swift.String
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/subscriptionPricePoint/data/type`.
+                            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                                case subscriptionPricePoints = "subscriptionPricePoints"
+                            }
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/subscriptionPricePoint/data/type`.
+                            package var _type: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.subscriptionPricePointPayload.dataPayload._typePayload
+                            /// Creates a new `dataPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - id:
+                            ///   - _type:
+                            package init(
+                                id: Swift.String,
+                                _type: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.subscriptionPricePointPayload.dataPayload._typePayload
+                            ) {
+                                self.id = id
+                                self._type = _type
+                            }
+                            package enum CodingKeys: String, CodingKey {
+                                case id
+                                case _type = "type"
+                            }
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/subscriptionPricePoint/data`.
+                        package var data: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.subscriptionPricePointPayload.dataPayload
+                        /// Creates a new `subscriptionPricePointPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - data:
+                        package init(data: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.subscriptionPricePointPayload.dataPayload) {
+                            self.data = data
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case data
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/subscriptionPricePoint`.
+                    package var subscriptionPricePoint: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.subscriptionPricePointPayload
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/territory`.
+                    package struct territoryPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/territory/data`.
+                        package struct dataPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/territory/data/id`.
+                            package var id: Swift.String
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/territory/data/type`.
+                            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                                case territories = "territories"
+                            }
+                            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/territory/data/type`.
+                            package var _type: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.territoryPayload.dataPayload._typePayload
+                            /// Creates a new `dataPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - id:
+                            ///   - _type:
+                            package init(
+                                id: Swift.String,
+                                _type: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.territoryPayload.dataPayload._typePayload
+                            ) {
+                                self.id = id
+                                self._type = _type
+                            }
+                            package enum CodingKeys: String, CodingKey {
+                                case id
+                                case _type = "type"
+                            }
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/territory/data`.
+                        package var data: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.territoryPayload.dataPayload?
+                        /// Creates a new `territoryPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - data:
+                        package init(data: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.territoryPayload.dataPayload? = nil) {
+                            self.data = data
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case data
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships/territory`.
+                    package var territory: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.territoryPayload?
+                    /// Creates a new `relationshipsPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - additionalPriceTiers:
+                    ///   - subscription:
+                    ///   - subscriptionPricePoint:
+                    ///   - territory:
+                    package init(
+                        additionalPriceTiers: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.additionalPriceTiersPayload? = nil,
+                        subscription: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.subscriptionPayload,
+                        subscriptionPricePoint: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.subscriptionPricePointPayload,
+                        territory: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload.territoryPayload? = nil
+                    ) {
+                        self.additionalPriceTiers = additionalPriceTiers
+                        self.subscription = subscription
+                        self.subscriptionPricePoint = subscriptionPricePoint
+                        self.territory = territory
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case additionalPriceTiers
+                        case subscription
+                        case subscriptionPricePoint
+                        case territory
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/relationships`.
+                package var relationships: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/type`.
+                @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case subscriptionPrices = "subscriptionPrices"
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data/type`.
+                package var _type: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload._typePayload
+                /// Creates a new `dataPayload`.
+                ///
+                /// - Parameters:
+                ///   - attributes:
+                ///   - relationships:
+                ///   - _type:
+                package init(
+                    attributes: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.attributesPayload? = nil,
+                    relationships: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload.relationshipsPayload,
+                    _type: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload._typePayload
+                ) {
+                    self.attributes = attributes
+                    self.relationships = relationships
+                    self._type = _type
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case attributes
+                    case relationships
+                    case _type = "type"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/data`.
+            package var data: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceCreateRequest/included`.
+            package var included: [Components.Schemas.SubscriptionPriceTierInlineCreate]?
+            /// Creates a new `SubscriptionPriceCreateRequest`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            ///   - included:
+            package init(
+                data: Components.Schemas.SubscriptionPriceCreateRequest.dataPayload,
+                included: [Components.Schemas.SubscriptionPriceTierInlineCreate]? = nil
+            ) {
+                self.data = data
+                self.included = included
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+                case included
             }
         }
         /// - Remark: Generated from `#/components/schemas/SubscriptionPricePoint`.
@@ -37058,6 +39119,115 @@ package enum Components {
                 case _type = "type"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionPricePointsResponse`.
+        package struct SubscriptionPricePointsResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPricePointsResponse/data`.
+            package var data: [Components.Schemas.SubscriptionPricePoint]
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPricePointsResponse/included`.
+            package var included: [Components.Schemas.Territory]?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPricePointsResponse/links`.
+            package var links: Components.Schemas.PagedDocumentLinks
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPricePointsResponse/meta`.
+            package var meta: Components.Schemas.PagingInformation?
+            /// Creates a new `SubscriptionPricePointsResponse`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            ///   - included:
+            ///   - links:
+            ///   - meta:
+            package init(
+                data: [Components.Schemas.SubscriptionPricePoint],
+                included: [Components.Schemas.Territory]? = nil,
+                links: Components.Schemas.PagedDocumentLinks,
+                meta: Components.Schemas.PagingInformation? = nil
+            ) {
+                self.data = data
+                self.included = included
+                self.links = links
+                self.meta = meta
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+                case included
+                case links
+                case meta
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceResponse`.
+        package struct SubscriptionPriceResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceResponse/data`.
+            package var data: Components.Schemas.SubscriptionPrice
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceResponse/includedPayload`.
+            @frozen package enum includedPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceResponse/includedPayload/SubscriptionPricePoint`.
+                case subscriptionPricePoints(Components.Schemas.SubscriptionPricePoint)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceResponse/includedPayload/SubscriptionPriceTier`.
+                case subscriptionPriceTiers(Components.Schemas.SubscriptionPriceTier)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceResponse/includedPayload/Territory`.
+                case territories(Components.Schemas.Territory)
+                package enum CodingKeys: String, CodingKey {
+                    case _type = "type"
+                }
+                package init(from decoder: any Swift.Decoder) throws {
+                    let container = try decoder.container(keyedBy: CodingKeys.self)
+                    let discriminator = try container.decode(
+                        Swift.String.self,
+                        forKey: ._type
+                    )
+                    switch discriminator {
+                    case "subscriptionPricePoints":
+                        self = .subscriptionPricePoints(try .init(from: decoder))
+                    case "subscriptionPriceTiers":
+                        self = .subscriptionPriceTiers(try .init(from: decoder))
+                    case "territories":
+                        self = .territories(try .init(from: decoder))
+                    default:
+                        throw Swift.DecodingError.unknownOneOfDiscriminator(
+                            discriminatorKey: CodingKeys._type,
+                            discriminatorValue: discriminator,
+                            codingPath: decoder.codingPath
+                        )
+                    }
+                }
+                package func encode(to encoder: any Swift.Encoder) throws {
+                    switch self {
+                    case let .subscriptionPricePoints(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionPriceTiers(value):
+                        try value.encode(to: encoder)
+                    case let .territories(value):
+                        try value.encode(to: encoder)
+                    }
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceResponse/included`.
+            package typealias includedPayload = [Components.Schemas.SubscriptionPriceResponse.includedPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceResponse/included`.
+            package var included: Components.Schemas.SubscriptionPriceResponse.includedPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceResponse/links`.
+            package var links: Components.Schemas.DocumentLinks
+            /// Creates a new `SubscriptionPriceResponse`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            ///   - included:
+            ///   - links:
+            package init(
+                data: Components.Schemas.SubscriptionPrice,
+                included: Components.Schemas.SubscriptionPriceResponse.includedPayload? = nil,
+                links: Components.Schemas.DocumentLinks
+            ) {
+                self.data = data
+                self.included = included
+                self.links = links
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+                case included
+                case links
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/SubscriptionPricesResponse`.
         package struct SubscriptionPricesResponse: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/SubscriptionPricesResponse/data`.
@@ -37066,6 +39236,8 @@ package enum Components {
             @frozen package enum includedPayloadPayload: Codable, Hashable, Sendable {
                 /// - Remark: Generated from `#/components/schemas/SubscriptionPricesResponse/includedPayload/SubscriptionPricePoint`.
                 case subscriptionPricePoints(Components.Schemas.SubscriptionPricePoint)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPricesResponse/includedPayload/SubscriptionPriceTier`.
+                case subscriptionPriceTiers(Components.Schemas.SubscriptionPriceTier)
                 /// - Remark: Generated from `#/components/schemas/SubscriptionPricesResponse/includedPayload/Territory`.
                 case territories(Components.Schemas.Territory)
                 package enum CodingKeys: String, CodingKey {
@@ -37080,6 +39252,8 @@ package enum Components {
                     switch discriminator {
                     case "subscriptionPricePoints":
                         self = .subscriptionPricePoints(try .init(from: decoder))
+                    case "subscriptionPriceTiers":
+                        self = .subscriptionPriceTiers(try .init(from: decoder))
                     case "territories":
                         self = .territories(try .init(from: decoder))
                     default:
@@ -37093,6 +39267,8 @@ package enum Components {
                 package func encode(to encoder: any Swift.Encoder) throws {
                     switch self {
                     case let .subscriptionPricePoints(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionPriceTiers(value):
                         try value.encode(to: encoder)
                     case let .territories(value):
                         try value.encode(to: encoder)
@@ -37130,6 +39306,234 @@ package enum Components {
                 case included
                 case links
                 case meta
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTier`.
+        package struct SubscriptionPriceTier: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTier/attributes`.
+            package struct attributesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTier/attributes/minQuantity`.
+                package var minQuantity: Swift.Int?
+                /// Creates a new `attributesPayload`.
+                ///
+                /// - Parameters:
+                ///   - minQuantity:
+                package init(minQuantity: Swift.Int? = nil) {
+                    self.minQuantity = minQuantity
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case minQuantity
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTier/attributes`.
+            package var attributes: Components.Schemas.SubscriptionPriceTier.attributesPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTier/id`.
+            package var id: Swift.String
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTier/links`.
+            package var links: Components.Schemas.ResourceLinks?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTier/relationships`.
+            package struct relationshipsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTier/relationships/subscriptionPricePoint`.
+                package struct subscriptionPricePointPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTier/relationships/subscriptionPricePoint/data`.
+                    package struct dataPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTier/relationships/subscriptionPricePoint/data/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTier/relationships/subscriptionPricePoint/data/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptionPricePoints = "subscriptionPricePoints"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTier/relationships/subscriptionPricePoint/data/type`.
+                        package var _type: Components.Schemas.SubscriptionPriceTier.relationshipsPayload.subscriptionPricePointPayload.dataPayload._typePayload
+                        /// Creates a new `dataPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.SubscriptionPriceTier.relationshipsPayload.subscriptionPricePointPayload.dataPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTier/relationships/subscriptionPricePoint/data`.
+                    package var data: Components.Schemas.SubscriptionPriceTier.relationshipsPayload.subscriptionPricePointPayload.dataPayload?
+                    /// Creates a new `subscriptionPricePointPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    package init(data: Components.Schemas.SubscriptionPriceTier.relationshipsPayload.subscriptionPricePointPayload.dataPayload? = nil) {
+                        self.data = data
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTier/relationships/subscriptionPricePoint`.
+                package var subscriptionPricePoint: Components.Schemas.SubscriptionPriceTier.relationshipsPayload.subscriptionPricePointPayload?
+                /// Creates a new `relationshipsPayload`.
+                ///
+                /// - Parameters:
+                ///   - subscriptionPricePoint:
+                package init(subscriptionPricePoint: Components.Schemas.SubscriptionPriceTier.relationshipsPayload.subscriptionPricePointPayload? = nil) {
+                    self.subscriptionPricePoint = subscriptionPricePoint
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case subscriptionPricePoint
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTier/relationships`.
+            package var relationships: Components.Schemas.SubscriptionPriceTier.relationshipsPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTier/type`.
+            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case subscriptionPriceTiers = "subscriptionPriceTiers"
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTier/type`.
+            package var _type: Components.Schemas.SubscriptionPriceTier._typePayload
+            /// Creates a new `SubscriptionPriceTier`.
+            ///
+            /// - Parameters:
+            ///   - attributes:
+            ///   - id:
+            ///   - links:
+            ///   - relationships:
+            ///   - _type:
+            package init(
+                attributes: Components.Schemas.SubscriptionPriceTier.attributesPayload? = nil,
+                id: Swift.String,
+                links: Components.Schemas.ResourceLinks? = nil,
+                relationships: Components.Schemas.SubscriptionPriceTier.relationshipsPayload? = nil,
+                _type: Components.Schemas.SubscriptionPriceTier._typePayload
+            ) {
+                self.attributes = attributes
+                self.id = id
+                self.links = links
+                self.relationships = relationships
+                self._type = _type
+            }
+            package enum CodingKeys: String, CodingKey {
+                case attributes
+                case id
+                case links
+                case relationships
+                case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTierInlineCreate`.
+        package struct SubscriptionPriceTierInlineCreate: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTierInlineCreate/attributes`.
+            package struct attributesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTierInlineCreate/attributes/minQuantity`.
+                package var minQuantity: Swift.Int?
+                /// Creates a new `attributesPayload`.
+                ///
+                /// - Parameters:
+                ///   - minQuantity:
+                package init(minQuantity: Swift.Int? = nil) {
+                    self.minQuantity = minQuantity
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case minQuantity
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTierInlineCreate/attributes`.
+            package var attributes: Components.Schemas.SubscriptionPriceTierInlineCreate.attributesPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTierInlineCreate/id`.
+            package var id: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTierInlineCreate/relationships`.
+            package struct relationshipsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTierInlineCreate/relationships/subscriptionPricePoint`.
+                package struct subscriptionPricePointPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTierInlineCreate/relationships/subscriptionPricePoint/data`.
+                    package struct dataPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTierInlineCreate/relationships/subscriptionPricePoint/data/id`.
+                        package var id: Swift.String
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTierInlineCreate/relationships/subscriptionPricePoint/data/type`.
+                        @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                            case subscriptionPricePoints = "subscriptionPricePoints"
+                        }
+                        /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTierInlineCreate/relationships/subscriptionPricePoint/data/type`.
+                        package var _type: Components.Schemas.SubscriptionPriceTierInlineCreate.relationshipsPayload.subscriptionPricePointPayload.dataPayload._typePayload
+                        /// Creates a new `dataPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - _type:
+                        package init(
+                            id: Swift.String,
+                            _type: Components.Schemas.SubscriptionPriceTierInlineCreate.relationshipsPayload.subscriptionPricePointPayload.dataPayload._typePayload
+                        ) {
+                            self.id = id
+                            self._type = _type
+                        }
+                        package enum CodingKeys: String, CodingKey {
+                            case id
+                            case _type = "type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTierInlineCreate/relationships/subscriptionPricePoint/data`.
+                    package var data: Components.Schemas.SubscriptionPriceTierInlineCreate.relationshipsPayload.subscriptionPricePointPayload.dataPayload?
+                    /// Creates a new `subscriptionPricePointPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - data:
+                    package init(data: Components.Schemas.SubscriptionPriceTierInlineCreate.relationshipsPayload.subscriptionPricePointPayload.dataPayload? = nil) {
+                        self.data = data
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case data
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTierInlineCreate/relationships/subscriptionPricePoint`.
+                package var subscriptionPricePoint: Components.Schemas.SubscriptionPriceTierInlineCreate.relationshipsPayload.subscriptionPricePointPayload?
+                /// Creates a new `relationshipsPayload`.
+                ///
+                /// - Parameters:
+                ///   - subscriptionPricePoint:
+                package init(subscriptionPricePoint: Components.Schemas.SubscriptionPriceTierInlineCreate.relationshipsPayload.subscriptionPricePointPayload? = nil) {
+                    self.subscriptionPricePoint = subscriptionPricePoint
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case subscriptionPricePoint
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTierInlineCreate/relationships`.
+            package var relationships: Components.Schemas.SubscriptionPriceTierInlineCreate.relationshipsPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTierInlineCreate/type`.
+            @frozen package enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case subscriptionPriceTiers = "subscriptionPriceTiers"
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionPriceTierInlineCreate/type`.
+            package var _type: Components.Schemas.SubscriptionPriceTierInlineCreate._typePayload
+            /// Creates a new `SubscriptionPriceTierInlineCreate`.
+            ///
+            /// - Parameters:
+            ///   - attributes:
+            ///   - id:
+            ///   - relationships:
+            ///   - _type:
+            package init(
+                attributes: Components.Schemas.SubscriptionPriceTierInlineCreate.attributesPayload? = nil,
+                id: Swift.String? = nil,
+                relationships: Components.Schemas.SubscriptionPriceTierInlineCreate.relationshipsPayload? = nil,
+                _type: Components.Schemas.SubscriptionPriceTierInlineCreate._typePayload
+            ) {
+                self.attributes = attributes
+                self.id = id
+                self.relationships = relationships
+                self._type = _type
+            }
+            package enum CodingKeys: String, CodingKey {
+                case attributes
+                case id
+                case relationships
+                case _type = "type"
             }
         }
         /// - Remark: Generated from `#/components/schemas/SubscriptionPromotionalOffer`.
@@ -37347,6 +39751,158 @@ package enum Components {
                 case _type = "type"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/SubscriptionResponse`.
+        package struct SubscriptionResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SubscriptionResponse/data`.
+            package var data: Components.Schemas.Subscription
+            /// - Remark: Generated from `#/components/schemas/SubscriptionResponse/includedPayload`.
+            @frozen package enum includedPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SubscriptionResponse/includedPayload/PromotedPurchase`.
+                case promotedPurchases(Components.Schemas.PromotedPurchase)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionResponse/includedPayload/RetentionMessage`.
+                case retentionMessages(Components.Schemas.RetentionMessage)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionResponse/includedPayload/RetentionOffer`.
+                case retentionOffers(Components.Schemas.RetentionOffer)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionResponse/includedPayload/SubscriptionAppStoreReviewScreenshot`.
+                case subscriptionAppStoreReviewScreenshots(Components.Schemas.SubscriptionAppStoreReviewScreenshot)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionResponse/includedPayload/SubscriptionAvailability`.
+                case subscriptionAvailabilities(Components.Schemas.SubscriptionAvailability)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionResponse/includedPayload/SubscriptionGroup`.
+                case subscriptionGroups(Components.Schemas.SubscriptionGroup)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionResponse/includedPayload/SubscriptionImage`.
+                case subscriptionImages(Components.Schemas.SubscriptionImage)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionResponse/includedPayload/SubscriptionIntroductoryOffer`.
+                case subscriptionIntroductoryOffers(Components.Schemas.SubscriptionIntroductoryOffer)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionResponse/includedPayload/SubscriptionLocalization`.
+                case subscriptionLocalizations(Components.Schemas.SubscriptionLocalization)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionResponse/includedPayload/SubscriptionOfferCode`.
+                case subscriptionOfferCodes(Components.Schemas.SubscriptionOfferCode)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionResponse/includedPayload/SubscriptionPlanAvailability`.
+                case subscriptionPlanAvailabilities(Components.Schemas.SubscriptionPlanAvailability)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionResponse/includedPayload/SubscriptionPrice`.
+                case subscriptionPrices(Components.Schemas.SubscriptionPrice)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionResponse/includedPayload/SubscriptionPriceTier`.
+                case subscriptionPriceTiers(Components.Schemas.SubscriptionPriceTier)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionResponse/includedPayload/SubscriptionPromotionalOffer`.
+                case subscriptionPromotionalOffers(Components.Schemas.SubscriptionPromotionalOffer)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionResponse/includedPayload/SubscriptionVersion`.
+                case subscriptionVersions(Components.Schemas.SubscriptionVersion)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionResponse/includedPayload/WinBackOffer`.
+                case winBackOffers(Components.Schemas.WinBackOffer)
+                package enum CodingKeys: String, CodingKey {
+                    case _type = "type"
+                }
+                package init(from decoder: any Swift.Decoder) throws {
+                    let container = try decoder.container(keyedBy: CodingKeys.self)
+                    let discriminator = try container.decode(
+                        Swift.String.self,
+                        forKey: ._type
+                    )
+                    switch discriminator {
+                    case "promotedPurchases":
+                        self = .promotedPurchases(try .init(from: decoder))
+                    case "retentionMessages":
+                        self = .retentionMessages(try .init(from: decoder))
+                    case "retentionOffers":
+                        self = .retentionOffers(try .init(from: decoder))
+                    case "subscriptionAppStoreReviewScreenshots":
+                        self = .subscriptionAppStoreReviewScreenshots(try .init(from: decoder))
+                    case "subscriptionAvailabilities":
+                        self = .subscriptionAvailabilities(try .init(from: decoder))
+                    case "subscriptionGroups":
+                        self = .subscriptionGroups(try .init(from: decoder))
+                    case "subscriptionImages":
+                        self = .subscriptionImages(try .init(from: decoder))
+                    case "subscriptionIntroductoryOffers":
+                        self = .subscriptionIntroductoryOffers(try .init(from: decoder))
+                    case "subscriptionLocalizations":
+                        self = .subscriptionLocalizations(try .init(from: decoder))
+                    case "subscriptionOfferCodes":
+                        self = .subscriptionOfferCodes(try .init(from: decoder))
+                    case "subscriptionPlanAvailabilities":
+                        self = .subscriptionPlanAvailabilities(try .init(from: decoder))
+                    case "subscriptionPrices":
+                        self = .subscriptionPrices(try .init(from: decoder))
+                    case "subscriptionPriceTiers":
+                        self = .subscriptionPriceTiers(try .init(from: decoder))
+                    case "subscriptionPromotionalOffers":
+                        self = .subscriptionPromotionalOffers(try .init(from: decoder))
+                    case "subscriptionVersions":
+                        self = .subscriptionVersions(try .init(from: decoder))
+                    case "winBackOffers":
+                        self = .winBackOffers(try .init(from: decoder))
+                    default:
+                        throw Swift.DecodingError.unknownOneOfDiscriminator(
+                            discriminatorKey: CodingKeys._type,
+                            discriminatorValue: discriminator,
+                            codingPath: decoder.codingPath
+                        )
+                    }
+                }
+                package func encode(to encoder: any Swift.Encoder) throws {
+                    switch self {
+                    case let .promotedPurchases(value):
+                        try value.encode(to: encoder)
+                    case let .retentionMessages(value):
+                        try value.encode(to: encoder)
+                    case let .retentionOffers(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionAppStoreReviewScreenshots(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionAvailabilities(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionGroups(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionImages(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionIntroductoryOffers(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionLocalizations(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionOfferCodes(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionPlanAvailabilities(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionPrices(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionPriceTiers(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionPromotionalOffers(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionVersions(value):
+                        try value.encode(to: encoder)
+                    case let .winBackOffers(value):
+                        try value.encode(to: encoder)
+                    }
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SubscriptionResponse/included`.
+            package typealias includedPayload = [Components.Schemas.SubscriptionResponse.includedPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/SubscriptionResponse/included`.
+            package var included: Components.Schemas.SubscriptionResponse.includedPayload?
+            /// - Remark: Generated from `#/components/schemas/SubscriptionResponse/links`.
+            package var links: Components.Schemas.DocumentLinks
+            /// Creates a new `SubscriptionResponse`.
+            ///
+            /// - Parameters:
+            ///   - data:
+            ///   - included:
+            ///   - links:
+            package init(
+                data: Components.Schemas.Subscription,
+                included: Components.Schemas.SubscriptionResponse.includedPayload? = nil,
+                links: Components.Schemas.DocumentLinks
+            ) {
+                self.data = data
+                self.included = included
+                self.links = links
+            }
+            package enum CodingKeys: String, CodingKey {
+                case data
+                case included
+                case links
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse`.
         package struct SubscriptionsResponse: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/data`.
@@ -37377,6 +39933,8 @@ package enum Components {
                 case subscriptionPlanAvailabilities(Components.Schemas.SubscriptionPlanAvailability)
                 /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/includedPayload/SubscriptionPrice`.
                 case subscriptionPrices(Components.Schemas.SubscriptionPrice)
+                /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/includedPayload/SubscriptionPriceTier`.
+                case subscriptionPriceTiers(Components.Schemas.SubscriptionPriceTier)
                 /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/includedPayload/SubscriptionPromotionalOffer`.
                 case subscriptionPromotionalOffers(Components.Schemas.SubscriptionPromotionalOffer)
                 /// - Remark: Generated from `#/components/schemas/SubscriptionsResponse/includedPayload/SubscriptionVersion`.
@@ -37417,6 +39975,8 @@ package enum Components {
                         self = .subscriptionPlanAvailabilities(try .init(from: decoder))
                     case "subscriptionPrices":
                         self = .subscriptionPrices(try .init(from: decoder))
+                    case "subscriptionPriceTiers":
+                        self = .subscriptionPriceTiers(try .init(from: decoder))
                     case "subscriptionPromotionalOffers":
                         self = .subscriptionPromotionalOffers(try .init(from: decoder))
                     case "subscriptionVersions":
@@ -37456,6 +40016,8 @@ package enum Components {
                     case let .subscriptionPlanAvailabilities(value):
                         try value.encode(to: encoder)
                     case let .subscriptionPrices(value):
+                        try value.encode(to: encoder)
+                    case let .subscriptionPriceTiers(value):
                         try value.encode(to: encoder)
                     case let .subscriptionPromotionalOffers(value):
                         try value.encode(to: encoder)
@@ -42088,6 +44650,7 @@ package enum Operations {
                     case subscriptionStatusUrlVersionForSandbox = "subscriptionStatusUrlVersionForSandbox"
                     case contentRightsDeclaration = "contentRightsDeclaration"
                     case streamlinedPurchasingEnabled = "streamlinedPurchasingEnabled"
+                    case groupPurchaseInvitationMode = "groupPurchaseInvitationMode"
                     case accessibilityDeclarations = "accessibilityDeclarations"
                     case appEncryptionDeclarations = "appEncryptionDeclarations"
                     case appStoreIcon = "appStoreIcon"
@@ -43259,6 +45822,7 @@ package enum Operations {
                     case subscriptionStatusUrlVersionForSandbox = "subscriptionStatusUrlVersionForSandbox"
                     case contentRightsDeclaration = "contentRightsDeclaration"
                     case streamlinedPurchasingEnabled = "streamlinedPurchasingEnabled"
+                    case groupPurchaseInvitationMode = "groupPurchaseInvitationMode"
                     case accessibilityDeclarations = "accessibilityDeclarations"
                     case appEncryptionDeclarations = "appEncryptionDeclarations"
                     case appStoreIcon = "appStoreIcon"
@@ -44996,6 +47560,7 @@ package enum Operations {
                     case subscriptionStatusUrlVersionForSandbox = "subscriptionStatusUrlVersionForSandbox"
                     case contentRightsDeclaration = "contentRightsDeclaration"
                     case streamlinedPurchasingEnabled = "streamlinedPurchasingEnabled"
+                    case groupPurchaseInvitationMode = "groupPurchaseInvitationMode"
                     case accessibilityDeclarations = "accessibilityDeclarations"
                     case appEncryptionDeclarations = "appEncryptionDeclarations"
                     case appStoreIcon = "appStoreIcon"
@@ -47909,6 +50474,7 @@ package enum Operations {
                     case subscriptionStatusUrlVersionForSandbox = "subscriptionStatusUrlVersionForSandbox"
                     case contentRightsDeclaration = "contentRightsDeclaration"
                     case streamlinedPurchasingEnabled = "streamlinedPurchasingEnabled"
+                    case groupPurchaseInvitationMode = "groupPurchaseInvitationMode"
                     case accessibilityDeclarations = "accessibilityDeclarations"
                     case appEncryptionDeclarations = "appEncryptionDeclarations"
                     case appStoreIcon = "appStoreIcon"
@@ -53725,6 +56291,7 @@ package enum Operations {
                     case subscriptionStatusUrlVersionForSandbox = "subscriptionStatusUrlVersionForSandbox"
                     case contentRightsDeclaration = "contentRightsDeclaration"
                     case streamlinedPurchasingEnabled = "streamlinedPurchasingEnabled"
+                    case groupPurchaseInvitationMode = "groupPurchaseInvitationMode"
                     case accessibilityDeclarations = "accessibilityDeclarations"
                     case appEncryptionDeclarations = "appEncryptionDeclarations"
                     case appStoreIcon = "appStoreIcon"
@@ -56633,6 +59200,7 @@ package enum Operations {
                     case subscriptionStatusUrlVersionForSandbox = "subscriptionStatusUrlVersionForSandbox"
                     case contentRightsDeclaration = "contentRightsDeclaration"
                     case streamlinedPurchasingEnabled = "streamlinedPurchasingEnabled"
+                    case groupPurchaseInvitationMode = "groupPurchaseInvitationMode"
                     case accessibilityDeclarations = "accessibilityDeclarations"
                     case appEncryptionDeclarations = "appEncryptionDeclarations"
                     case appStoreIcon = "appStoreIcon"
@@ -57446,6 +60014,7 @@ package enum Operations {
                     case subscriptionStatusUrlVersionForSandbox = "subscriptionStatusUrlVersionForSandbox"
                     case contentRightsDeclaration = "contentRightsDeclaration"
                     case streamlinedPurchasingEnabled = "streamlinedPurchasingEnabled"
+                    case groupPurchaseInvitationMode = "groupPurchaseInvitationMode"
                     case accessibilityDeclarations = "accessibilityDeclarations"
                     case appEncryptionDeclarations = "appEncryptionDeclarations"
                     case appStoreIcon = "appStoreIcon"
@@ -58579,6 +61148,7 @@ package enum Operations {
                     case subscriptionStatusUrlVersionForSandbox = "subscriptionStatusUrlVersionForSandbox"
                     case contentRightsDeclaration = "contentRightsDeclaration"
                     case streamlinedPurchasingEnabled = "streamlinedPurchasingEnabled"
+                    case groupPurchaseInvitationMode = "groupPurchaseInvitationMode"
                     case accessibilityDeclarations = "accessibilityDeclarations"
                     case appEncryptionDeclarations = "appEncryptionDeclarations"
                     case appStoreIcon = "appStoreIcon"
@@ -59559,6 +62129,7 @@ package enum Operations {
                     case subscriptionStatusUrlVersionForSandbox = "subscriptionStatusUrlVersionForSandbox"
                     case contentRightsDeclaration = "contentRightsDeclaration"
                     case streamlinedPurchasingEnabled = "streamlinedPurchasingEnabled"
+                    case groupPurchaseInvitationMode = "groupPurchaseInvitationMode"
                     case accessibilityDeclarations = "accessibilityDeclarations"
                     case appEncryptionDeclarations = "appEncryptionDeclarations"
                     case appStoreIcon = "appStoreIcon"
@@ -61009,6 +63580,1350 @@ package enum Operations {
             }
         }
     }
+    /// - Remark: HTTP `POST /v1/subscriptionGroupLocalizations`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionGroupLocalizations/post(subscriptionGroupLocalizations_createInstance)`.
+    package enum subscriptionGroupLocalizations_createInstance {
+        package static let id: Swift.String = "subscriptionGroupLocalizations_createInstance"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/POST/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionGroupLocalizations_createInstance.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionGroupLocalizations_createInstance.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.subscriptionGroupLocalizations_createInstance.Input.Headers
+            /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/POST/requestBody`.
+            @frozen package enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/POST/requestBody/content/application\/json`.
+                case json(Components.Schemas.SubscriptionGroupLocalizationCreateRequest)
+            }
+            package var body: Operations.subscriptionGroupLocalizations_createInstance.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            package init(
+                headers: Operations.subscriptionGroupLocalizations_createInstance.Input.Headers = .init(),
+                body: Operations.subscriptionGroupLocalizations_createInstance.Input.Body
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Created: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/POST/responses/201/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/POST/responses/201/content/application\/json`.
+                    case json(Components.Schemas.SubscriptionGroupLocalizationResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.SubscriptionGroupLocalizationResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroupLocalizations_createInstance.Output.Created.Body
+                /// Creates a new `Created`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroupLocalizations_createInstance.Output.Created.Body) {
+                    self.body = body
+                }
+            }
+            /// Single SubscriptionGroupLocalization
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroupLocalizations/post(subscriptionGroupLocalizations_createInstance)/responses/201`.
+            ///
+            /// HTTP response code: `201 created`.
+            case created(Operations.subscriptionGroupLocalizations_createInstance.Output.Created)
+            /// The associated value of the enum case if `self` is `.created`.
+            ///
+            /// - Throws: An error if `self` is not `.created`.
+            /// - SeeAlso: `.created`.
+            package var created: Operations.subscriptionGroupLocalizations_createInstance.Output.Created {
+                get throws {
+                    switch self {
+                    case let .created(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "created",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/POST/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroupLocalizations_createInstance.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroupLocalizations_createInstance.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroupLocalizations/post(subscriptionGroupLocalizations_createInstance)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.subscriptionGroupLocalizations_createInstance.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.subscriptionGroupLocalizations_createInstance.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/POST/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/POST/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroupLocalizations_createInstance.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroupLocalizations_createInstance.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroupLocalizations/post(subscriptionGroupLocalizations_createInstance)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.subscriptionGroupLocalizations_createInstance.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.subscriptionGroupLocalizations_createInstance.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/POST/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/POST/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroupLocalizations_createInstance.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroupLocalizations_createInstance.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroupLocalizations/post(subscriptionGroupLocalizations_createInstance)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.subscriptionGroupLocalizations_createInstance.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.subscriptionGroupLocalizations_createInstance.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Conflict: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/POST/responses/409/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/POST/responses/409/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroupLocalizations_createInstance.Output.Conflict.Body
+                /// Creates a new `Conflict`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroupLocalizations_createInstance.Output.Conflict.Body) {
+                    self.body = body
+                }
+            }
+            /// Request entity error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroupLocalizations/post(subscriptionGroupLocalizations_createInstance)/responses/409`.
+            ///
+            /// HTTP response code: `409 conflict`.
+            case conflict(Operations.subscriptionGroupLocalizations_createInstance.Output.Conflict)
+            /// The associated value of the enum case if `self` is `.conflict`.
+            ///
+            /// - Throws: An error if `self` is not `.conflict`.
+            /// - SeeAlso: `.conflict`.
+            package var conflict: Operations.subscriptionGroupLocalizations_createInstance.Output.Conflict {
+                get throws {
+                    switch self {
+                    case let .conflict(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "conflict",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct UnprocessableContent: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/POST/responses/422/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/POST/responses/422/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroupLocalizations_createInstance.Output.UnprocessableContent.Body
+                /// Creates a new `UnprocessableContent`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroupLocalizations_createInstance.Output.UnprocessableContent.Body) {
+                    self.body = body
+                }
+            }
+            /// Unprocessable request entity error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroupLocalizations/post(subscriptionGroupLocalizations_createInstance)/responses/422`.
+            ///
+            /// HTTP response code: `422 unprocessableContent`.
+            case unprocessableContent(Operations.subscriptionGroupLocalizations_createInstance.Output.UnprocessableContent)
+            /// The associated value of the enum case if `self` is `.unprocessableContent`.
+            ///
+            /// - Throws: An error if `self` is not `.unprocessableContent`.
+            /// - SeeAlso: `.unprocessableContent`.
+            package var unprocessableContent: Operations.subscriptionGroupLocalizations_createInstance.Output.UnprocessableContent {
+                get throws {
+                    switch self {
+                    case let .unprocessableContent(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unprocessableContent",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/POST/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/POST/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroupLocalizations_createInstance.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroupLocalizations_createInstance.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroupLocalizations/post(subscriptionGroupLocalizations_createInstance)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.subscriptionGroupLocalizations_createInstance.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.subscriptionGroupLocalizations_createInstance.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// - Remark: HTTP `PATCH /v1/subscriptionGroupLocalizations/{id}`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionGroupLocalizations/{id}/patch(subscriptionGroupLocalizations_updateInstance)`.
+    package enum subscriptionGroupLocalizations_updateInstance {
+        package static let id: Swift.String = "subscriptionGroupLocalizations_updateInstance"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/{id}/PATCH/path`.
+            package struct Path: Sendable, Hashable {
+                /// the id of the requested resource
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/{id}/PATCH/path/id`.
+                package var id: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - id: the id of the requested resource
+                package init(id: Swift.String) {
+                    self.id = id
+                }
+            }
+            package var path: Operations.subscriptionGroupLocalizations_updateInstance.Input.Path
+            /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/{id}/PATCH/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionGroupLocalizations_updateInstance.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionGroupLocalizations_updateInstance.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.subscriptionGroupLocalizations_updateInstance.Input.Headers
+            /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/{id}/PATCH/requestBody`.
+            @frozen package enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/{id}/PATCH/requestBody/content/application\/json`.
+                case json(Components.Schemas.SubscriptionGroupLocalizationUpdateRequest)
+            }
+            package var body: Operations.subscriptionGroupLocalizations_updateInstance.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            ///   - body:
+            package init(
+                path: Operations.subscriptionGroupLocalizations_updateInstance.Input.Path,
+                headers: Operations.subscriptionGroupLocalizations_updateInstance.Input.Headers = .init(),
+                body: Operations.subscriptionGroupLocalizations_updateInstance.Input.Body
+            ) {
+                self.path = path
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/{id}/PATCH/responses/200/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/{id}/PATCH/responses/200/content/application\/json`.
+                    case json(Components.Schemas.SubscriptionGroupLocalizationResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.SubscriptionGroupLocalizationResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroupLocalizations_updateInstance.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroupLocalizations_updateInstance.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Single SubscriptionGroupLocalization
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroupLocalizations/{id}/patch(subscriptionGroupLocalizations_updateInstance)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.subscriptionGroupLocalizations_updateInstance.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            package var ok: Operations.subscriptionGroupLocalizations_updateInstance.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/{id}/PATCH/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/{id}/PATCH/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroupLocalizations_updateInstance.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroupLocalizations_updateInstance.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroupLocalizations/{id}/patch(subscriptionGroupLocalizations_updateInstance)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.subscriptionGroupLocalizations_updateInstance.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.subscriptionGroupLocalizations_updateInstance.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/{id}/PATCH/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/{id}/PATCH/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroupLocalizations_updateInstance.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroupLocalizations_updateInstance.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroupLocalizations/{id}/patch(subscriptionGroupLocalizations_updateInstance)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.subscriptionGroupLocalizations_updateInstance.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.subscriptionGroupLocalizations_updateInstance.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/{id}/PATCH/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/{id}/PATCH/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroupLocalizations_updateInstance.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroupLocalizations_updateInstance.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroupLocalizations/{id}/patch(subscriptionGroupLocalizations_updateInstance)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.subscriptionGroupLocalizations_updateInstance.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.subscriptionGroupLocalizations_updateInstance.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/{id}/PATCH/responses/404/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/{id}/PATCH/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroupLocalizations_updateInstance.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroupLocalizations_updateInstance.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Not found error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroupLocalizations/{id}/patch(subscriptionGroupLocalizations_updateInstance)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.subscriptionGroupLocalizations_updateInstance.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            package var notFound: Operations.subscriptionGroupLocalizations_updateInstance.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Conflict: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/{id}/PATCH/responses/409/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/{id}/PATCH/responses/409/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroupLocalizations_updateInstance.Output.Conflict.Body
+                /// Creates a new `Conflict`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroupLocalizations_updateInstance.Output.Conflict.Body) {
+                    self.body = body
+                }
+            }
+            /// Request entity error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroupLocalizations/{id}/patch(subscriptionGroupLocalizations_updateInstance)/responses/409`.
+            ///
+            /// HTTP response code: `409 conflict`.
+            case conflict(Operations.subscriptionGroupLocalizations_updateInstance.Output.Conflict)
+            /// The associated value of the enum case if `self` is `.conflict`.
+            ///
+            /// - Throws: An error if `self` is not `.conflict`.
+            /// - SeeAlso: `.conflict`.
+            package var conflict: Operations.subscriptionGroupLocalizations_updateInstance.Output.Conflict {
+                get throws {
+                    switch self {
+                    case let .conflict(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "conflict",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct UnprocessableContent: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/{id}/PATCH/responses/422/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/{id}/PATCH/responses/422/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroupLocalizations_updateInstance.Output.UnprocessableContent.Body
+                /// Creates a new `UnprocessableContent`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroupLocalizations_updateInstance.Output.UnprocessableContent.Body) {
+                    self.body = body
+                }
+            }
+            /// Unprocessable request entity error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroupLocalizations/{id}/patch(subscriptionGroupLocalizations_updateInstance)/responses/422`.
+            ///
+            /// HTTP response code: `422 unprocessableContent`.
+            case unprocessableContent(Operations.subscriptionGroupLocalizations_updateInstance.Output.UnprocessableContent)
+            /// The associated value of the enum case if `self` is `.unprocessableContent`.
+            ///
+            /// - Throws: An error if `self` is not `.unprocessableContent`.
+            /// - SeeAlso: `.unprocessableContent`.
+            package var unprocessableContent: Operations.subscriptionGroupLocalizations_updateInstance.Output.UnprocessableContent {
+                get throws {
+                    switch self {
+                    case let .unprocessableContent(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unprocessableContent",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/{id}/PATCH/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroupLocalizations/{id}/PATCH/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroupLocalizations_updateInstance.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroupLocalizations_updateInstance.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroupLocalizations/{id}/patch(subscriptionGroupLocalizations_updateInstance)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.subscriptionGroupLocalizations_updateInstance.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.subscriptionGroupLocalizations_updateInstance.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// - Remark: HTTP `POST /v1/subscriptionGroups`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionGroups/post(subscriptionGroups_createInstance)`.
+    package enum subscriptionGroups_createInstance {
+        package static let id: Swift.String = "subscriptionGroups_createInstance"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/subscriptionGroups/POST/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionGroups_createInstance.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionGroups_createInstance.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.subscriptionGroups_createInstance.Input.Headers
+            /// - Remark: Generated from `#/paths/v1/subscriptionGroups/POST/requestBody`.
+            @frozen package enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/POST/requestBody/content/application\/json`.
+                case json(Components.Schemas.SubscriptionGroupCreateRequest)
+            }
+            package var body: Operations.subscriptionGroups_createInstance.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            package init(
+                headers: Operations.subscriptionGroups_createInstance.Input.Headers = .init(),
+                body: Operations.subscriptionGroups_createInstance.Input.Body
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Created: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/POST/responses/201/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroups/POST/responses/201/content/application\/json`.
+                    case json(Components.Schemas.SubscriptionGroupResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.SubscriptionGroupResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroups_createInstance.Output.Created.Body
+                /// Creates a new `Created`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroups_createInstance.Output.Created.Body) {
+                    self.body = body
+                }
+            }
+            /// Single SubscriptionGroup
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroups/post(subscriptionGroups_createInstance)/responses/201`.
+            ///
+            /// HTTP response code: `201 created`.
+            case created(Operations.subscriptionGroups_createInstance.Output.Created)
+            /// The associated value of the enum case if `self` is `.created`.
+            ///
+            /// - Throws: An error if `self` is not `.created`.
+            /// - SeeAlso: `.created`.
+            package var created: Operations.subscriptionGroups_createInstance.Output.Created {
+                get throws {
+                    switch self {
+                    case let .created(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "created",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/POST/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroups/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroups_createInstance.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroups_createInstance.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroups/post(subscriptionGroups_createInstance)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.subscriptionGroups_createInstance.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.subscriptionGroups_createInstance.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/POST/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroups/POST/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroups_createInstance.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroups_createInstance.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroups/post(subscriptionGroups_createInstance)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.subscriptionGroups_createInstance.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.subscriptionGroups_createInstance.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/POST/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroups/POST/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroups_createInstance.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroups_createInstance.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroups/post(subscriptionGroups_createInstance)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.subscriptionGroups_createInstance.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.subscriptionGroups_createInstance.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Conflict: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/POST/responses/409/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroups/POST/responses/409/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroups_createInstance.Output.Conflict.Body
+                /// Creates a new `Conflict`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroups_createInstance.Output.Conflict.Body) {
+                    self.body = body
+                }
+            }
+            /// Request entity error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroups/post(subscriptionGroups_createInstance)/responses/409`.
+            ///
+            /// HTTP response code: `409 conflict`.
+            case conflict(Operations.subscriptionGroups_createInstance.Output.Conflict)
+            /// The associated value of the enum case if `self` is `.conflict`.
+            ///
+            /// - Throws: An error if `self` is not `.conflict`.
+            /// - SeeAlso: `.conflict`.
+            package var conflict: Operations.subscriptionGroups_createInstance.Output.Conflict {
+                get throws {
+                    switch self {
+                    case let .conflict(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "conflict",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct UnprocessableContent: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/POST/responses/422/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroups/POST/responses/422/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroups_createInstance.Output.UnprocessableContent.Body
+                /// Creates a new `UnprocessableContent`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroups_createInstance.Output.UnprocessableContent.Body) {
+                    self.body = body
+                }
+            }
+            /// Unprocessable request entity error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroups/post(subscriptionGroups_createInstance)/responses/422`.
+            ///
+            /// HTTP response code: `422 unprocessableContent`.
+            case unprocessableContent(Operations.subscriptionGroups_createInstance.Output.UnprocessableContent)
+            /// The associated value of the enum case if `self` is `.unprocessableContent`.
+            ///
+            /// - Throws: An error if `self` is not `.unprocessableContent`.
+            /// - SeeAlso: `.unprocessableContent`.
+            package var unprocessableContent: Operations.subscriptionGroups_createInstance.Output.UnprocessableContent {
+                get throws {
+                    switch self {
+                    case let .unprocessableContent(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unprocessableContent",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionGroups/POST/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionGroups/POST/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionGroups_createInstance.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionGroups_createInstance.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionGroups/post(subscriptionGroups_createInstance)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.subscriptionGroups_createInstance.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.subscriptionGroups_createInstance.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
     /// - Remark: HTTP `GET /v1/subscriptionGroups/{id}/subscriptionGroupLocalizations`.
     /// - Remark: Generated from `#/paths//v1/subscriptionGroups/{id}/subscriptionGroupLocalizations/get(subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated)`.
     package enum subscriptionGroups_subscriptionGroupLocalizations_getToManyRelated {
@@ -61665,6 +65580,7 @@ package enum Operations {
                     case planType = "planType"
                     case territory = "territory"
                     case subscriptionPricePoint = "subscriptionPricePoint"
+                    case additionalPriceTiers = "additionalPriceTiers"
                 }
                 /// - Remark: Generated from `#/paths/v1/subscriptionGroups/{id}/subscriptions/GET/query/fields[subscriptionPrices]`.
                 package typealias fields_lbrack_subscriptionPrices_rbrack_Payload = [Operations.subscriptionGroups_subscriptions_getToManyRelated.Input.Query.fields_lbrack_subscriptionPrices_rbrack_PayloadPayload]
@@ -62341,6 +66257,4989 @@ package enum Operations {
             }
         }
     }
+    /// - Remark: HTTP `POST /v1/subscriptionLocalizations`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionLocalizations/post(subscriptionLocalizations_createInstance)`.
+    package enum subscriptionLocalizations_createInstance {
+        package static let id: Swift.String = "subscriptionLocalizations_createInstance"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/POST/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionLocalizations_createInstance.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionLocalizations_createInstance.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.subscriptionLocalizations_createInstance.Input.Headers
+            /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/POST/requestBody`.
+            @frozen package enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/POST/requestBody/content/application\/json`.
+                case json(Components.Schemas.SubscriptionLocalizationCreateRequest)
+            }
+            package var body: Operations.subscriptionLocalizations_createInstance.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            package init(
+                headers: Operations.subscriptionLocalizations_createInstance.Input.Headers = .init(),
+                body: Operations.subscriptionLocalizations_createInstance.Input.Body
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Created: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/POST/responses/201/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/POST/responses/201/content/application\/json`.
+                    case json(Components.Schemas.SubscriptionLocalizationResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.SubscriptionLocalizationResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionLocalizations_createInstance.Output.Created.Body
+                /// Creates a new `Created`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionLocalizations_createInstance.Output.Created.Body) {
+                    self.body = body
+                }
+            }
+            /// Single SubscriptionLocalization
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionLocalizations/post(subscriptionLocalizations_createInstance)/responses/201`.
+            ///
+            /// HTTP response code: `201 created`.
+            case created(Operations.subscriptionLocalizations_createInstance.Output.Created)
+            /// The associated value of the enum case if `self` is `.created`.
+            ///
+            /// - Throws: An error if `self` is not `.created`.
+            /// - SeeAlso: `.created`.
+            package var created: Operations.subscriptionLocalizations_createInstance.Output.Created {
+                get throws {
+                    switch self {
+                    case let .created(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "created",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/POST/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionLocalizations_createInstance.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionLocalizations_createInstance.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionLocalizations/post(subscriptionLocalizations_createInstance)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.subscriptionLocalizations_createInstance.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.subscriptionLocalizations_createInstance.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/POST/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/POST/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionLocalizations_createInstance.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionLocalizations_createInstance.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionLocalizations/post(subscriptionLocalizations_createInstance)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.subscriptionLocalizations_createInstance.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.subscriptionLocalizations_createInstance.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/POST/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/POST/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionLocalizations_createInstance.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionLocalizations_createInstance.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionLocalizations/post(subscriptionLocalizations_createInstance)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.subscriptionLocalizations_createInstance.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.subscriptionLocalizations_createInstance.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Conflict: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/POST/responses/409/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/POST/responses/409/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionLocalizations_createInstance.Output.Conflict.Body
+                /// Creates a new `Conflict`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionLocalizations_createInstance.Output.Conflict.Body) {
+                    self.body = body
+                }
+            }
+            /// Request entity error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionLocalizations/post(subscriptionLocalizations_createInstance)/responses/409`.
+            ///
+            /// HTTP response code: `409 conflict`.
+            case conflict(Operations.subscriptionLocalizations_createInstance.Output.Conflict)
+            /// The associated value of the enum case if `self` is `.conflict`.
+            ///
+            /// - Throws: An error if `self` is not `.conflict`.
+            /// - SeeAlso: `.conflict`.
+            package var conflict: Operations.subscriptionLocalizations_createInstance.Output.Conflict {
+                get throws {
+                    switch self {
+                    case let .conflict(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "conflict",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct UnprocessableContent: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/POST/responses/422/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/POST/responses/422/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionLocalizations_createInstance.Output.UnprocessableContent.Body
+                /// Creates a new `UnprocessableContent`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionLocalizations_createInstance.Output.UnprocessableContent.Body) {
+                    self.body = body
+                }
+            }
+            /// Unprocessable request entity error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionLocalizations/post(subscriptionLocalizations_createInstance)/responses/422`.
+            ///
+            /// HTTP response code: `422 unprocessableContent`.
+            case unprocessableContent(Operations.subscriptionLocalizations_createInstance.Output.UnprocessableContent)
+            /// The associated value of the enum case if `self` is `.unprocessableContent`.
+            ///
+            /// - Throws: An error if `self` is not `.unprocessableContent`.
+            /// - SeeAlso: `.unprocessableContent`.
+            package var unprocessableContent: Operations.subscriptionLocalizations_createInstance.Output.UnprocessableContent {
+                get throws {
+                    switch self {
+                    case let .unprocessableContent(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unprocessableContent",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/POST/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/POST/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionLocalizations_createInstance.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionLocalizations_createInstance.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionLocalizations/post(subscriptionLocalizations_createInstance)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.subscriptionLocalizations_createInstance.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.subscriptionLocalizations_createInstance.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// - Remark: HTTP `PATCH /v1/subscriptionLocalizations/{id}`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionLocalizations/{id}/patch(subscriptionLocalizations_updateInstance)`.
+    package enum subscriptionLocalizations_updateInstance {
+        package static let id: Swift.String = "subscriptionLocalizations_updateInstance"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/{id}/PATCH/path`.
+            package struct Path: Sendable, Hashable {
+                /// the id of the requested resource
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/{id}/PATCH/path/id`.
+                package var id: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - id: the id of the requested resource
+                package init(id: Swift.String) {
+                    self.id = id
+                }
+            }
+            package var path: Operations.subscriptionLocalizations_updateInstance.Input.Path
+            /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/{id}/PATCH/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionLocalizations_updateInstance.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionLocalizations_updateInstance.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.subscriptionLocalizations_updateInstance.Input.Headers
+            /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/{id}/PATCH/requestBody`.
+            @frozen package enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/{id}/PATCH/requestBody/content/application\/json`.
+                case json(Components.Schemas.SubscriptionLocalizationUpdateRequest)
+            }
+            package var body: Operations.subscriptionLocalizations_updateInstance.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            ///   - body:
+            package init(
+                path: Operations.subscriptionLocalizations_updateInstance.Input.Path,
+                headers: Operations.subscriptionLocalizations_updateInstance.Input.Headers = .init(),
+                body: Operations.subscriptionLocalizations_updateInstance.Input.Body
+            ) {
+                self.path = path
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/{id}/PATCH/responses/200/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/{id}/PATCH/responses/200/content/application\/json`.
+                    case json(Components.Schemas.SubscriptionLocalizationResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.SubscriptionLocalizationResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionLocalizations_updateInstance.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionLocalizations_updateInstance.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Single SubscriptionLocalization
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionLocalizations/{id}/patch(subscriptionLocalizations_updateInstance)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.subscriptionLocalizations_updateInstance.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            package var ok: Operations.subscriptionLocalizations_updateInstance.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/{id}/PATCH/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/{id}/PATCH/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionLocalizations_updateInstance.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionLocalizations_updateInstance.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionLocalizations/{id}/patch(subscriptionLocalizations_updateInstance)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.subscriptionLocalizations_updateInstance.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.subscriptionLocalizations_updateInstance.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/{id}/PATCH/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/{id}/PATCH/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionLocalizations_updateInstance.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionLocalizations_updateInstance.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionLocalizations/{id}/patch(subscriptionLocalizations_updateInstance)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.subscriptionLocalizations_updateInstance.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.subscriptionLocalizations_updateInstance.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/{id}/PATCH/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/{id}/PATCH/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionLocalizations_updateInstance.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionLocalizations_updateInstance.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionLocalizations/{id}/patch(subscriptionLocalizations_updateInstance)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.subscriptionLocalizations_updateInstance.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.subscriptionLocalizations_updateInstance.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/{id}/PATCH/responses/404/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/{id}/PATCH/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionLocalizations_updateInstance.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionLocalizations_updateInstance.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Not found error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionLocalizations/{id}/patch(subscriptionLocalizations_updateInstance)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.subscriptionLocalizations_updateInstance.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            package var notFound: Operations.subscriptionLocalizations_updateInstance.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Conflict: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/{id}/PATCH/responses/409/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/{id}/PATCH/responses/409/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionLocalizations_updateInstance.Output.Conflict.Body
+                /// Creates a new `Conflict`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionLocalizations_updateInstance.Output.Conflict.Body) {
+                    self.body = body
+                }
+            }
+            /// Request entity error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionLocalizations/{id}/patch(subscriptionLocalizations_updateInstance)/responses/409`.
+            ///
+            /// HTTP response code: `409 conflict`.
+            case conflict(Operations.subscriptionLocalizations_updateInstance.Output.Conflict)
+            /// The associated value of the enum case if `self` is `.conflict`.
+            ///
+            /// - Throws: An error if `self` is not `.conflict`.
+            /// - SeeAlso: `.conflict`.
+            package var conflict: Operations.subscriptionLocalizations_updateInstance.Output.Conflict {
+                get throws {
+                    switch self {
+                    case let .conflict(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "conflict",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct UnprocessableContent: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/{id}/PATCH/responses/422/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/{id}/PATCH/responses/422/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionLocalizations_updateInstance.Output.UnprocessableContent.Body
+                /// Creates a new `UnprocessableContent`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionLocalizations_updateInstance.Output.UnprocessableContent.Body) {
+                    self.body = body
+                }
+            }
+            /// Unprocessable request entity error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionLocalizations/{id}/patch(subscriptionLocalizations_updateInstance)/responses/422`.
+            ///
+            /// HTTP response code: `422 unprocessableContent`.
+            case unprocessableContent(Operations.subscriptionLocalizations_updateInstance.Output.UnprocessableContent)
+            /// The associated value of the enum case if `self` is `.unprocessableContent`.
+            ///
+            /// - Throws: An error if `self` is not `.unprocessableContent`.
+            /// - SeeAlso: `.unprocessableContent`.
+            package var unprocessableContent: Operations.subscriptionLocalizations_updateInstance.Output.UnprocessableContent {
+                get throws {
+                    switch self {
+                    case let .unprocessableContent(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unprocessableContent",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/{id}/PATCH/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionLocalizations/{id}/PATCH/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionLocalizations_updateInstance.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionLocalizations_updateInstance.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionLocalizations/{id}/patch(subscriptionLocalizations_updateInstance)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.subscriptionLocalizations_updateInstance.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.subscriptionLocalizations_updateInstance.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// - Remark: HTTP `POST /v1/subscriptionPlanAvailabilities`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/post(subscriptionPlanAvailabilities_createInstance)`.
+    package enum subscriptionPlanAvailabilities_createInstance {
+        package static let id: Swift.String = "subscriptionPlanAvailabilities_createInstance"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/POST/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionPlanAvailabilities_createInstance.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionPlanAvailabilities_createInstance.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.subscriptionPlanAvailabilities_createInstance.Input.Headers
+            /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/POST/requestBody`.
+            @frozen package enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/POST/requestBody/content/application\/json`.
+                case json(Components.Schemas.SubscriptionPlanAvailabilityCreateRequest)
+            }
+            package var body: Operations.subscriptionPlanAvailabilities_createInstance.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            package init(
+                headers: Operations.subscriptionPlanAvailabilities_createInstance.Input.Headers = .init(),
+                body: Operations.subscriptionPlanAvailabilities_createInstance.Input.Body
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Created: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/POST/responses/201/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/POST/responses/201/content/application\/json`.
+                    case json(Components.Schemas.SubscriptionPlanAvailabilityResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.SubscriptionPlanAvailabilityResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPlanAvailabilities_createInstance.Output.Created.Body
+                /// Creates a new `Created`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPlanAvailabilities_createInstance.Output.Created.Body) {
+                    self.body = body
+                }
+            }
+            /// Single SubscriptionPlanAvailability
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/post(subscriptionPlanAvailabilities_createInstance)/responses/201`.
+            ///
+            /// HTTP response code: `201 created`.
+            case created(Operations.subscriptionPlanAvailabilities_createInstance.Output.Created)
+            /// The associated value of the enum case if `self` is `.created`.
+            ///
+            /// - Throws: An error if `self` is not `.created`.
+            /// - SeeAlso: `.created`.
+            package var created: Operations.subscriptionPlanAvailabilities_createInstance.Output.Created {
+                get throws {
+                    switch self {
+                    case let .created(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "created",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/POST/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPlanAvailabilities_createInstance.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPlanAvailabilities_createInstance.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/post(subscriptionPlanAvailabilities_createInstance)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.subscriptionPlanAvailabilities_createInstance.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.subscriptionPlanAvailabilities_createInstance.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/POST/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/POST/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPlanAvailabilities_createInstance.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPlanAvailabilities_createInstance.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/post(subscriptionPlanAvailabilities_createInstance)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.subscriptionPlanAvailabilities_createInstance.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.subscriptionPlanAvailabilities_createInstance.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/POST/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/POST/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPlanAvailabilities_createInstance.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPlanAvailabilities_createInstance.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/post(subscriptionPlanAvailabilities_createInstance)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.subscriptionPlanAvailabilities_createInstance.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.subscriptionPlanAvailabilities_createInstance.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Conflict: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/POST/responses/409/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/POST/responses/409/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPlanAvailabilities_createInstance.Output.Conflict.Body
+                /// Creates a new `Conflict`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPlanAvailabilities_createInstance.Output.Conflict.Body) {
+                    self.body = body
+                }
+            }
+            /// Request entity error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/post(subscriptionPlanAvailabilities_createInstance)/responses/409`.
+            ///
+            /// HTTP response code: `409 conflict`.
+            case conflict(Operations.subscriptionPlanAvailabilities_createInstance.Output.Conflict)
+            /// The associated value of the enum case if `self` is `.conflict`.
+            ///
+            /// - Throws: An error if `self` is not `.conflict`.
+            /// - SeeAlso: `.conflict`.
+            package var conflict: Operations.subscriptionPlanAvailabilities_createInstance.Output.Conflict {
+                get throws {
+                    switch self {
+                    case let .conflict(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "conflict",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct UnprocessableContent: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/POST/responses/422/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/POST/responses/422/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPlanAvailabilities_createInstance.Output.UnprocessableContent.Body
+                /// Creates a new `UnprocessableContent`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPlanAvailabilities_createInstance.Output.UnprocessableContent.Body) {
+                    self.body = body
+                }
+            }
+            /// Unprocessable request entity error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/post(subscriptionPlanAvailabilities_createInstance)/responses/422`.
+            ///
+            /// HTTP response code: `422 unprocessableContent`.
+            case unprocessableContent(Operations.subscriptionPlanAvailabilities_createInstance.Output.UnprocessableContent)
+            /// The associated value of the enum case if `self` is `.unprocessableContent`.
+            ///
+            /// - Throws: An error if `self` is not `.unprocessableContent`.
+            /// - SeeAlso: `.unprocessableContent`.
+            package var unprocessableContent: Operations.subscriptionPlanAvailabilities_createInstance.Output.UnprocessableContent {
+                get throws {
+                    switch self {
+                    case let .unprocessableContent(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unprocessableContent",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/POST/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/POST/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPlanAvailabilities_createInstance.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPlanAvailabilities_createInstance.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/post(subscriptionPlanAvailabilities_createInstance)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.subscriptionPlanAvailabilities_createInstance.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.subscriptionPlanAvailabilities_createInstance.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// - Remark: HTTP `PATCH /v1/subscriptionPlanAvailabilities/{id}`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/{id}/patch(subscriptionPlanAvailabilities_updateInstance)`.
+    package enum subscriptionPlanAvailabilities_updateInstance {
+        package static let id: Swift.String = "subscriptionPlanAvailabilities_updateInstance"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/PATCH/path`.
+            package struct Path: Sendable, Hashable {
+                /// the id of the requested resource
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/PATCH/path/id`.
+                package var id: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - id: the id of the requested resource
+                package init(id: Swift.String) {
+                    self.id = id
+                }
+            }
+            package var path: Operations.subscriptionPlanAvailabilities_updateInstance.Input.Path
+            /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/PATCH/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionPlanAvailabilities_updateInstance.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionPlanAvailabilities_updateInstance.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.subscriptionPlanAvailabilities_updateInstance.Input.Headers
+            /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/PATCH/requestBody`.
+            @frozen package enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/PATCH/requestBody/content/application\/json`.
+                case json(Components.Schemas.SubscriptionPlanAvailabilityUpdateRequest)
+            }
+            package var body: Operations.subscriptionPlanAvailabilities_updateInstance.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            ///   - body:
+            package init(
+                path: Operations.subscriptionPlanAvailabilities_updateInstance.Input.Path,
+                headers: Operations.subscriptionPlanAvailabilities_updateInstance.Input.Headers = .init(),
+                body: Operations.subscriptionPlanAvailabilities_updateInstance.Input.Body
+            ) {
+                self.path = path
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/PATCH/responses/200/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/PATCH/responses/200/content/application\/json`.
+                    case json(Components.Schemas.SubscriptionPlanAvailabilityResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.SubscriptionPlanAvailabilityResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPlanAvailabilities_updateInstance.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPlanAvailabilities_updateInstance.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Single SubscriptionPlanAvailability
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/{id}/patch(subscriptionPlanAvailabilities_updateInstance)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.subscriptionPlanAvailabilities_updateInstance.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            package var ok: Operations.subscriptionPlanAvailabilities_updateInstance.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/PATCH/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/PATCH/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPlanAvailabilities_updateInstance.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPlanAvailabilities_updateInstance.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/{id}/patch(subscriptionPlanAvailabilities_updateInstance)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.subscriptionPlanAvailabilities_updateInstance.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.subscriptionPlanAvailabilities_updateInstance.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/PATCH/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/PATCH/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPlanAvailabilities_updateInstance.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPlanAvailabilities_updateInstance.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/{id}/patch(subscriptionPlanAvailabilities_updateInstance)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.subscriptionPlanAvailabilities_updateInstance.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.subscriptionPlanAvailabilities_updateInstance.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/PATCH/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/PATCH/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPlanAvailabilities_updateInstance.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPlanAvailabilities_updateInstance.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/{id}/patch(subscriptionPlanAvailabilities_updateInstance)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.subscriptionPlanAvailabilities_updateInstance.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.subscriptionPlanAvailabilities_updateInstance.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/PATCH/responses/404/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/PATCH/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPlanAvailabilities_updateInstance.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPlanAvailabilities_updateInstance.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Not found error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/{id}/patch(subscriptionPlanAvailabilities_updateInstance)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.subscriptionPlanAvailabilities_updateInstance.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            package var notFound: Operations.subscriptionPlanAvailabilities_updateInstance.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Conflict: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/PATCH/responses/409/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/PATCH/responses/409/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPlanAvailabilities_updateInstance.Output.Conflict.Body
+                /// Creates a new `Conflict`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPlanAvailabilities_updateInstance.Output.Conflict.Body) {
+                    self.body = body
+                }
+            }
+            /// Request entity error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/{id}/patch(subscriptionPlanAvailabilities_updateInstance)/responses/409`.
+            ///
+            /// HTTP response code: `409 conflict`.
+            case conflict(Operations.subscriptionPlanAvailabilities_updateInstance.Output.Conflict)
+            /// The associated value of the enum case if `self` is `.conflict`.
+            ///
+            /// - Throws: An error if `self` is not `.conflict`.
+            /// - SeeAlso: `.conflict`.
+            package var conflict: Operations.subscriptionPlanAvailabilities_updateInstance.Output.Conflict {
+                get throws {
+                    switch self {
+                    case let .conflict(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "conflict",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct UnprocessableContent: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/PATCH/responses/422/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/PATCH/responses/422/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPlanAvailabilities_updateInstance.Output.UnprocessableContent.Body
+                /// Creates a new `UnprocessableContent`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPlanAvailabilities_updateInstance.Output.UnprocessableContent.Body) {
+                    self.body = body
+                }
+            }
+            /// Unprocessable request entity error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/{id}/patch(subscriptionPlanAvailabilities_updateInstance)/responses/422`.
+            ///
+            /// HTTP response code: `422 unprocessableContent`.
+            case unprocessableContent(Operations.subscriptionPlanAvailabilities_updateInstance.Output.UnprocessableContent)
+            /// The associated value of the enum case if `self` is `.unprocessableContent`.
+            ///
+            /// - Throws: An error if `self` is not `.unprocessableContent`.
+            /// - SeeAlso: `.unprocessableContent`.
+            package var unprocessableContent: Operations.subscriptionPlanAvailabilities_updateInstance.Output.UnprocessableContent {
+                get throws {
+                    switch self {
+                    case let .unprocessableContent(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unprocessableContent",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/PATCH/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/PATCH/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPlanAvailabilities_updateInstance.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPlanAvailabilities_updateInstance.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/{id}/patch(subscriptionPlanAvailabilities_updateInstance)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.subscriptionPlanAvailabilities_updateInstance.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.subscriptionPlanAvailabilities_updateInstance.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// - Remark: HTTP `GET /v1/subscriptionPlanAvailabilities/{id}/availableTerritories`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/{id}/availableTerritories/get(subscriptionPlanAvailabilities_availableTerritories_getToManyRelated)`.
+    package enum subscriptionPlanAvailabilities_availableTerritories_getToManyRelated {
+        package static let id: Swift.String = "subscriptionPlanAvailabilities_availableTerritories_getToManyRelated"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/availableTerritories/GET/path`.
+            package struct Path: Sendable, Hashable {
+                /// the id of the requested resource
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/availableTerritories/GET/path/id`.
+                package var id: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - id: the id of the requested resource
+                package init(id: Swift.String) {
+                    self.id = id
+                }
+            }
+            package var path: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Input.Path
+            /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/availableTerritories/GET/query`.
+            package struct Query: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/availableTerritories/GET/query/fields_lbrack_territories_rbrack_Payload`.
+                @frozen package enum fields_lbrack_territories_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case currency = "currency"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/availableTerritories/GET/query/fields[territories]`.
+                package typealias fields_lbrack_territories_rbrack_Payload = [Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type territories
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/availableTerritories/GET/query/fields[territories]`.
+                package var fields_lbrack_territories_rbrack_: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_Payload?
+                /// maximum resources per page
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/availableTerritories/GET/query/limit`.
+                package var limit: Swift.Int?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - fields_lbrack_territories_rbrack_: the fields to include for returned resources of type territories
+                ///   - limit: maximum resources per page
+                package init(
+                    fields_lbrack_territories_rbrack_: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_Payload? = nil,
+                    limit: Swift.Int? = nil
+                ) {
+                    self.fields_lbrack_territories_rbrack_ = fields_lbrack_territories_rbrack_
+                    self.limit = limit
+                }
+            }
+            package var query: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Input.Query
+            /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/availableTerritories/GET/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            package init(
+                path: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Input.Path,
+                query: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Input.Query = .init(),
+                headers: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/availableTerritories/GET/responses/200/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/availableTerritories/GET/responses/200/content/application\/json`.
+                    case json(Components.Schemas.TerritoriesResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.TerritoriesResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// List of Territories
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/{id}/availableTerritories/get(subscriptionPlanAvailabilities_availableTerritories_getToManyRelated)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            package var ok: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/availableTerritories/GET/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/availableTerritories/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/{id}/availableTerritories/get(subscriptionPlanAvailabilities_availableTerritories_getToManyRelated)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/availableTerritories/GET/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/availableTerritories/GET/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/{id}/availableTerritories/get(subscriptionPlanAvailabilities_availableTerritories_getToManyRelated)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/availableTerritories/GET/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/availableTerritories/GET/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/{id}/availableTerritories/get(subscriptionPlanAvailabilities_availableTerritories_getToManyRelated)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/availableTerritories/GET/responses/404/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/availableTerritories/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Not found error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/{id}/availableTerritories/get(subscriptionPlanAvailabilities_availableTerritories_getToManyRelated)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            package var notFound: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/availableTerritories/GET/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPlanAvailabilities/{id}/availableTerritories/GET/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPlanAvailabilities/{id}/availableTerritories/get(subscriptionPlanAvailabilities_availableTerritories_getToManyRelated)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.subscriptionPlanAvailabilities_availableTerritories_getToManyRelated.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// - Remark: HTTP `POST /v1/subscriptionPriceChangePreviews`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionPriceChangePreviews/post(subscriptionPriceChangePreviews_createInstance)`.
+    package enum subscriptionPriceChangePreviews_createInstance {
+        package static let id: Swift.String = "subscriptionPriceChangePreviews_createInstance"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/subscriptionPriceChangePreviews/POST/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionPriceChangePreviews_createInstance.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionPriceChangePreviews_createInstance.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.subscriptionPriceChangePreviews_createInstance.Input.Headers
+            /// - Remark: Generated from `#/paths/v1/subscriptionPriceChangePreviews/POST/requestBody`.
+            @frozen package enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPriceChangePreviews/POST/requestBody/content/application\/json`.
+                case json(Components.Schemas.SubscriptionPriceChangePreviewCreateRequest)
+            }
+            package var body: Operations.subscriptionPriceChangePreviews_createInstance.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            package init(
+                headers: Operations.subscriptionPriceChangePreviews_createInstance.Input.Headers = .init(),
+                body: Operations.subscriptionPriceChangePreviews_createInstance.Input.Body
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Created: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPriceChangePreviews/POST/responses/201/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPriceChangePreviews/POST/responses/201/content/application\/json`.
+                    case json(Components.Schemas.SubscriptionPriceChangePreviewResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.SubscriptionPriceChangePreviewResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPriceChangePreviews_createInstance.Output.Created.Body
+                /// Creates a new `Created`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPriceChangePreviews_createInstance.Output.Created.Body) {
+                    self.body = body
+                }
+            }
+            /// Single SubscriptionPriceChangePreview
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPriceChangePreviews/post(subscriptionPriceChangePreviews_createInstance)/responses/201`.
+            ///
+            /// HTTP response code: `201 created`.
+            case created(Operations.subscriptionPriceChangePreviews_createInstance.Output.Created)
+            /// The associated value of the enum case if `self` is `.created`.
+            ///
+            /// - Throws: An error if `self` is not `.created`.
+            /// - SeeAlso: `.created`.
+            package var created: Operations.subscriptionPriceChangePreviews_createInstance.Output.Created {
+                get throws {
+                    switch self {
+                    case let .created(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "created",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPriceChangePreviews/POST/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPriceChangePreviews/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPriceChangePreviews_createInstance.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPriceChangePreviews_createInstance.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPriceChangePreviews/post(subscriptionPriceChangePreviews_createInstance)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.subscriptionPriceChangePreviews_createInstance.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.subscriptionPriceChangePreviews_createInstance.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPriceChangePreviews/POST/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPriceChangePreviews/POST/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPriceChangePreviews_createInstance.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPriceChangePreviews_createInstance.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPriceChangePreviews/post(subscriptionPriceChangePreviews_createInstance)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.subscriptionPriceChangePreviews_createInstance.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.subscriptionPriceChangePreviews_createInstance.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPriceChangePreviews/POST/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPriceChangePreviews/POST/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPriceChangePreviews_createInstance.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPriceChangePreviews_createInstance.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPriceChangePreviews/post(subscriptionPriceChangePreviews_createInstance)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.subscriptionPriceChangePreviews_createInstance.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.subscriptionPriceChangePreviews_createInstance.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Conflict: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPriceChangePreviews/POST/responses/409/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPriceChangePreviews/POST/responses/409/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPriceChangePreviews_createInstance.Output.Conflict.Body
+                /// Creates a new `Conflict`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPriceChangePreviews_createInstance.Output.Conflict.Body) {
+                    self.body = body
+                }
+            }
+            /// Request entity error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPriceChangePreviews/post(subscriptionPriceChangePreviews_createInstance)/responses/409`.
+            ///
+            /// HTTP response code: `409 conflict`.
+            case conflict(Operations.subscriptionPriceChangePreviews_createInstance.Output.Conflict)
+            /// The associated value of the enum case if `self` is `.conflict`.
+            ///
+            /// - Throws: An error if `self` is not `.conflict`.
+            /// - SeeAlso: `.conflict`.
+            package var conflict: Operations.subscriptionPriceChangePreviews_createInstance.Output.Conflict {
+                get throws {
+                    switch self {
+                    case let .conflict(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "conflict",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct UnprocessableContent: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPriceChangePreviews/POST/responses/422/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPriceChangePreviews/POST/responses/422/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPriceChangePreviews_createInstance.Output.UnprocessableContent.Body
+                /// Creates a new `UnprocessableContent`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPriceChangePreviews_createInstance.Output.UnprocessableContent.Body) {
+                    self.body = body
+                }
+            }
+            /// Unprocessable request entity error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPriceChangePreviews/post(subscriptionPriceChangePreviews_createInstance)/responses/422`.
+            ///
+            /// HTTP response code: `422 unprocessableContent`.
+            case unprocessableContent(Operations.subscriptionPriceChangePreviews_createInstance.Output.UnprocessableContent)
+            /// The associated value of the enum case if `self` is `.unprocessableContent`.
+            ///
+            /// - Throws: An error if `self` is not `.unprocessableContent`.
+            /// - SeeAlso: `.unprocessableContent`.
+            package var unprocessableContent: Operations.subscriptionPriceChangePreviews_createInstance.Output.UnprocessableContent {
+                get throws {
+                    switch self {
+                    case let .unprocessableContent(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unprocessableContent",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPriceChangePreviews/POST/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPriceChangePreviews/POST/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPriceChangePreviews_createInstance.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPriceChangePreviews_createInstance.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPriceChangePreviews/post(subscriptionPriceChangePreviews_createInstance)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.subscriptionPriceChangePreviews_createInstance.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.subscriptionPriceChangePreviews_createInstance.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// - Remark: HTTP `GET /v1/subscriptionPricePoints/{id}/equalizations`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionPricePoints/{id}/equalizations/get(subscriptionPricePoints_equalizations_getToManyRelated)`.
+    package enum subscriptionPricePoints_equalizations_getToManyRelated {
+        package static let id: Swift.String = "subscriptionPricePoints_equalizations_getToManyRelated"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/path`.
+            package struct Path: Sendable, Hashable {
+                /// the id of the requested resource
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/path/id`.
+                package var id: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - id: the id of the requested resource
+                package init(id: Swift.String) {
+                    self.id = id
+                }
+            }
+            package var path: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Input.Path
+            /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/query`.
+            package struct Query: Sendable, Hashable {
+                /// filter by id(s) of related 'territory'
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/query/filter[territory]`.
+                package var filter_lbrack_territory_rbrack_: [Swift.String]?
+                /// filter by id(s) of related 'subscription'
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/query/filter[subscription]`.
+                package var filter_lbrack_subscription_rbrack_: [Swift.String]?
+                /// filter by upfrontPricePointId
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/query/filter[upfrontPricePointId]`.
+                package var filter_lbrack_upfrontPricePointId_rbrack_: [Swift.String]?
+                /// filter by planType
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/query/filter[planType]`.
+                package var filter_lbrack_planType_rbrack_: [Swift.String]?
+                /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/query/fields_lbrack_subscriptionPricePoints_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionPricePoints_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case customerPrice = "customerPrice"
+                    case proceeds = "proceeds"
+                    case proceedsYear2 = "proceedsYear2"
+                    case territory = "territory"
+                    case equalizations = "equalizations"
+                    case adjustedEqualizations = "adjustedEqualizations"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/query/fields[subscriptionPricePoints]`.
+                package typealias fields_lbrack_subscriptionPricePoints_rbrack_Payload = [Operations.subscriptionPricePoints_equalizations_getToManyRelated.Input.Query.fields_lbrack_subscriptionPricePoints_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionPricePoints
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/query/fields[subscriptionPricePoints]`.
+                package var fields_lbrack_subscriptionPricePoints_rbrack_: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Input.Query.fields_lbrack_subscriptionPricePoints_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/query/fields_lbrack_territories_rbrack_Payload`.
+                @frozen package enum fields_lbrack_territories_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case currency = "currency"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/query/fields[territories]`.
+                package typealias fields_lbrack_territories_rbrack_Payload = [Operations.subscriptionPricePoints_equalizations_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type territories
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/query/fields[territories]`.
+                package var fields_lbrack_territories_rbrack_: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_Payload?
+                /// maximum resources per page
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/query/limit`.
+                package var limit: Swift.Int?
+                /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/query/includePayload`.
+                @frozen package enum includePayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case territory = "territory"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/query/include`.
+                package typealias includePayload = [Operations.subscriptionPricePoints_equalizations_getToManyRelated.Input.Query.includePayloadPayload]
+                /// comma-separated list of relationships to include
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/query/include`.
+                package var include: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Input.Query.includePayload?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - filter_lbrack_territory_rbrack_: filter by id(s) of related 'territory'
+                ///   - filter_lbrack_subscription_rbrack_: filter by id(s) of related 'subscription'
+                ///   - filter_lbrack_upfrontPricePointId_rbrack_: filter by upfrontPricePointId
+                ///   - filter_lbrack_planType_rbrack_: filter by planType
+                ///   - fields_lbrack_subscriptionPricePoints_rbrack_: the fields to include for returned resources of type subscriptionPricePoints
+                ///   - fields_lbrack_territories_rbrack_: the fields to include for returned resources of type territories
+                ///   - limit: maximum resources per page
+                ///   - include: comma-separated list of relationships to include
+                package init(
+                    filter_lbrack_territory_rbrack_: [Swift.String]? = nil,
+                    filter_lbrack_subscription_rbrack_: [Swift.String]? = nil,
+                    filter_lbrack_upfrontPricePointId_rbrack_: [Swift.String]? = nil,
+                    filter_lbrack_planType_rbrack_: [Swift.String]? = nil,
+                    fields_lbrack_subscriptionPricePoints_rbrack_: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Input.Query.fields_lbrack_subscriptionPricePoints_rbrack_Payload? = nil,
+                    fields_lbrack_territories_rbrack_: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_Payload? = nil,
+                    limit: Swift.Int? = nil,
+                    include: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Input.Query.includePayload? = nil
+                ) {
+                    self.filter_lbrack_territory_rbrack_ = filter_lbrack_territory_rbrack_
+                    self.filter_lbrack_subscription_rbrack_ = filter_lbrack_subscription_rbrack_
+                    self.filter_lbrack_upfrontPricePointId_rbrack_ = filter_lbrack_upfrontPricePointId_rbrack_
+                    self.filter_lbrack_planType_rbrack_ = filter_lbrack_planType_rbrack_
+                    self.fields_lbrack_subscriptionPricePoints_rbrack_ = fields_lbrack_subscriptionPricePoints_rbrack_
+                    self.fields_lbrack_territories_rbrack_ = fields_lbrack_territories_rbrack_
+                    self.limit = limit
+                    self.include = include
+                }
+            }
+            package var query: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Input.Query
+            /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionPricePoints_equalizations_getToManyRelated.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionPricePoints_equalizations_getToManyRelated.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            package init(
+                path: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Input.Path,
+                query: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Input.Query = .init(),
+                headers: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/responses/200/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/responses/200/content/application\/json`.
+                    case json(Components.Schemas.SubscriptionPricePointsResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.SubscriptionPricePointsResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            default:
+                                try throwUnexpectedResponseBody(
+                                    expectedContent: "application/json",
+                                    body: self
+                                )
+                            }
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/responses/200/content/text\/csv`.
+                    case csv(OpenAPIRuntime.HTTPBody)
+                    /// The associated value of the enum case if `self` is `.csv`.
+                    ///
+                    /// - Throws: An error if `self` is not `.csv`.
+                    /// - SeeAlso: `.csv`.
+                    package var csv: OpenAPIRuntime.HTTPBody {
+                        get throws {
+                            switch self {
+                            case let .csv(body):
+                                return body
+                            default:
+                                try throwUnexpectedResponseBody(
+                                    expectedContent: "text/csv",
+                                    body: self
+                                )
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// List of SubscriptionPricePoints
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPricePoints/{id}/equalizations/get(subscriptionPricePoints_equalizations_getToManyRelated)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            package var ok: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPricePoints/{id}/equalizations/get(subscriptionPricePoints_equalizations_getToManyRelated)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPricePoints/{id}/equalizations/get(subscriptionPricePoints_equalizations_getToManyRelated)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPricePoints/{id}/equalizations/get(subscriptionPricePoints_equalizations_getToManyRelated)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/responses/404/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Not found error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPricePoints/{id}/equalizations/get(subscriptionPricePoints_equalizations_getToManyRelated)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            package var notFound: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPricePoints/{id}/equalizations/GET/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPricePoints/{id}/equalizations/get(subscriptionPricePoints_equalizations_getToManyRelated)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.subscriptionPricePoints_equalizations_getToManyRelated.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case csv
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                case "text/csv":
+                    self = .csv
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                case .csv:
+                    return "text/csv"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json,
+                    .csv
+                ]
+            }
+        }
+    }
+    /// - Remark: HTTP `POST /v1/subscriptionPrices`.
+    /// - Remark: Generated from `#/paths//v1/subscriptionPrices/post(subscriptionPrices_createInstance)`.
+    package enum subscriptionPrices_createInstance {
+        package static let id: Swift.String = "subscriptionPrices_createInstance"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/subscriptionPrices/POST/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionPrices_createInstance.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptionPrices_createInstance.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.subscriptionPrices_createInstance.Input.Headers
+            /// - Remark: Generated from `#/paths/v1/subscriptionPrices/POST/requestBody`.
+            @frozen package enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPrices/POST/requestBody/content/application\/json`.
+                case json(Components.Schemas.SubscriptionPriceCreateRequest)
+            }
+            package var body: Operations.subscriptionPrices_createInstance.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            package init(
+                headers: Operations.subscriptionPrices_createInstance.Input.Headers = .init(),
+                body: Operations.subscriptionPrices_createInstance.Input.Body
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Created: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPrices/POST/responses/201/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPrices/POST/responses/201/content/application\/json`.
+                    case json(Components.Schemas.SubscriptionPriceResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.SubscriptionPriceResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPrices_createInstance.Output.Created.Body
+                /// Creates a new `Created`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPrices_createInstance.Output.Created.Body) {
+                    self.body = body
+                }
+            }
+            /// Single SubscriptionPrice
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPrices/post(subscriptionPrices_createInstance)/responses/201`.
+            ///
+            /// HTTP response code: `201 created`.
+            case created(Operations.subscriptionPrices_createInstance.Output.Created)
+            /// The associated value of the enum case if `self` is `.created`.
+            ///
+            /// - Throws: An error if `self` is not `.created`.
+            /// - SeeAlso: `.created`.
+            package var created: Operations.subscriptionPrices_createInstance.Output.Created {
+                get throws {
+                    switch self {
+                    case let .created(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "created",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPrices/POST/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPrices/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPrices_createInstance.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPrices_createInstance.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPrices/post(subscriptionPrices_createInstance)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.subscriptionPrices_createInstance.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.subscriptionPrices_createInstance.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPrices/POST/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPrices/POST/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPrices_createInstance.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPrices_createInstance.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPrices/post(subscriptionPrices_createInstance)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.subscriptionPrices_createInstance.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.subscriptionPrices_createInstance.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPrices/POST/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPrices/POST/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPrices_createInstance.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPrices_createInstance.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPrices/post(subscriptionPrices_createInstance)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.subscriptionPrices_createInstance.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.subscriptionPrices_createInstance.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Conflict: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPrices/POST/responses/409/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPrices/POST/responses/409/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPrices_createInstance.Output.Conflict.Body
+                /// Creates a new `Conflict`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPrices_createInstance.Output.Conflict.Body) {
+                    self.body = body
+                }
+            }
+            /// Request entity error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPrices/post(subscriptionPrices_createInstance)/responses/409`.
+            ///
+            /// HTTP response code: `409 conflict`.
+            case conflict(Operations.subscriptionPrices_createInstance.Output.Conflict)
+            /// The associated value of the enum case if `self` is `.conflict`.
+            ///
+            /// - Throws: An error if `self` is not `.conflict`.
+            /// - SeeAlso: `.conflict`.
+            package var conflict: Operations.subscriptionPrices_createInstance.Output.Conflict {
+                get throws {
+                    switch self {
+                    case let .conflict(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "conflict",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct UnprocessableContent: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPrices/POST/responses/422/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPrices/POST/responses/422/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPrices_createInstance.Output.UnprocessableContent.Body
+                /// Creates a new `UnprocessableContent`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPrices_createInstance.Output.UnprocessableContent.Body) {
+                    self.body = body
+                }
+            }
+            /// Unprocessable request entity error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPrices/post(subscriptionPrices_createInstance)/responses/422`.
+            ///
+            /// HTTP response code: `422 unprocessableContent`.
+            case unprocessableContent(Operations.subscriptionPrices_createInstance.Output.UnprocessableContent)
+            /// The associated value of the enum case if `self` is `.unprocessableContent`.
+            ///
+            /// - Throws: An error if `self` is not `.unprocessableContent`.
+            /// - SeeAlso: `.unprocessableContent`.
+            package var unprocessableContent: Operations.subscriptionPrices_createInstance.Output.UnprocessableContent {
+                get throws {
+                    switch self {
+                    case let .unprocessableContent(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unprocessableContent",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptionPrices/POST/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptionPrices/POST/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptionPrices_createInstance.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptionPrices_createInstance.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptionPrices/post(subscriptionPrices_createInstance)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.subscriptionPrices_createInstance.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.subscriptionPrices_createInstance.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// - Remark: HTTP `POST /v1/subscriptions`.
+    /// - Remark: Generated from `#/paths//v1/subscriptions/post(subscriptions_createInstance)`.
+    package enum subscriptions_createInstance {
+        package static let id: Swift.String = "subscriptions_createInstance"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/subscriptions/POST/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptions_createInstance.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptions_createInstance.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.subscriptions_createInstance.Input.Headers
+            /// - Remark: Generated from `#/paths/v1/subscriptions/POST/requestBody`.
+            @frozen package enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/POST/requestBody/content/application\/json`.
+                case json(Components.Schemas.SubscriptionCreateRequest)
+            }
+            package var body: Operations.subscriptions_createInstance.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            package init(
+                headers: Operations.subscriptions_createInstance.Input.Headers = .init(),
+                body: Operations.subscriptions_createInstance.Input.Body
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Created: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/POST/responses/201/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/POST/responses/201/content/application\/json`.
+                    case json(Components.Schemas.SubscriptionResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.SubscriptionResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_createInstance.Output.Created.Body
+                /// Creates a new `Created`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_createInstance.Output.Created.Body) {
+                    self.body = body
+                }
+            }
+            /// Single Subscription
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/post(subscriptions_createInstance)/responses/201`.
+            ///
+            /// HTTP response code: `201 created`.
+            case created(Operations.subscriptions_createInstance.Output.Created)
+            /// The associated value of the enum case if `self` is `.created`.
+            ///
+            /// - Throws: An error if `self` is not `.created`.
+            /// - SeeAlso: `.created`.
+            package var created: Operations.subscriptions_createInstance.Output.Created {
+                get throws {
+                    switch self {
+                    case let .created(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "created",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/POST/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_createInstance.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_createInstance.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/post(subscriptions_createInstance)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.subscriptions_createInstance.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.subscriptions_createInstance.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/POST/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/POST/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_createInstance.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_createInstance.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/post(subscriptions_createInstance)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.subscriptions_createInstance.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.subscriptions_createInstance.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/POST/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/POST/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_createInstance.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_createInstance.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/post(subscriptions_createInstance)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.subscriptions_createInstance.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.subscriptions_createInstance.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Conflict: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/POST/responses/409/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/POST/responses/409/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_createInstance.Output.Conflict.Body
+                /// Creates a new `Conflict`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_createInstance.Output.Conflict.Body) {
+                    self.body = body
+                }
+            }
+            /// Request entity error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/post(subscriptions_createInstance)/responses/409`.
+            ///
+            /// HTTP response code: `409 conflict`.
+            case conflict(Operations.subscriptions_createInstance.Output.Conflict)
+            /// The associated value of the enum case if `self` is `.conflict`.
+            ///
+            /// - Throws: An error if `self` is not `.conflict`.
+            /// - SeeAlso: `.conflict`.
+            package var conflict: Operations.subscriptions_createInstance.Output.Conflict {
+                get throws {
+                    switch self {
+                    case let .conflict(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "conflict",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct UnprocessableContent: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/POST/responses/422/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/POST/responses/422/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_createInstance.Output.UnprocessableContent.Body
+                /// Creates a new `UnprocessableContent`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_createInstance.Output.UnprocessableContent.Body) {
+                    self.body = body
+                }
+            }
+            /// Unprocessable request entity error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/post(subscriptions_createInstance)/responses/422`.
+            ///
+            /// HTTP response code: `422 unprocessableContent`.
+            case unprocessableContent(Operations.subscriptions_createInstance.Output.UnprocessableContent)
+            /// The associated value of the enum case if `self` is `.unprocessableContent`.
+            ///
+            /// - Throws: An error if `self` is not `.unprocessableContent`.
+            /// - SeeAlso: `.unprocessableContent`.
+            package var unprocessableContent: Operations.subscriptions_createInstance.Output.UnprocessableContent {
+                get throws {
+                    switch self {
+                    case let .unprocessableContent(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unprocessableContent",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/POST/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/POST/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_createInstance.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_createInstance.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/post(subscriptions_createInstance)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.subscriptions_createInstance.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.subscriptions_createInstance.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// - Remark: HTTP `GET /v1/subscriptions/{id}/planAvailabilities`.
+    /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/planAvailabilities/get(subscriptions_planAvailabilities_getToManyRelated)`.
+    package enum subscriptions_planAvailabilities_getToManyRelated {
+        package static let id: Swift.String = "subscriptions_planAvailabilities_getToManyRelated"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/path`.
+            package struct Path: Sendable, Hashable {
+                /// the id of the requested resource
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/path/id`.
+                package var id: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - id: the id of the requested resource
+                package init(id: Swift.String) {
+                    self.id = id
+                }
+            }
+            package var path: Operations.subscriptions_planAvailabilities_getToManyRelated.Input.Path
+            /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/query`.
+            package struct Query: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/query/fields_lbrack_subscriptionPlanAvailabilities_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionPlanAvailabilities_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case availableInNewTerritories = "availableInNewTerritories"
+                    case planType = "planType"
+                    case availableTerritories = "availableTerritories"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/query/fields[subscriptionPlanAvailabilities]`.
+                package typealias fields_lbrack_subscriptionPlanAvailabilities_rbrack_Payload = [Operations.subscriptions_planAvailabilities_getToManyRelated.Input.Query.fields_lbrack_subscriptionPlanAvailabilities_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionPlanAvailabilities
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/query/fields[subscriptionPlanAvailabilities]`.
+                package var fields_lbrack_subscriptionPlanAvailabilities_rbrack_: Operations.subscriptions_planAvailabilities_getToManyRelated.Input.Query.fields_lbrack_subscriptionPlanAvailabilities_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/query/fields_lbrack_territories_rbrack_Payload`.
+                @frozen package enum fields_lbrack_territories_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case currency = "currency"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/query/fields[territories]`.
+                package typealias fields_lbrack_territories_rbrack_Payload = [Operations.subscriptions_planAvailabilities_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type territories
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/query/fields[territories]`.
+                package var fields_lbrack_territories_rbrack_: Operations.subscriptions_planAvailabilities_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_Payload?
+                /// maximum resources per page
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/query/limit`.
+                package var limit: Swift.Int?
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/query/includePayload`.
+                @frozen package enum includePayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case availableTerritories = "availableTerritories"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/query/include`.
+                package typealias includePayload = [Operations.subscriptions_planAvailabilities_getToManyRelated.Input.Query.includePayloadPayload]
+                /// comma-separated list of relationships to include
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/query/include`.
+                package var include: Operations.subscriptions_planAvailabilities_getToManyRelated.Input.Query.includePayload?
+                /// maximum number of related availableTerritories returned (when they are included)
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/query/limit[availableTerritories]`.
+                package var limit_lbrack_availableTerritories_rbrack_: Swift.Int?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - fields_lbrack_subscriptionPlanAvailabilities_rbrack_: the fields to include for returned resources of type subscriptionPlanAvailabilities
+                ///   - fields_lbrack_territories_rbrack_: the fields to include for returned resources of type territories
+                ///   - limit: maximum resources per page
+                ///   - include: comma-separated list of relationships to include
+                ///   - limit_lbrack_availableTerritories_rbrack_: maximum number of related availableTerritories returned (when they are included)
+                package init(
+                    fields_lbrack_subscriptionPlanAvailabilities_rbrack_: Operations.subscriptions_planAvailabilities_getToManyRelated.Input.Query.fields_lbrack_subscriptionPlanAvailabilities_rbrack_Payload? = nil,
+                    fields_lbrack_territories_rbrack_: Operations.subscriptions_planAvailabilities_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_Payload? = nil,
+                    limit: Swift.Int? = nil,
+                    include: Operations.subscriptions_planAvailabilities_getToManyRelated.Input.Query.includePayload? = nil,
+                    limit_lbrack_availableTerritories_rbrack_: Swift.Int? = nil
+                ) {
+                    self.fields_lbrack_subscriptionPlanAvailabilities_rbrack_ = fields_lbrack_subscriptionPlanAvailabilities_rbrack_
+                    self.fields_lbrack_territories_rbrack_ = fields_lbrack_territories_rbrack_
+                    self.limit = limit
+                    self.include = include
+                    self.limit_lbrack_availableTerritories_rbrack_ = limit_lbrack_availableTerritories_rbrack_
+                }
+            }
+            package var query: Operations.subscriptions_planAvailabilities_getToManyRelated.Input.Query
+            /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptions_planAvailabilities_getToManyRelated.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptions_planAvailabilities_getToManyRelated.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.subscriptions_planAvailabilities_getToManyRelated.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            package init(
+                path: Operations.subscriptions_planAvailabilities_getToManyRelated.Input.Path,
+                query: Operations.subscriptions_planAvailabilities_getToManyRelated.Input.Query = .init(),
+                headers: Operations.subscriptions_planAvailabilities_getToManyRelated.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/responses/200/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/responses/200/content/application\/json`.
+                    case json(Components.Schemas.SubscriptionPlanAvailabilitiesResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.SubscriptionPlanAvailabilitiesResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_planAvailabilities_getToManyRelated.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_planAvailabilities_getToManyRelated.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// List of SubscriptionPlanAvailabilities
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/planAvailabilities/get(subscriptions_planAvailabilities_getToManyRelated)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.subscriptions_planAvailabilities_getToManyRelated.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            package var ok: Operations.subscriptions_planAvailabilities_getToManyRelated.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_planAvailabilities_getToManyRelated.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_planAvailabilities_getToManyRelated.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/planAvailabilities/get(subscriptions_planAvailabilities_getToManyRelated)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.subscriptions_planAvailabilities_getToManyRelated.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.subscriptions_planAvailabilities_getToManyRelated.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_planAvailabilities_getToManyRelated.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_planAvailabilities_getToManyRelated.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/planAvailabilities/get(subscriptions_planAvailabilities_getToManyRelated)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.subscriptions_planAvailabilities_getToManyRelated.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.subscriptions_planAvailabilities_getToManyRelated.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_planAvailabilities_getToManyRelated.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_planAvailabilities_getToManyRelated.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/planAvailabilities/get(subscriptions_planAvailabilities_getToManyRelated)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.subscriptions_planAvailabilities_getToManyRelated.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.subscriptions_planAvailabilities_getToManyRelated.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/responses/404/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_planAvailabilities_getToManyRelated.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_planAvailabilities_getToManyRelated.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Not found error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/planAvailabilities/get(subscriptions_planAvailabilities_getToManyRelated)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.subscriptions_planAvailabilities_getToManyRelated.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            package var notFound: Operations.subscriptions_planAvailabilities_getToManyRelated.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/planAvailabilities/GET/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_planAvailabilities_getToManyRelated.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_planAvailabilities_getToManyRelated.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/planAvailabilities/get(subscriptions_planAvailabilities_getToManyRelated)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.subscriptions_planAvailabilities_getToManyRelated.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.subscriptions_planAvailabilities_getToManyRelated.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// - Remark: HTTP `GET /v1/subscriptions/{id}/pricePoints`.
+    /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/pricePoints/get(subscriptions_pricePoints_getToManyRelated)`.
+    package enum subscriptions_pricePoints_getToManyRelated {
+        package static let id: Swift.String = "subscriptions_pricePoints_getToManyRelated"
+        package struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/path`.
+            package struct Path: Sendable, Hashable {
+                /// the id of the requested resource
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/path/id`.
+                package var id: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - id: the id of the requested resource
+                package init(id: Swift.String) {
+                    self.id = id
+                }
+            }
+            package var path: Operations.subscriptions_pricePoints_getToManyRelated.Input.Path
+            /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/query`.
+            package struct Query: Sendable, Hashable {
+                /// filter by id(s) of related 'territory'
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/query/filter[territory]`.
+                package var filter_lbrack_territory_rbrack_: [Swift.String]?
+                /// filter by upfrontPricePointId
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/query/filter[upfrontPricePointId]`.
+                package var filter_lbrack_upfrontPricePointId_rbrack_: [Swift.String]?
+                /// filter by planType
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/query/filter[planType]`.
+                package var filter_lbrack_planType_rbrack_: [Swift.String]?
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/query/fields_lbrack_subscriptionPricePoints_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionPricePoints_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case customerPrice = "customerPrice"
+                    case proceeds = "proceeds"
+                    case proceedsYear2 = "proceedsYear2"
+                    case territory = "territory"
+                    case equalizations = "equalizations"
+                    case adjustedEqualizations = "adjustedEqualizations"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/query/fields[subscriptionPricePoints]`.
+                package typealias fields_lbrack_subscriptionPricePoints_rbrack_Payload = [Operations.subscriptions_pricePoints_getToManyRelated.Input.Query.fields_lbrack_subscriptionPricePoints_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionPricePoints
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/query/fields[subscriptionPricePoints]`.
+                package var fields_lbrack_subscriptionPricePoints_rbrack_: Operations.subscriptions_pricePoints_getToManyRelated.Input.Query.fields_lbrack_subscriptionPricePoints_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/query/fields_lbrack_territories_rbrack_Payload`.
+                @frozen package enum fields_lbrack_territories_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case currency = "currency"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/query/fields[territories]`.
+                package typealias fields_lbrack_territories_rbrack_Payload = [Operations.subscriptions_pricePoints_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type territories
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/query/fields[territories]`.
+                package var fields_lbrack_territories_rbrack_: Operations.subscriptions_pricePoints_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_Payload?
+                /// maximum resources per page
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/query/limit`.
+                package var limit: Swift.Int?
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/query/includePayload`.
+                @frozen package enum includePayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case territory = "territory"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/query/include`.
+                package typealias includePayload = [Operations.subscriptions_pricePoints_getToManyRelated.Input.Query.includePayloadPayload]
+                /// comma-separated list of relationships to include
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/query/include`.
+                package var include: Operations.subscriptions_pricePoints_getToManyRelated.Input.Query.includePayload?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - filter_lbrack_territory_rbrack_: filter by id(s) of related 'territory'
+                ///   - filter_lbrack_upfrontPricePointId_rbrack_: filter by upfrontPricePointId
+                ///   - filter_lbrack_planType_rbrack_: filter by planType
+                ///   - fields_lbrack_subscriptionPricePoints_rbrack_: the fields to include for returned resources of type subscriptionPricePoints
+                ///   - fields_lbrack_territories_rbrack_: the fields to include for returned resources of type territories
+                ///   - limit: maximum resources per page
+                ///   - include: comma-separated list of relationships to include
+                package init(
+                    filter_lbrack_territory_rbrack_: [Swift.String]? = nil,
+                    filter_lbrack_upfrontPricePointId_rbrack_: [Swift.String]? = nil,
+                    filter_lbrack_planType_rbrack_: [Swift.String]? = nil,
+                    fields_lbrack_subscriptionPricePoints_rbrack_: Operations.subscriptions_pricePoints_getToManyRelated.Input.Query.fields_lbrack_subscriptionPricePoints_rbrack_Payload? = nil,
+                    fields_lbrack_territories_rbrack_: Operations.subscriptions_pricePoints_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_Payload? = nil,
+                    limit: Swift.Int? = nil,
+                    include: Operations.subscriptions_pricePoints_getToManyRelated.Input.Query.includePayload? = nil
+                ) {
+                    self.filter_lbrack_territory_rbrack_ = filter_lbrack_territory_rbrack_
+                    self.filter_lbrack_upfrontPricePointId_rbrack_ = filter_lbrack_upfrontPricePointId_rbrack_
+                    self.filter_lbrack_planType_rbrack_ = filter_lbrack_planType_rbrack_
+                    self.fields_lbrack_subscriptionPricePoints_rbrack_ = fields_lbrack_subscriptionPricePoints_rbrack_
+                    self.fields_lbrack_territories_rbrack_ = fields_lbrack_territories_rbrack_
+                    self.limit = limit
+                    self.include = include
+                }
+            }
+            package var query: Operations.subscriptions_pricePoints_getToManyRelated.Input.Query
+            /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/header`.
+            package struct Headers: Sendable, Hashable {
+                package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptions_pricePoints_getToManyRelated.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                package init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.subscriptions_pricePoints_getToManyRelated.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            package var headers: Operations.subscriptions_pricePoints_getToManyRelated.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            package init(
+                path: Operations.subscriptions_pricePoints_getToManyRelated.Input.Path,
+                query: Operations.subscriptions_pricePoints_getToManyRelated.Input.Query = .init(),
+                headers: Operations.subscriptions_pricePoints_getToManyRelated.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen package enum Output: Sendable, Hashable {
+            package struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/responses/200/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/responses/200/content/application\/json`.
+                    case json(Components.Schemas.SubscriptionPricePointsResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.SubscriptionPricePointsResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            default:
+                                try throwUnexpectedResponseBody(
+                                    expectedContent: "application/json",
+                                    body: self
+                                )
+                            }
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/responses/200/content/text\/csv`.
+                    case csv(OpenAPIRuntime.HTTPBody)
+                    /// The associated value of the enum case if `self` is `.csv`.
+                    ///
+                    /// - Throws: An error if `self` is not `.csv`.
+                    /// - SeeAlso: `.csv`.
+                    package var csv: OpenAPIRuntime.HTTPBody {
+                        get throws {
+                            switch self {
+                            case let .csv(body):
+                                return body
+                            default:
+                                try throwUnexpectedResponseBody(
+                                    expectedContent: "text/csv",
+                                    body: self
+                                )
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_pricePoints_getToManyRelated.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_pricePoints_getToManyRelated.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// List of SubscriptionPricePoints
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/pricePoints/get(subscriptions_pricePoints_getToManyRelated)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.subscriptions_pricePoints_getToManyRelated.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            package var ok: Operations.subscriptions_pricePoints_getToManyRelated.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/responses/400/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_pricePoints_getToManyRelated.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_pricePoints_getToManyRelated.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Parameter error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/pricePoints/get(subscriptions_pricePoints_getToManyRelated)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.subscriptions_pricePoints_getToManyRelated.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            package var badRequest: Operations.subscriptions_pricePoints_getToManyRelated.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/responses/401/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/responses/401/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_pricePoints_getToManyRelated.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_pricePoints_getToManyRelated.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized error(s)
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/pricePoints/get(subscriptions_pricePoints_getToManyRelated)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.subscriptions_pricePoints_getToManyRelated.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            package var unauthorized: Operations.subscriptions_pricePoints_getToManyRelated.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/responses/403/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_pricePoints_getToManyRelated.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_pricePoints_getToManyRelated.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/pricePoints/get(subscriptions_pricePoints_getToManyRelated)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.subscriptions_pricePoints_getToManyRelated.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            package var forbidden: Operations.subscriptions_pricePoints_getToManyRelated.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/responses/404/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_pricePoints_getToManyRelated.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_pricePoints_getToManyRelated.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Not found error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/pricePoints/get(subscriptions_pricePoints_getToManyRelated)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.subscriptions_pricePoints_getToManyRelated.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            package var notFound: Operations.subscriptions_pricePoints_getToManyRelated.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            package struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/responses/429/content`.
+                @frozen package enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/pricePoints/GET/responses/429/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    package var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                package var body: Operations.subscriptions_pricePoints_getToManyRelated.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                package init(body: Operations.subscriptions_pricePoints_getToManyRelated.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// Rate limit exceeded error
+            ///
+            /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/pricePoints/get(subscriptions_pricePoints_getToManyRelated)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.subscriptions_pricePoints_getToManyRelated.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            package var tooManyRequests: Operations.subscriptions_pricePoints_getToManyRelated.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen package enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case csv
+            case other(Swift.String)
+            package init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                case "text/csv":
+                    self = .csv
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            package var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                case .csv:
+                    return "text/csv"
+                }
+            }
+            package static var allCases: [Self] {
+                [
+                    .json,
+                    .csv
+                ]
+            }
+        }
+    }
     /// - Remark: HTTP `GET /v1/subscriptions/{id}/prices`.
     /// - Remark: Generated from `#/paths//v1/subscriptions/{id}/prices/get(subscriptions_prices_getToManyRelated)`.
     package enum subscriptions_prices_getToManyRelated {
@@ -62389,6 +71288,7 @@ package enum Operations {
                     case planType = "planType"
                     case territory = "territory"
                     case subscriptionPricePoint = "subscriptionPricePoint"
+                    case additionalPriceTiers = "additionalPriceTiers"
                 }
                 /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/fields[subscriptionPrices]`.
                 package typealias fields_lbrack_subscriptionPrices_rbrack_Payload = [Operations.subscriptions_prices_getToManyRelated.Input.Query.fields_lbrack_subscriptionPrices_rbrack_PayloadPayload]
@@ -62421,6 +71321,17 @@ package enum Operations {
                 ///
                 /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/fields[subscriptionPricePoints]`.
                 package var fields_lbrack_subscriptionPricePoints_rbrack_: Operations.subscriptions_prices_getToManyRelated.Input.Query.fields_lbrack_subscriptionPricePoints_rbrack_Payload?
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/fields_lbrack_subscriptionPriceTiers_rbrack_Payload`.
+                @frozen package enum fields_lbrack_subscriptionPriceTiers_rbrack_PayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case minQuantity = "minQuantity"
+                    case subscriptionPricePoint = "subscriptionPricePoint"
+                }
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/fields[subscriptionPriceTiers]`.
+                package typealias fields_lbrack_subscriptionPriceTiers_rbrack_Payload = [Operations.subscriptions_prices_getToManyRelated.Input.Query.fields_lbrack_subscriptionPriceTiers_rbrack_PayloadPayload]
+                /// the fields to include for returned resources of type subscriptionPriceTiers
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/fields[subscriptionPriceTiers]`.
+                package var fields_lbrack_subscriptionPriceTiers_rbrack_: Operations.subscriptions_prices_getToManyRelated.Input.Query.fields_lbrack_subscriptionPriceTiers_rbrack_Payload?
                 /// maximum resources per page
                 ///
                 /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/limit`.
@@ -62429,6 +71340,7 @@ package enum Operations {
                 @frozen package enum includePayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
                     case territory = "territory"
                     case subscriptionPricePoint = "subscriptionPricePoint"
+                    case additionalPriceTiers = "additionalPriceTiers"
                 }
                 /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/include`.
                 package typealias includePayload = [Operations.subscriptions_prices_getToManyRelated.Input.Query.includePayloadPayload]
@@ -62436,6 +71348,10 @@ package enum Operations {
                 ///
                 /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/include`.
                 package var include: Operations.subscriptions_prices_getToManyRelated.Input.Query.includePayload?
+                /// maximum number of related additionalPriceTiers returned (when they are included)
+                ///
+                /// - Remark: Generated from `#/paths/v1/subscriptions/{id}/prices/GET/query/limit[additionalPriceTiers]`.
+                package var limit_lbrack_additionalPriceTiers_rbrack_: Swift.Int?
                 /// Creates a new `Query`.
                 ///
                 /// - Parameters:
@@ -62445,8 +71361,10 @@ package enum Operations {
                 ///   - fields_lbrack_subscriptionPrices_rbrack_: the fields to include for returned resources of type subscriptionPrices
                 ///   - fields_lbrack_territories_rbrack_: the fields to include for returned resources of type territories
                 ///   - fields_lbrack_subscriptionPricePoints_rbrack_: the fields to include for returned resources of type subscriptionPricePoints
+                ///   - fields_lbrack_subscriptionPriceTiers_rbrack_: the fields to include for returned resources of type subscriptionPriceTiers
                 ///   - limit: maximum resources per page
                 ///   - include: comma-separated list of relationships to include
+                ///   - limit_lbrack_additionalPriceTiers_rbrack_: maximum number of related additionalPriceTiers returned (when they are included)
                 package init(
                     filter_lbrack_planType_rbrack_: Operations.subscriptions_prices_getToManyRelated.Input.Query.filter_lbrack_planType_rbrack_Payload? = nil,
                     filter_lbrack_subscriptionPricePoint_rbrack_: [Swift.String]? = nil,
@@ -62454,8 +71372,10 @@ package enum Operations {
                     fields_lbrack_subscriptionPrices_rbrack_: Operations.subscriptions_prices_getToManyRelated.Input.Query.fields_lbrack_subscriptionPrices_rbrack_Payload? = nil,
                     fields_lbrack_territories_rbrack_: Operations.subscriptions_prices_getToManyRelated.Input.Query.fields_lbrack_territories_rbrack_Payload? = nil,
                     fields_lbrack_subscriptionPricePoints_rbrack_: Operations.subscriptions_prices_getToManyRelated.Input.Query.fields_lbrack_subscriptionPricePoints_rbrack_Payload? = nil,
+                    fields_lbrack_subscriptionPriceTiers_rbrack_: Operations.subscriptions_prices_getToManyRelated.Input.Query.fields_lbrack_subscriptionPriceTiers_rbrack_Payload? = nil,
                     limit: Swift.Int? = nil,
-                    include: Operations.subscriptions_prices_getToManyRelated.Input.Query.includePayload? = nil
+                    include: Operations.subscriptions_prices_getToManyRelated.Input.Query.includePayload? = nil,
+                    limit_lbrack_additionalPriceTiers_rbrack_: Swift.Int? = nil
                 ) {
                     self.filter_lbrack_planType_rbrack_ = filter_lbrack_planType_rbrack_
                     self.filter_lbrack_subscriptionPricePoint_rbrack_ = filter_lbrack_subscriptionPricePoint_rbrack_
@@ -62463,8 +71383,10 @@ package enum Operations {
                     self.fields_lbrack_subscriptionPrices_rbrack_ = fields_lbrack_subscriptionPrices_rbrack_
                     self.fields_lbrack_territories_rbrack_ = fields_lbrack_territories_rbrack_
                     self.fields_lbrack_subscriptionPricePoints_rbrack_ = fields_lbrack_subscriptionPricePoints_rbrack_
+                    self.fields_lbrack_subscriptionPriceTiers_rbrack_ = fields_lbrack_subscriptionPriceTiers_rbrack_
                     self.limit = limit
                     self.include = include
+                    self.limit_lbrack_additionalPriceTiers_rbrack_ = limit_lbrack_additionalPriceTiers_rbrack_
                 }
             }
             package var query: Operations.subscriptions_prices_getToManyRelated.Input.Query

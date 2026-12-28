@@ -61,7 +61,10 @@ of release status or subscription availability.
 The subscription reader uses seven GET operations. It follows the app's
 groups, filtered subscriptions, group and product localizations, subscription
 availability, available territories and prices. Price requests include
-territories and subscription price points. No subscription writes are generated.
+territories and subscription price points. The setup and pricing workflows add creation, localization,
+plan availability, price point and equalization operations. The 4.6.1
+price change preview checks the subscriber impact before a dated price
+write. No subscription or schedule deletion operation is generated.
 
 The two app-scoped beta feedback collection operations support read-only
 candidate-build inspection; feedback deletion is not generated. Screenshot feedback
@@ -86,10 +89,10 @@ Apple's OpenAPI document or run the generator during normal `swift build`.
 Current generation baseline:
 
 - Source URL: `https://developer.apple.com/sample-code/app-store-connect/app-store-connect-openapi-specification.zip`
-- Download checked: `2026-11-10`
-- App Store Connect API version in spec: `4.6`
+- Download checked: `2026-12-28`
+- App Store Connect API version in spec: `4.6.1`
 - Swift OpenAPI Generator version: `1.12.2`
-- Specification SHA-256: `74732362a91236dcb66eb1620f8be18c2b6060771269b483eab578473bb32763`
+- Specification SHA-256: `ba2ab338aa3ecb68948aefa5514d56d22df933422b9d8b5b25f17569e0d3e259`
 
 The package requires Swift OpenAPI Runtime 1.13.0 or later and is verified with
 1.13.4. Generator 1.12.2 remains pinned for the supported Swift 6.2/6.3 toolchains:
@@ -98,7 +101,7 @@ the [warnings-as-errors builds](https://github.com/muhiro12/Apogee/actions/runs/
 to fail on Xcode 26.0.1 and 26.6. Its generated
 diagnostic annotations only apply to Swift 6.4 and later. Reconsider the pin when
 upstream output passes both supported CI toolchains; do not patch generated Swift
-or disable the warning gate. The API 4.6 specification remains the source for
+or disable the warning gate. The API 4.6.1 specification remains the source for
 Apogee's selected operations.
 
 Asset Library operations include reference data, the app's library, image

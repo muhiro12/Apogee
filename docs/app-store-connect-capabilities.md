@@ -11,8 +11,8 @@ specification.
 - App Store Connect API version in spec: `4.4`
 
 The original 4.4 inventory contained 929 paths and 1346 schemas. The app
-distribution and subscription readers use the [4.6 generation baseline](openapi-generation.md)
-with 1027 paths and 1505 schemas. Apogee does not redistribute
+distribution and subscription readers use the [4.6.1 generation baseline](openapi-generation.md)
+with 1032 paths and 1517 schemas. Apogee does not redistribute
 Apple's OpenAPI document. Maintainers download it locally and commit only the
 generated Swift client sources needed by the first CLI surface.
 
@@ -22,6 +22,7 @@ generated Swift client sources needed by the first CLI surface.
 | --- | --- | --- | --- |
 | App Store version creation | Supported with safeguards | `POST /v1/appStoreVersions`, `AppStoreVersionCreateRequest` | Explicit `create-version` command, dry-run by default. Creates for manual release only, refuses existing versions, and verifies the new resource's identity and preparation state. |
 | Candidate TestFlight feedback | Read-only | App-scoped beta feedback crash and screenshot collections with build filters | `build-feedback` reads all pages for one valid candidate build and reports redacted summaries; no artifact export, feedback deletion, or automatic release decision. |
+| Monthly subscription configuration | Supported with safeguards | Groups, products, localizations, plan availability, price points, equalizations, change previews and prices | [Setup and price changes](subscriptions.md) require separate previews and verified applies. Existing subscribers are protected from increases. |
 | Subscription status | Read-only | Subscription groups, products, localizations, availability, territories and prices | `subscription-status` requires an exact product ID. It reports price points and schedules independently of app distribution. |
 | App distribution availability | Read-only | App availability V2 and territory availability relationship | `app-availability` reports configured territories and the future-territory setting. Incomplete coverage fails. |
 | Release status and publication timing | Read-only | `AppStoreVersion.attributes.appVersionState`, `releaseType`, `earliestReleaseDate`, build and review submission resources | Reports version state separately from review state. The status command does not change release timing or publish an approved version. |

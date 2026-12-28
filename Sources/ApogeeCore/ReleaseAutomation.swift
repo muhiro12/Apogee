@@ -255,6 +255,36 @@ public struct ReleaseAutomation: Sendable {
         )
     }
 
+    /// Creates or reuses only the group and ordinary monthly product identified by the JSON configuration.
+    /// Preview first. A changing apply requires the token of the matching plan.
+    public func createSubscription(
+        appLookup: AppLookup, configuration: Data, options: ReleaseExecutionOptions
+    ) async throws -> ReleasePlan {
+        try await subscriptionWorkflow(appLookup, configuration, options).run(createOnly: true)
+    }
+
+    /// Plans or applies localized values, UPFRONT availability and regional prices for an existing product.
+    /// Price changes require fresh Apple previews. Retry only after reading a fresh plan.
+    public func syncSubscription(
+        appLookup: AppLookup, configuration: Data, options: ReleaseExecutionOptions
+    ) async throws -> ReleasePlan {
+        try await subscriptionWorkflow(appLookup, configuration, options).run(createOnly: false)
+    }
+
+    private func subscriptionWorkflow(
+        _ lookup: AppLookup, _ data: Data, _ options: ReleaseExecutionOptions
+    ) async throws -> SubscriptionWorkflow {
+        let config = try SubscriptionConfiguration.load(data)
+        guard let generated = api as? GeneratedAppStoreConnectAPI else {
+            throw SubscriptionSyncFailure("Subscription writes require the generated App Store Connect adapter.")
+        }
+        let app = try await resolveApp(lookup)
+        guard app.id == config.appID else {
+            throw SubscriptionSyncFailure("The configuration appID does not match the selected app.")
+        }
+        return .init(api: generated, app: app, config: config, options: options)
+    }
+
     /// Inspects one product by exact ID across the selected app's subscription groups.
     public func subscriptionStatus(appLookup: AppLookup, productID: String) async throws -> SubscriptionStatus {
         guard productID.wholeMatch(of: #/[a-zA-Z0-9._-]+/#) != nil else {
