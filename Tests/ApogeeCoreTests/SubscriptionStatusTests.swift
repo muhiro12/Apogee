@@ -104,6 +104,28 @@ private func subscriptionTransport(_ scenario: String) -> StubTransport {
 }
 
 @Test
+func subscriptionStatusTextShowsLocalesAvailabilityAndSchedules() async throws {
+    let automation = ReleaseAutomation(api: testAPI(transport: subscriptionTransport("success")))
+    let command = try SubscriptionStatusCommand.parse(["--app-id", "app", "--product-id", "example.monthly"])
+    let output = try await command.renderedOutput(automation: automation, configuration: .init())
+    #expect(output == """
+    App: "app"
+    Group: "group"
+    Product: example.monthly ("product")
+    State: MISSING_METADATA
+    Subscription period: ONE_MONTH
+    Group locales: "en-US"
+    Product locales: "en-US"
+    Available in new territories: false
+    Available (2): JPN, USA
+    Price records (2):
+    USA USD 2.99 plan=UPFRONT start=unknown preserved=unknown
+    USA USD 4.990 plan=UPFRONT start="2030-02-01" preserved=false
+    Use --output json for localized values and price point IDs.
+    """)
+}
+
+@Test
 func subscriptionStatusRetainsEveryScheduleAndSeparatesAvailabilityFromPrices() async throws {
     let automation = ReleaseAutomation(api: testAPI(transport: subscriptionTransport("success")))
     let command = try SubscriptionStatusCommand.parse(["--app-id", "app", "--product-id", "example.monthly", "--output", "json"])

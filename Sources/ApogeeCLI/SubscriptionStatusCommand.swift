@@ -45,18 +45,17 @@ struct SubscriptionStatusCommand: AsyncParsableCommand {
             ])
         }
         let territories = status.availableTerritories
-        var lines = [
-            "App: " + String(reflecting: status.app.id),
-            "Group: " + String(reflecting: status.groupID),
-            "Product: \(status.productID) (\(String(reflecting: status.subscriptionID)))",
-            "State: " + (status.state ?? "unknown"),
-            "Subscription period: " + (status.subscriptionPeriod ?? "unknown"),
-            "Group locales: " + status.groupLocalizations.map { String(reflecting: $0.locale) }.joined(separator: ", "),
-            "Product locales: " + status.localizations.map { String(reflecting: $0.locale) }.joined(separator: ", "),
-            "Available in new territories: " + (status.availableInNewTerritories.map(String.init) ?? "unknown"),
-            "Available (\(territories.count)): " + territories.joined(separator: ", "),
-            "Price records (\(status.prices.count)):",
-        ]
+        var lines: [String] = []
+        lines.append("App: " + String(reflecting: status.app.id))
+        lines.append("Group: " + String(reflecting: status.groupID))
+        lines.append("Product: \(status.productID) (\(String(reflecting: status.subscriptionID)))")
+        lines.append("State: " + (status.state ?? "unknown"))
+        lines.append("Subscription period: " + (status.subscriptionPeriod ?? "unknown"))
+        lines.append("Group locales: " + status.groupLocalizations.map { String(reflecting: $0.locale) }.joined(separator: ", "))
+        lines.append("Product locales: " + status.localizations.map { String(reflecting: $0.locale) }.joined(separator: ", "))
+        lines.append("Available in new territories: " + (status.availableInNewTerritories.map(String.init) ?? "unknown"))
+        lines.append("Available (\(territories.count)): " + territories.joined(separator: ", "))
+        lines.append("Price records (\(status.prices.count)):")
         for price in status.prices {
             let start = price.startDate.map { String(reflecting: $0) } ?? "unknown"
             let preserved = price.preserved.map(String.init) ?? "unknown"
